@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.5.6"
+let UICRAFT_VERSION = "1.5.7"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -1387,7 +1387,7 @@ final class StudioViewModel: ObservableObject {
                 if let uiEntry = pack.apps["uicraft"] {
                     let url = engine.resolveAssetPath(uiEntry.png, packId: pack.id, subdir: "png", filename: "uicraft.png")
                     if let img = NSImage(contentsOf: url) {
-                        NSApp.applicationIconImage = img
+                        NSApp.applicationIconImage = engine.renderMacOSSquircleIcon(from: img, backdrop: .none, paddedForMacOS: true)
                     }
                 }
                 self.isBusy = false
@@ -1438,7 +1438,7 @@ final class StudioViewModel: ObservableObject {
                         if let preview = res.cardPreview {
                             self.customCraftPreviews[target.id] = preview
                             if target.id == "uicraft" {
-                                NSApp.applicationIconImage = preview
+                                NSApp.applicationIconImage = engine.renderMacOSSquircleIcon(from: preview, backdrop: .none, paddedForMacOS: true)
                             }
                         }
                         if let updated = updatedAppIcon {
