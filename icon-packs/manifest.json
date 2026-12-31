@@ -6,7 +6,7 @@
       "name": "极简扁平萌系 (方案 E)",
       "name_en": "Minimalist Flat Kawaii",
       "default": true,
-      "description": "纯扁平几何色块 + 极简萌系表情，小尺寸锐利，适合推广至任意 macOS App",
+      "description": "纯扁平几何色块 + 极简萌系表情，覆盖全部 20 款 ArtCraft 官方应用 + UICraft + Launcher",
       "apps": {
         "cadcraft": {
           "label": "CADCraft",
@@ -73,6 +73,166 @@
           "png": "flat-kawaii/png/artcraft.png",
           "png_256": "flat-kawaii/png/artcraft_256.png",
           "icns": "flat-kawaii/png/artcraft.png",
+          "crop_size": [
+            1024,
+            1024
+          ]
+        },
+        "vectorcraft": {
+          "label": "VectorCraft",
+          "png": "flat-kawaii/png/vectorcraft.png",
+          "png_256": "flat-kawaii/png/vectorcraft_256.png",
+          "icns": "flat-kawaii/png/vectorcraft.png",
+          "crop_size": [
+            194,
+            194
+          ]
+        },
+        "filmcraft": {
+          "label": "FilmCraft",
+          "png": "flat-kawaii/png/filmcraft.png",
+          "png_256": "flat-kawaii/png/filmcraft_256.png",
+          "icns": "flat-kawaii/png/filmcraft.png",
+          "crop_size": [
+            194,
+            194
+          ]
+        },
+        "lightcraft": {
+          "label": "LightCraft",
+          "png": "flat-kawaii/png/lightcraft.png",
+          "png_256": "flat-kawaii/png/lightcraft_256.png",
+          "icns": "flat-kawaii/png/lightcraft.png",
+          "crop_size": [
+            196,
+            196
+          ]
+        },
+        "pdfcraft": {
+          "label": "PdfCraft",
+          "png": "flat-kawaii/png/pdfcraft.png",
+          "png_256": "flat-kawaii/png/pdfcraft_256.png",
+          "icns": "flat-kawaii/png/pdfcraft.png",
+          "crop_size": [
+            194,
+            194
+          ]
+        },
+        "effectcraft": {
+          "label": "EffectCraft",
+          "png": "flat-kawaii/png/effectcraft.png",
+          "png_256": "flat-kawaii/png/effectcraft_256.png",
+          "icns": "flat-kawaii/png/effectcraft.png",
+          "crop_size": [
+            194,
+            194
+          ]
+        },
+        "anicraft": {
+          "label": "AniCraft",
+          "png": "flat-kawaii/png/anicraft.png",
+          "png_256": "flat-kawaii/png/anicraft_256.png",
+          "icns": "flat-kawaii/png/anicraft.png",
+          "crop_size": [
+            196,
+            196
+          ]
+        },
+        "designcraft": {
+          "label": "DesignCraft",
+          "png": "flat-kawaii/png/designcraft.png",
+          "png_256": "flat-kawaii/png/designcraft_256.png",
+          "icns": "flat-kawaii/png/designcraft.png",
+          "crop_size": [
+            196,
+            196
+          ]
+        },
+        "figcraft": {
+          "label": "FigCraft",
+          "png": "flat-kawaii/png/figcraft.png",
+          "png_256": "flat-kawaii/png/figcraft_256.png",
+          "icns": "flat-kawaii/png/figcraft.png",
+          "crop_size": [
+            194,
+            194
+          ]
+        },
+        "wordcraft": {
+          "label": "WordCraft",
+          "png": "flat-kawaii/png/wordcraft.png",
+          "png_256": "flat-kawaii/png/wordcraft_256.png",
+          "icns": "flat-kawaii/png/wordcraft.png",
+          "crop_size": [
+            217,
+            217
+          ]
+        },
+        "deckcraft": {
+          "label": "DeckCraft",
+          "png": "flat-kawaii/png/deckcraft.png",
+          "png_256": "flat-kawaii/png/deckcraft_256.png",
+          "icns": "flat-kawaii/png/deckcraft.png",
+          "crop_size": [
+            218,
+            218
+          ]
+        },
+        "gridcraft": {
+          "label": "GridCraft",
+          "png": "flat-kawaii/png/gridcraft.png",
+          "png_256": "flat-kawaii/png/gridcraft_256.png",
+          "icns": "flat-kawaii/png/gridcraft.png",
+          "crop_size": [
+            217,
+            217
+          ]
+        },
+        "craft-anything": {
+          "label": "Craft Anything",
+          "png": "flat-kawaii/png/craft-anything.png",
+          "png_256": "flat-kawaii/png/craft-anything_256.png",
+          "icns": "flat-kawaii/png/craft-anything.png",
+          "crop_size": [
+            217,
+            217
+          ]
+        },
+        "stencilcraft": {
+          "label": "StencilCraft",
+          "png": "flat-kawaii/png/stencilcraft.png",
+          "png_256": "flat-kawaii/png/stencilcraft_256.png",
+          "icns": "flat-kawaii/png/stencilcraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        },
+        "loopcraft": {
+          "label": "LoopCraft",
+          "png": "flat-kawaii/png/loopcraft.png",
+          "png_256": "flat-kawaii/png/loopcraft_256.png",
+          "icns": "flat-kawaii/png/loopcraft.png",
+          "crop_size": [
+            220,
+            220
+          ]
+        },
+        "boxcraft": {
+          "label": "BoxCraft",
+          "png": "flat-kawaii/png/boxcraft.png",
+          "png_256": "flat-kawaii/png/boxcraft_256.png",
+          "icns": "flat-kawaii/png/boxcraft.png",
+          "crop_size": [
+            222,
+            222
+          ]
+        },
+        "notecraft": {
+          "label": "NoteCraft",
+          "png": "flat-kawaii/png/notecraft.png",
+          "png_256": "flat-kawaii/png/notecraft_256.png",
+          "icns": "flat-kawaii/png/notecraft.png",
           "crop_size": [
             1024,
             1024

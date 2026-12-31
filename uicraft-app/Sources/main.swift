@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.0.0"
+let UICRAFT_VERSION = "1.1.0"
 
 // MARK: - Models
 
@@ -113,6 +113,22 @@ final class UICraftEngine: @unchecked Sendable {
         CraftTarget(id: "texturecraft", name: "TextureCraft", subtitle: "3D 纹理绘制", bundleName: "TextureCraft", accentHex: "#E67E22", isOfficialOverride: true),
         CraftTarget(id: "uicraft", name: "UICraft", subtitle: "UI 与应用图标美化工作室", bundleName: "UICraft", accentHex: "#EC4899", isOfficialOverride: true),
         CraftTarget(id: "artcraft", name: "ArtCraft Launcher", subtitle: "Craft 应用套件启动器", bundleName: "ArtCraft Launcher", accentHex: "#8B5CF6", isOfficialOverride: false),
+        CraftTarget(id: "vectorcraft", name: "VectorCraft", subtitle: "矢量插画设计", bundleName: "VectorCraft", accentHex: "#E8573F", isOfficialOverride: true),
+        CraftTarget(id: "filmcraft", name: "FilmCraft", subtitle: "视频剪辑、调色与音频", bundleName: "FilmCraft", accentHex: "#8B5CF6", isOfficialOverride: true),
+        CraftTarget(id: "lightcraft", name: "LightCraft", subtitle: "照片库与 RAW 冲印", bundleName: "LightCraft", accentHex: "#F2A516", isOfficialOverride: true),
+        CraftTarget(id: "pdfcraft", name: "PdfCraft", subtitle: "PDF 阅读、整理与保护", bundleName: "PdfCraft", accentHex: "#E8204F", isOfficialOverride: true),
+        CraftTarget(id: "effectcraft", name: "EffectCraft", subtitle: "动态图形与视觉特效", bundleName: "EffectCraft", accentHex: "#E0368F", isOfficialOverride: true),
+        CraftTarget(id: "anicraft", name: "AniCraft", subtitle: "2D 矢量动画", bundleName: "AniCraft", accentHex: "#DAC604", isOfficialOverride: true),
+        CraftTarget(id: "designcraft", name: "DesignCraft", subtitle: "页面排版与出版", bundleName: "DesignCraft", accentHex: "#7BB51C", isOfficialOverride: true),
+        CraftTarget(id: "figcraft", name: "FigCraft", subtitle: "界面设计与原型", bundleName: "FigCraft", accentHex: "#02DA96", isOfficialOverride: true),
+        CraftTarget(id: "wordcraft", name: "WordCraft", subtitle: "写作与文档排版", bundleName: "WordCraft", accentHex: "#3F5FE0", isOfficialOverride: true),
+        CraftTarget(id: "deckcraft", name: "DeckCraft", subtitle: "演示文稿与幻灯片", bundleName: "DeckCraft", accentHex: "#F07A1E", isOfficialOverride: true),
+        CraftTarget(id: "gridcraft", name: "GridCraft", subtitle: "电子表格与数据", bundleName: "GridCraft", accentHex: "#1F9D55", isOfficialOverride: true),
+        CraftTarget(id: "craft-anything", name: "Craft Anything", subtitle: "拆解并创造你的专属软件", bundleName: "Craft Anything", accentHex: "#4E7BFB", isOfficialOverride: true),
+        CraftTarget(id: "stencilcraft", name: "StencilCraft", subtitle: "刻字、镂空与激光切割", bundleName: "StencilCraft", accentHex: "#7E3AF2", isOfficialOverride: true),
+        CraftTarget(id: "loopcraft", name: "LoopCraft", subtitle: "节拍与循环音乐工作站", bundleName: "LoopCraft", accentHex: "#8A4DEA", isOfficialOverride: true),
+        CraftTarget(id: "boxcraft", name: "BoxCraft", subtitle: "虚拟机管理器", bundleName: "BoxCraft", accentHex: "#0069F5", isOfficialOverride: true),
+        CraftTarget(id: "notecraft", name: "NoteCraft", subtitle: "笔记、笔记本与画布页面（社区）", bundleName: "NoteCraft", accentHex: "#7A45B8", isOfficialOverride: false),
     ]
 
     var launcherOverridesDir: URL {
@@ -276,13 +292,19 @@ final class UICraftEngine: @unchecked Sendable {
     }
 
     func applyPackToCraftSuite(pack: IconPack) -> (appliedApps: Int, launcherOverrides: Int, failedApps: [String]) {
+        let fallbackPack = loadPacks().first(where: { $0.id == "flat-kawaii" })
         var applied = 0
         var overrides = 0
         var failed: [String] = []
         for target in craftTargets {
-            guard let entry = pack.apps[target.id] else { continue }
-            let pngURL = resolveAssetPath(entry.png, packId: pack.id, subdir: "png", filename: "\(target.id).png")
-            let icnsURL = resolveAssetPath(entry.icns, packId: pack.id, subdir: "icns", filename: "\(target.id).icns")
+            let resolvedPair: (packId: String, entry: IconPackAppInfo)? = {
+                if let e = pack.apps[target.id] { return (pack.id, e) }
+                if let fb = fallbackPack, let e = fb.apps[target.id] { return (fb.id, e) }
+                return nil
+            }()
+            guard let (usePackId, entry) = resolvedPair else { continue }
+            let pngURL = resolveAssetPath(entry.png, packId: usePackId, subdir: "png", filename: "\(target.id).png")
+            let icnsURL = resolveAssetPath(entry.icns, packId: usePackId, subdir: "icns", filename: "\(target.id).icns")
 
             if target.isOfficialOverride, let cardImg = NSImage(contentsOf: pngURL) {
                 let dest = launcherOverridesDir.appendingPathComponent("\(target.id).png")
@@ -292,9 +314,10 @@ final class UICraftEngine: @unchecked Sendable {
             }
 
             if target.isInstalled {
-                if let iconImg = NSImage(contentsOf: icnsURL) ?? NSImage(contentsOf: pngURL).map({
-                    renderMacOSSquircleIcon(from: $0, backdrop: .none, paddedForMacOS: true)
-                }) {
+                if let rawImg = NSImage(contentsOf: pngURL) ?? NSImage(contentsOf: icnsURL) {
+                    let iconImg = icnsURL.pathExtension.lowercased() == "icns"
+                        ? (NSImage(contentsOf: icnsURL) ?? renderMacOSSquircleIcon(from: rawImg, backdrop: .none, paddedForMacOS: true))
+                        : renderMacOSSquircleIcon(from: rawImg, backdrop: .none, paddedForMacOS: true)
                     if setAppBundleIcon(appPath: target.appPath, iconImage: iconImg) {
                         applied += 1
                     } else {
@@ -892,6 +915,10 @@ struct ContentView: View {
             }
             if let pack = vm.selectedPack, let info = pack.apps[target.id] {
                 let url = engine.resolveAssetPath(info.png_256, packId: pack.id, subdir: "png", filename: "\(target.id)_256.png")
+                return NSImage(contentsOf: url)
+            }
+            if let fb = vm.packs.first(where: { $0.id == "flat-kawaii" }), let info = fb.apps[target.id] {
+                let url = engine.resolveAssetPath(info.png_256, packId: fb.id, subdir: "png", filename: "\(target.id)_256.png")
                 return NSImage(contentsOf: url)
             }
             return nil
