@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.5.0"
+let UICRAFT_VERSION = "1.5.1"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -817,15 +817,15 @@ final class UICraftEngine: @unchecked Sendable {
     }
 
     struct LauncherAppearanceConfig {
-        var shapePct: Int = 52
-        var spacingPct: Int = 116
-        var gapPct: Int = 120
+        var shapePct: Int = 0
+        var spacingPct: Int = 104
+        var gapPct: Int = 110
         var colourHover: Bool = true
         var minimal: Bool = false
         var compact: Bool = false
         var theme: String = "System"      // System | Dark | Light
         var cardLook: String = "Modern"   // Modern | Classic
-        var iconSize: String = "Large"    // Small | Medium | Large
+        var iconSize: String = "Medium"   // Small | Medium | Large
         var suiteThemeId: String = "uicraft.soft-kawaii"
         var seedNeutralLight: String = "#F5F3F7"
         var seedNeutralDark: String = "#1B1924"
@@ -852,17 +852,17 @@ final class UICraftEngine: @unchecked Sendable {
             id: "soft-kawaii",
             nameZh: "软萌柔光画廊",
             nameEn: "Soft Kawaii Gallery",
-            descZh: "全套件柔粉高亮 + 大圆角 + 舒展留白 + 悬停柔光，萌系图标绝配",
-            descEn: "Suite-wide rose accent, soft squircle corners, airy rhythm & hover glow",
+            descZh: "全套件柔粉高亮 + 柔和圆角 + 舒展留白 + 悬停柔光，萌系图标绝配",
+            descEn: "Suite-wide rose accent, soft rounded corners, airy rhythm & hover glow",
             accentHex: "#EC4899",
             isLightPreview: false,
             config: LauncherAppearanceConfig(
-                shapePct: 52, spacingPct: 116, gapPct: 120, colourHover: true, minimal: false, compact: false,
-                theme: "System", cardLook: "Modern", iconSize: "Large",
+                shapePct: 0, spacingPct: 104, gapPct: 112, colourHover: true, minimal: false, compact: false,
+                theme: "System", cardLook: "Modern", iconSize: "Medium",
                 suiteThemeId: "uicraft.soft-kawaii",
-                seedNeutralLight: "#F5F3F7", seedNeutralDark: "#1B1924",
+                seedNeutralLight: "#F5F3F7", seedNeutralDark: "#1E1B26",
                 seedAccentLight: "#DB2777", seedAccentDark: "#F472B6",
-                controlRadius: 7.0, panelRadius: 10.0, windowRadius: 12.0
+                controlRadius: 8.0, panelRadius: 12.0, windowRadius: 14.0
             )
         ),
         LauncherThemePreset(
@@ -874,12 +874,12 @@ final class UICraftEngine: @unchecked Sendable {
             accentHex: "#38BDF8",
             isLightPreview: false,
             config: LauncherAppearanceConfig(
-                shapePct: 28, spacingPct: 112, gapPct: 114, colourHover: true, minimal: true, compact: false,
-                theme: "System", cardLook: "Modern", iconSize: "Large",
+                shapePct: 0, spacingPct: 104, gapPct: 110, colourHover: true, minimal: true, compact: false,
+                theme: "System", cardLook: "Modern", iconSize: "Medium",
                 suiteThemeId: "uicraft.swiss-minimal",
                 seedNeutralLight: "#F4F5F7", seedNeutralDark: "#181A1F",
                 seedAccentLight: "#2563EB", seedAccentDark: "#60A5FA",
-                controlRadius: 5.0, panelRadius: 8.0, windowRadius: 10.0
+                controlRadius: 6.0, panelRadius: 9.0, windowRadius: 12.0
             )
         ),
         LauncherThemePreset(
@@ -891,12 +891,12 @@ final class UICraftEngine: @unchecked Sendable {
             accentHex: "#60A5FA",
             isLightPreview: false,
             config: LauncherAppearanceConfig(
-                shapePct: 36, spacingPct: 112, gapPct: 112, colourHover: true, minimal: false, compact: false,
+                shapePct: 0, spacingPct: 104, gapPct: 108, colourHover: true, minimal: false, compact: false,
                 theme: "Dark", cardLook: "Modern", iconSize: "Medium",
                 suiteThemeId: "uicraft.arctic-darkroom",
-                seedNeutralLight: "#EDF2F7", seedNeutralDark: "#111827",
+                seedNeutralLight: "#EDF2F7", seedNeutralDark: "#131926",
                 seedAccentLight: "#0284C7", seedAccentDark: "#38BDF8",
-                controlRadius: 6.0, panelRadius: 9.0, windowRadius: 12.0
+                controlRadius: 7.0, panelRadius: 10.0, windowRadius: 12.0
             )
         ),
         LauncherThemePreset(
@@ -908,12 +908,12 @@ final class UICraftEngine: @unchecked Sendable {
             accentHex: "#0EA5E9",
             isLightPreview: true,
             config: LauncherAppearanceConfig(
-                shapePct: 40, spacingPct: 114, gapPct: 116, colourHover: true, minimal: false, compact: false,
-                theme: "Light", cardLook: "Modern", iconSize: "Large",
+                shapePct: 0, spacingPct: 104, gapPct: 112, colourHover: true, minimal: false, compact: false,
+                theme: "Light", cardLook: "Modern", iconSize: "Medium",
                 suiteThemeId: "uicraft.porcelain-daylight",
                 seedNeutralLight: "#F7F6F2", seedNeutralDark: "#1C1D22",
                 seedAccentLight: "#0284C7", seedAccentDark: "#38BDF8",
-                controlRadius: 6.0, panelRadius: 10.0, windowRadius: 12.0
+                controlRadius: 7.0, panelRadius: 10.0, windowRadius: 12.0
             )
         ),
         LauncherThemePreset(
@@ -925,12 +925,12 @@ final class UICraftEngine: @unchecked Sendable {
             accentHex: "#10B981",
             isLightPreview: false,
             config: LauncherAppearanceConfig(
-                shapePct: 44, spacingPct: 110, gapPct: 108, colourHover: true, minimal: false, compact: false,
+                shapePct: 0, spacingPct: 104, gapPct: 108, colourHover: true, minimal: false, compact: false,
                 theme: "System", cardLook: "Modern", iconSize: "Medium",
                 suiteThemeId: "uicraft.matcha-cream",
-                seedNeutralLight: "#F3F5F2", seedNeutralDark: "#171D1A",
+                seedNeutralLight: "#F3F5F2", seedNeutralDark: "#18201C",
                 seedAccentLight: "#059669", seedAccentDark: "#34D399",
-                controlRadius: 7.0, panelRadius: 10.0, windowRadius: 12.0
+                controlRadius: 8.0, panelRadius: 11.0, windowRadius: 13.0
             )
         ),
         LauncherThemePreset(
@@ -1017,7 +1017,7 @@ final class UICraftEngine: @unchecked Sendable {
                             "button": cfg.controlRadius,
                             "control": cfg.controlRadius,
                             "panel": cfg.panelRadius,
-                            "popup": cfg.panelRadius,
+                            "surface": cfg.panelRadius,
                             "window": cfg.windowRadius,
                         ],
                         "wells": "round",
@@ -1990,7 +1990,7 @@ struct ContentView: View {
     private func launcherPresetCard(_ preset: UICraftEngine.LauncherThemePreset) -> some View {
         let selected = vm.selectedLauncherPresetId == preset.id
         let isZh = vm.language.resolved == .zhHans || vm.language.resolved == .zhHant
-        let r = CGFloat(preset.config.shapePct) * 0.16
+        let r = CGFloat(preset.config.panelRadius) * 0.75
         let previewBg = preset.isLightPreview ? Color(hex: "#F1F5F9") : Color(hex: "#0F131C")
         let cardFill = preset.isLightPreview ? Color.white : Color(hex: "#1C2230")
         let barColor = preset.isLightPreview ? Color.black.opacity(0.14) : Color.white.opacity(0.18)
