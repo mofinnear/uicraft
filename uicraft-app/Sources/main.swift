@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.6.1"
+let UICRAFT_VERSION = "1.6.2"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -90,7 +90,7 @@ struct L10n {
                 "btn_change_icon": "Set Icon",
                 "header_launcher_title": "ArtCraft Launcher Appearance Tweaker",
                 "header_launcher_sub": "Tune card roundness, breathing spacing, and hover highlights (auto-backs up app.ron.bak).",
-                "label_card_shape": "Card Aspect Ratio (0% Wide · 50% Square · 100% Tall)",
+                "label_card_shape": "Card Aspect Ratio",
                 "label_spacing": "Overall Breathing Room",
                 "label_card_gap": "Grid Card Gap",
                 "toggle_hover": "Accent border on hover",
@@ -155,7 +155,7 @@ struct L10n {
                 "btn_change_icon": "换图标",
                 "header_launcher_title": "ArtCraft Launcher 界面美学调节",
                 "header_launcher_sub": "直接优化卡片圆角、呼吸间距与悬浮高亮，告别生硬直角，自动保留备份（app.ron.bak）。",
-                "label_card_shape": "卡片长宽比（0% 横向 · 50% 正方 · 100% 竖长）",
+                "label_card_shape": "卡片长宽比",
                 "label_spacing": "整体留白密度",
                 "label_card_gap": "卡片间距",
                 "toggle_hover": "悬停点亮主题色边框",
@@ -220,7 +220,7 @@ struct L10n {
                 "btn_change_icon": "換圖示",
                 "header_launcher_title": "ArtCraft Launcher 介面美學調節",
                 "header_launcher_sub": "視覺化調整卡片圓角、呼吸間距與懸浮高亮（自動備份 app.ron.bak）。",
-                "label_card_shape": "卡片長寬比（0% 橫向 · 50% 正方 · 100% 豎長）",
+                "label_card_shape": "卡片長寬比",
                 "label_spacing": "整體留白密度",
                 "label_card_gap": "卡片間距",
                 "toggle_hover": "懸停點亮主題色邊框",
@@ -285,7 +285,7 @@ struct L10n {
                 "btn_change_icon": "変更",
                 "header_launcher_title": "ArtCraft Launcher 外観カスタマイズ",
                 "header_launcher_sub": "カードの角丸・余白・ホバー発光を直感調整（app.ron.bak を自動バックアップ）。",
-                "label_card_shape": "カード縦横比 (0% 横長・50% 正方形・100% 縦長)",
+                "label_card_shape": "カード縦横比",
                 "label_spacing": "全体の余白",
                 "label_card_gap": "カード間隔",
                 "toggle_hover": "ホバー時にテーマ色で枠を強調",
@@ -350,7 +350,7 @@ struct L10n {
                 "btn_change_icon": "아이콘 변경",
                 "header_launcher_title": "ArtCraft Launcher 외관 설정",
                 "header_launcher_sub": "카드 둥글기, 간격 및 호버 강조 효과를 조정합니다 (app.ron.bak 자동 백업).",
-                "label_card_shape": "카드 종횡비 (0% 가로 · 50% 정사각 · 100% 세로)",
+                "label_card_shape": "카드 종횡비",
                 "label_spacing": "전체 여백 밀도",
                 "label_card_gap": "카드 간격",
                 "toggle_hover": "호버 시 테마 색상 테두리 강조",
@@ -1329,17 +1329,17 @@ final class UICraftEngine: @unchecked Sendable {
 @MainActor
 final class StudioViewModel: ObservableObject {
     enum SidebarTab: String, CaseIterable, Identifiable {
+        case hub = "tab_hub"
         case artcraft = "tab_artcraft"
         case allApps = "tab_all_apps"
         case launcherUI = "tab_launcher"
-        case hub = "tab_hub"
         var id: String { rawValue }
         var icon: String {
             switch self {
+            case .hub: return "square.grid.3x3.fill"
             case .artcraft: return "sparkles"
             case .allApps: return "square.grid.2x2"
             case .launcherUI: return "slider.horizontal.3"
-            case .hub: return "square.grid.3x3.fill"
             }
         }
     }
@@ -1374,7 +1374,7 @@ final class StudioViewModel: ObservableObject {
             statusBanner = l10n.t("banner_welcome")
         }
     }
-    @Published var tab: SidebarTab = .artcraft
+    @Published var tab: SidebarTab = .hub
     @Published var hubLayout: HubLayoutMode = {
         let saved = UserDefaults.standard.string(forKey: "uicraft.hubLayout") ?? "launchpad"
         return HubLayoutMode(rawValue: saved) ?? .launchpad
@@ -2459,9 +2459,9 @@ struct ContentView: View {
                     }
                 }
 
-                // Fine-Tuning Studio Controls
-                VStack(alignment: .leading, spacing: 16) {
-                    HStack(spacing: 16) {
+                // Fine-Tuning Studio Controls (Balanced 4-col pickers + 3-col compact sliders + 3-col switches)
+                VStack(alignment: .leading, spacing: 18) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: 4), spacing: 12) {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(L.t("lbl_theme")).font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
                             Picker("", selection: $vm.launcherTheme) {
@@ -2502,48 +2502,68 @@ struct ContentView: View {
                         }
                     }
 
-                    Divider().opacity(0.25)
+                    Divider().opacity(0.22)
 
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text(L.t("label_card_shape"))
-                            Spacer()
-                            Text("\(Int(vm.cardShapePct))%")
-                                .foregroundColor(Color(hex: "#F472B6"))
-                                .monospacedDigit()
+                    // Compact 3-column smooth sliders (no full-width sprawling tracks or noisy tick marks)
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 20), count: 3), spacing: 12) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text(L.t("label_card_shape"))
+                                    .font(.system(size: 12, weight: .medium))
+                                    .lineLimit(1)
+                                Spacer()
+                                Text("\(Int(round(vm.cardShapePct)))%")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundColor(Color(hex: "#F472B6"))
+                                    .monospacedDigit()
+                            }
+                            Slider(value: $vm.cardShapePct, in: 0...100)
+                                .tint(Color(hex: "#F472B6"))
                         }
-                        Slider(value: $vm.cardShapePct, in: 0...100, step: 2)
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text(L.t("label_spacing"))
+                                    .font(.system(size: 12, weight: .medium))
+                                    .lineLimit(1)
+                                Spacer()
+                                Text("\(Int(round(vm.spacingPct)))%")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundColor(Color(hex: "#38BDF8"))
+                                    .monospacedDigit()
+                            }
+                            Slider(value: $vm.spacingPct, in: 80...140)
+                                .tint(Color(hex: "#38BDF8"))
+                        }
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text(L.t("label_card_gap"))
+                                    .font(.system(size: 12, weight: .medium))
+                                    .lineLimit(1)
+                                Spacer()
+                                Text("\(Int(round(vm.cardGapPct)))%")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundColor(Color(hex: "#A855F7"))
+                                    .monospacedDigit()
+                            }
+                            Slider(value: $vm.cardGapPct, in: 60...160)
+                                .tint(Color(hex: "#A855F7"))
+                        }
                     }
 
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text(L.t("label_spacing"))
-                            Spacer()
-                            Text("\(Int(vm.spacingPct))%")
-                                .foregroundColor(Color(hex: "#38BDF8"))
-                                .monospacedDigit()
-                        }
-                        Slider(value: $vm.spacingPct, in: 80...140, step: 2)
-                    }
+                    Divider().opacity(0.22)
 
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text(L.t("label_card_gap"))
-                            Spacer()
-                            Text("\(Int(vm.cardGapPct))%")
-                                .foregroundColor(Color(hex: "#A855F7"))
-                                .monospacedDigit()
-                        }
-                        Slider(value: $vm.cardGapPct, in: 60...160, step: 4)
-                    }
-
-                    HStack(spacing: 22) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 20), count: 3), spacing: 10) {
                         Toggle(L.t("toggle_hover"), isOn: $vm.cardColourHover)
                             .toggleStyle(.switch)
+                            .controlSize(.small)
                         Toggle(L.t("toggle_minimal"), isOn: $vm.cardMinimal)
                             .toggleStyle(.switch)
+                            .controlSize(.small)
                         Toggle(L.t("toggle_compact"), isOn: $vm.compactDensity)
                             .toggleStyle(.switch)
+                            .controlSize(.small)
                     }
                 }
                 .padding(18)
