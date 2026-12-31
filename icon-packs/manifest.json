@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "flat-kawaii",
+      "name": "极简扁平萌系 (方案 E)",
+      "name_en": "Minimalist Flat Kawaii",
+      "default": true,
+      "description": "纯扁平几何色块 + 极简萌系表情，小尺寸锐利，适合推广至任意 macOS App",
+      "apps": {
+        "cadcraft": {
+          "label": "CADCraft",
+          "png": "flat-kawaii/png/cadcraft.png",
+          "png_256": "flat-kawaii/png/cadcraft_256.png",
+          "icns": "flat-kawaii/png/cadcraft.png",
+          "crop_size": [
+            214,
+            214
+          ]
+        },
+        "materialcraft": {
+          "label": "MaterialCraft",
+          "png": "flat-kawaii/png/materialcraft.png",
+          "png_256": "flat-kawaii/png/materialcraft_256.png",
+          "icns": "flat-kawaii/png/materialcraft.png",
+          "crop_size": [
+            214,
+            214
+          ]
+        },
+        "photocraft": {
+          "label": "PhotoCraft",
+          "png": "flat-kawaii/png/photocraft.png",
+          "png_256": "flat-kawaii/png/photocraft_256.png",
+          "icns": "flat-kawaii/png/photocraft.png",
+          "crop_size": [
+            214,
+            214
+          ]
+        },
+        "soundcraft": {
+          "label": "SoundCraft",
+          "png": "flat-kawaii/png/soundcraft.png",
+          "png_256": "flat-kawaii/png/soundcraft_256.png",
+          "icns": "flat-kawaii/png/soundcraft.png",
+          "crop_size": [
+            214,
+            214
+          ]
+        },
+        "texturecraft": {
+          "label": "TextureCraft",
+          "png": "flat-kawaii/png/texturecraft.png",
+          "png_256": "flat-kawaii/png/texturecraft_256.png",
+          "icns": "flat-kawaii/png/texturecraft.png",
+          "crop_size": [
+            215,
+            215
+          ]
+        },
+        "uicraft": {
+          "label": "UICraft",
+          "png": "flat-kawaii/png/uicraft.png",
+          "png_256": "flat-kawaii/png/uicraft_256.png",
+          "icns": "flat-kawaii/png/uicraft.png",
+          "crop_size": [
+            214,
+            214
+          ]
+        },
+        "artcraft": {
+          "label": "ArtCraft Launcher",
+          "png": "flat-kawaii/png/artcraft.png",
+          "png_256": "flat-kawaii/png/artcraft_256.png",
+          "icns": "flat-kawaii/png/artcraft.png",
+          "crop_size": [
+            1024,
+            1024
+          ]
+        }
+      }
+    },
+    {
+      "id": "clay-3d",
+      "name": "3D 软萌盲盒黏土 (方案 A)",
+      "name_en": "3D Soft Clay Blind-Box",
+      "default": false,
+      "description": "皮克斯盲盒黏土立体质感 + 原版动物 Q 版萌化",
+      "apps": {
+        "cadcraft": {
+          "label": "CADCraft",
+          "png": "clay-3d/png/cadcraft.png",
+          "png_256": "clay-3d/png/cadcraft_256.png",
+          "icns": "clay-3d/png/cadcraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "materialcraft": {
+          "label": "MaterialCraft",
+          "png": "clay-3d/png/materialcraft.png",
+          "png_256": "clay-3d/png/materialcraft_256.png",
+          "icns": "clay-3d/png/materialcraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "photocraft": {
+          "label": "PhotoCraft",
+          "png": "clay-3d/png/photocraft.png",
+          "png_256": "clay-3d/png/photocraft_256.png",
+          "icns": "clay-3d/png/photocraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "soundcraft": {
+          "label": "SoundCraft",
+          "png": "clay-3d/png/soundcraft.png",
+          "png_256": "clay-3d/png/soundcraft_256.png",
+          "icns": "clay-3d/png/soundcraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "texturecraft": {
+          "label": "TextureCraft",
+          "png": "clay-3d/png/texturecraft.png",
+          "png_256": "clay-3d/png/texturecraft_256.png",
+          "icns": "clay-3d/png/texturecraft.png",
+          "crop_size": [
+            226,
+            226
+          ]
+        },
+        "uicraft": {
+          "label": "UICraft",
+          "png": "clay-3d/png/uicraft.png",
+          "png_256": "clay-3d/png/uicraft_256.png",
+          "icns": "clay-3d/png/uicraft.png",
+          "crop_size": [
+            226,
+            226
+          ]
+        },
+        "artcraft": {
+          "label": "ArtCraft Launcher",
+          "png": "clay-3d/png/artcraft.png",
+          "png_256": "clay-3d/png/artcraft_256.png",
+          "icns": "clay-3d/png/artcraft.png",
+          "crop_size": [
+            257,
+            257
+          ]
+        }
+      }
+    },
+    {
+      "id": "flat-cats",
+      "name": "日系治愈萌猫家族 (方案 B)",
+      "name_en": "Kawaii Flat Cat Family",
+      "default": false,
+      "description": "全员职业治愈系小猫，统一萌宠 IP 辨识度拉满",
+      "apps": {
+        "cadcraft": {
+          "label": "CADCraft",
+          "png": "flat-cats/png/cadcraft.png",
+          "png_256": "flat-cats/png/cadcraft_256.png",
+          "icns": "flat-cats/png/cadcraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "materialcraft": {
+          "label": "MaterialCraft",
+          "png": "flat-cats/png/materialcraft.png",
+          "png_256": "flat-cats/png/materialcraft_256.png",
+          "icns": "flat-cats/png/materialcraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "photocraft": {
+          "label": "PhotoCraft",
+          "png": "flat-cats/png/photocraft.png",
+          "png_256": "flat-cats/png/photocraft_256.png",
+          "icns": "flat-cats/png/photocraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "soundcraft": {
+          "label": "SoundCraft",
+          "png": "flat-cats/png/soundcraft.png",
+          "png_256": "flat-cats/png/soundcraft_256.png",
+          "icns": "flat-cats/png/soundcraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "texturecraft": {
+          "label": "TextureCraft",
+          "png": "flat-cats/png/texturecraft.png",
+          "png_256": "flat-cats/png/texturecraft_256.png",
+          "icns": "flat-cats/png/texturecraft.png",
+          "crop_size": [
+            210,
+            210
+          ]
+        },
+        "uicraft": {
+          "label": "UICraft",
+          "png": "flat-cats/png/uicraft.png",
+          "png_256": "flat-cats/png/uicraft_256.png",
+          "icns": "flat-cats/png/uicraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "artcraft": {
+          "label": "ArtCraft Launcher",
+          "png": "flat-cats/png/artcraft.png",
+          "png_256": "flat-cats/png/artcraft_256.png",
+          "icns": "flat-cats/png/artcraft.png",
+          "crop_size": [
+            206,
+            206
+          ]
+        }
+      }
+    },
+    {
+      "id": "plush-jelly",
+      "name": "毛绒果冻玻璃质感 (方案 C)",
+      "name_en": "Plush & Jelly Glass",
+      "default": false,
+      "description": "磨砂糖果果冻玻璃 + 绒毛萌宠，精致通透",
+      "apps": {
+        "cadcraft": {
+          "label": "CADCraft",
+          "png": "plush-jelly/png/cadcraft.png",
+          "png_256": "plush-jelly/png/cadcraft_256.png",
+          "icns": "plush-jelly/png/cadcraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        },
+        "materialcraft": {
+          "label": "MaterialCraft",
+          "png": "plush-jelly/png/materialcraft.png",
+          "png_256": "plush-jelly/png/materialcraft_256.png",
+          "icns": "plush-jelly/png/materialcraft.png",
+          "crop_size": [
+            219,
+            219
+          ]
+        },
+        "photocraft": {
+          "label": "PhotoCraft",
+          "png": "plush-jelly/png/photocraft.png",
+          "png_256": "plush-jelly/png/photocraft_256.png",
+          "icns": "plush-jelly/png/photocraft.png",
+          "crop_size": [
+            220,
+            220
+          ]
+        },
+        "soundcraft": {
+          "label": "SoundCraft",
+          "png": "plush-jelly/png/soundcraft.png",
+          "png_256": "plush-jelly/png/soundcraft_256.png",
+          "icns": "plush-jelly/png/soundcraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        },
+        "texturecraft": {
+          "label": "TextureCraft",
+          "png": "plush-jelly/png/texturecraft.png",
+          "png_256": "plush-jelly/png/texturecraft_256.png",
+          "icns": "plush-jelly/png/texturecraft.png",
+          "crop_size": [
+            239,
+            239
+          ]
+        },
+        "uicraft": {
+          "label": "UICraft",
+          "png": "plush-jelly/png/uicraft.png",
+          "png_256": "plush-jelly/png/uicraft_256.png",
+          "icns": "plush-jelly/png/uicraft.png",
+          "crop_size": [
+            252,
+            252
+          ]
+        },
+        "artcraft": {
+          "label": "ArtCraft Launcher",
+          "png": "plush-jelly/png/artcraft.png",
+          "png_256": "plush-jelly/png/artcraft_256.png",
+          "icns": "plush-jelly/png/artcraft.png",
+          "crop_size": [
+            226,
+            226
+          ]
+        }
+      }
+    },
+    {
+      "id": "pixel-tools",
+      "name": "软萌像素拟人工具 (方案 D)",
+      "name_en": "Kawaii Pixel Tools",
+      "default": false,
+      "description": "复古潮玩像素风 + 拟人化萌系创意工具",
+      "apps": {
+        "cadcraft": {
+          "label": "CADCraft",
+          "png": "pixel-tools/png/cadcraft.png",
+          "png_256": "pixel-tools/png/cadcraft_256.png",
+          "icns": "pixel-tools/png/cadcraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "materialcraft": {
+          "label": "MaterialCraft",
+          "png": "pixel-tools/png/materialcraft.png",
+          "png_256": "pixel-tools/png/materialcraft_256.png",
+          "icns": "pixel-tools/png/materialcraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "photocraft": {
+          "label": "PhotoCraft",
+          "png": "pixel-tools/png/photocraft.png",
+          "png_256": "pixel-tools/png/photocraft_256.png",
+          "icns": "pixel-tools/png/photocraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "soundcraft": {
+          "label": "SoundCraft",
+          "png": "pixel-tools/png/soundcraft.png",
+          "png_256": "pixel-tools/png/soundcraft_256.png",
+          "icns": "pixel-tools/png/soundcraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "texturecraft": {
+          "label": "TextureCraft",
+          "png": "pixel-tools/png/texturecraft.png",
+          "png_256": "pixel-tools/png/texturecraft_256.png",
+          "icns": "pixel-tools/png/texturecraft.png",
+          "crop_size": [
+            222,
+            222
+          ]
+        },
+        "uicraft": {
+          "label": "UICraft",
+          "png": "pixel-tools/png/uicraft.png",
+          "png_256": "pixel-tools/png/uicraft_256.png",
+          "icns": "pixel-tools/png/uicraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        },
+        "artcraft": {
+          "label": "ArtCraft Launcher",
+          "png": "pixel-tools/png/artcraft.png",
+          "png_256": "pixel-tools/png/artcraft_256.png",
+          "icns": "pixel-tools/png/artcraft.png",
+          "crop_size": [
+            220,
+            220
+          ]
+        }
+      }
+    }
+  ]
+}
