@@ -114,12 +114,18 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<PLIST
   <key>NSPrincipalClass</key>
   <string>NSApplication</string>
 </dict>
+</plist>
 PLIST
+
+plutil -lint "$APP_BUNDLE/Contents/Info.plist"
 
 echo "[3/4] Ad-hoc signing & verifying..."
 xattr -cr "$APP_BUNDLE" 2>/dev/null || true
 codesign --force --deep --sign - "$APP_BUNDLE"
-codesign -v "$APP_BUNDLE"
+codesign --verify --deep --strict "$APP_BUNDLE"
+CS_INFO="$(codesign -dvv "$APP_BUNDLE" 2>&1)"
+grep -q "Identifier=io.github.mofinnear.uicraft" <<< "$CS_INFO"
+grep -q "Info.plist entries=" <<< "$CS_INFO"
 
 echo "[4/4] Running CLI regression tests..."
 "$APP_BUNDLE/Contents/MacOS/UICraft" --version
