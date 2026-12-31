@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.6.0"
+let UICRAFT_VERSION = "1.6.1"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -90,9 +90,16 @@ struct L10n {
                 "btn_change_icon": "Set Icon",
                 "header_launcher_title": "ArtCraft Launcher Appearance Tweaker",
                 "header_launcher_sub": "Tune card roundness, breathing spacing, and hover highlights (auto-backs up app.ron.bak).",
-                "label_card_shape": "Card Roundness (card_shape_pct)",
-                "label_spacing": "Card Spacing (spacing_pct)",
-                "toggle_hover": "Highlight card border with app accent on hover (card_colour_hover)",
+                "label_card_shape": "Card Aspect Ratio (0% Wide · 50% Square · 100% Tall)",
+                "label_spacing": "Overall Breathing Room",
+                "label_card_gap": "Grid Card Gap",
+                "toggle_hover": "Accent border on hover",
+                "toggle_minimal": "Minimal icon-only cards",
+                "toggle_compact": "Compact density",
+                "lbl_theme": "Appearance",
+                "lbl_card_style": "Card Style",
+                "lbl_view_mode": "Layout View",
+                "lbl_icon_size": "Icon Size",
                 "btn_preset_soft": "Recommended Soft Kawaii Preset (36% · 112% · Hover)",
                 "btn_save_tweaks": "Save Settings",
                 "label_language": "Language",
@@ -148,9 +155,16 @@ struct L10n {
                 "btn_change_icon": "换图标",
                 "header_launcher_title": "ArtCraft Launcher 界面美学调节",
                 "header_launcher_sub": "直接优化卡片圆角、呼吸间距与悬浮高亮，告别生硬直角，自动保留备份（app.ron.bak）。",
-                "label_card_shape": "卡片圆角柔和度 (card_shape_pct)",
-                "label_spacing": "卡片呼吸间距 (spacing_pct)",
-                "toggle_hover": "鼠标悬停时点亮应用主题色边框 (card_colour_hover)",
+                "label_card_shape": "卡片长宽比（0% 横向 · 50% 正方 · 100% 竖长）",
+                "label_spacing": "整体留白密度",
+                "label_card_gap": "卡片间距",
+                "toggle_hover": "悬停点亮主题色边框",
+                "toggle_minimal": "极简无文字卡片",
+                "toggle_compact": "紧凑模式",
+                "lbl_theme": "明暗外观",
+                "lbl_card_style": "卡片风格",
+                "lbl_view_mode": "视图模式",
+                "lbl_icon_size": "图标大小",
                 "btn_preset_soft": "推荐萌系柔和预设（圆角 36% · 间距 112% · 悬浮高亮）",
                 "btn_save_tweaks": "保存当前调节",
                 "label_language": "语言 / Language",
@@ -206,9 +220,16 @@ struct L10n {
                 "btn_change_icon": "換圖示",
                 "header_launcher_title": "ArtCraft Launcher 介面美學調節",
                 "header_launcher_sub": "視覺化調整卡片圓角、呼吸間距與懸浮高亮（自動備份 app.ron.bak）。",
-                "label_card_shape": "卡片圓角柔和度 (card_shape_pct)",
-                "label_spacing": "卡片呼吸間距 (spacing_pct)",
-                "toggle_hover": "滑鼠懸停時點亮應用主題色邊框 (card_colour_hover)",
+                "label_card_shape": "卡片長寬比（0% 橫向 · 50% 正方 · 100% 豎長）",
+                "label_spacing": "整體留白密度",
+                "label_card_gap": "卡片間距",
+                "toggle_hover": "懸停點亮主題色邊框",
+                "toggle_minimal": "極簡無文字卡片",
+                "toggle_compact": "緊湊模式",
+                "lbl_theme": "明暗外觀",
+                "lbl_card_style": "卡片風格",
+                "lbl_view_mode": "檢視模式",
+                "lbl_icon_size": "圖示大小",
                 "btn_preset_soft": "推薦萌系柔和預設（圓角 36% · 間距 112% · 懸浮高亮）",
                 "btn_save_tweaks": "儲存目前調節",
                 "label_language": "語言 / Language",
@@ -264,9 +285,16 @@ struct L10n {
                 "btn_change_icon": "変更",
                 "header_launcher_title": "ArtCraft Launcher 外観カスタマイズ",
                 "header_launcher_sub": "カードの角丸・余白・ホバー発光を直感調整（app.ron.bak を自動バックアップ）。",
-                "label_card_shape": "カードの角丸 (card_shape_pct)",
-                "label_spacing": "カード間隔 (spacing_pct)",
-                "toggle_hover": "ホバー時にアプリのテーマ色で枠を光らせる (card_colour_hover)",
+                "label_card_shape": "カード縦横比 (0% 横長・50% 正方形・100% 縦長)",
+                "label_spacing": "全体の余白",
+                "label_card_gap": "カード間隔",
+                "toggle_hover": "ホバー時にテーマ色で枠を強調",
+                "toggle_minimal": "ミニマルカード",
+                "toggle_compact": "コンパクト密度",
+                "lbl_theme": "外観",
+                "lbl_card_style": "カードスタイル",
+                "lbl_view_mode": "表示モード",
+                "lbl_icon_size": "アイコンサイズ",
                 "btn_preset_soft": "おすすめソフト萌えプリセット（36% · 112% · ホバー）",
                 "btn_save_tweaks": "設定を保存",
                 "label_language": "言語 / Language",
@@ -322,9 +350,16 @@ struct L10n {
                 "btn_change_icon": "아이콘 변경",
                 "header_launcher_title": "ArtCraft Launcher 외관 설정",
                 "header_launcher_sub": "카드 둥글기, 간격 및 호버 강조 효과를 조정합니다 (app.ron.bak 자동 백업).",
-                "label_card_shape": "카드 모서리 둥글기 (card_shape_pct)",
-                "label_spacing": "카드 간격 (spacing_pct)",
-                "toggle_hover": "호버 시 앱 테마 색상 테두리 강조 (card_colour_hover)",
+                "label_card_shape": "카드 종횡비 (0% 가로 · 50% 정사각 · 100% 세로)",
+                "label_spacing": "전체 여백 밀도",
+                "label_card_gap": "카드 간격",
+                "toggle_hover": "호버 시 테마 색상 테두리 강조",
+                "toggle_minimal": "미니멀 카드",
+                "toggle_compact": "컴팩트 밀도",
+                "lbl_theme": "화면 모드",
+                "lbl_card_style": "카드 스타일",
+                "lbl_view_mode": "보기 모드",
+                "lbl_icon_size": "아이콘 크기",
                 "btn_preset_soft": "추천 소프트 프리셋 (36% · 112% · 호버)",
                 "btn_save_tweaks": "설정 저장",
                 "label_language": "언어 / Language",
@@ -1294,17 +1329,17 @@ final class UICraftEngine: @unchecked Sendable {
 @MainActor
 final class StudioViewModel: ObservableObject {
     enum SidebarTab: String, CaseIterable, Identifiable {
-        case hub = "tab_hub"
         case artcraft = "tab_artcraft"
         case allApps = "tab_all_apps"
         case launcherUI = "tab_launcher"
+        case hub = "tab_hub"
         var id: String { rawValue }
         var icon: String {
             switch self {
-            case .hub: return "rocket.fill"
             case .artcraft: return "sparkles"
             case .allApps: return "square.grid.2x2"
             case .launcherUI: return "slider.horizontal.3"
+            case .hub: return "square.grid.3x3.fill"
             }
         }
     }
@@ -1339,7 +1374,7 @@ final class StudioViewModel: ObservableObject {
             statusBanner = l10n.t("banner_welcome")
         }
     }
-    @Published var tab: SidebarTab = .hub
+    @Published var tab: SidebarTab = .artcraft
     @Published var hubLayout: HubLayoutMode = {
         let saved = UserDefaults.standard.string(forKey: "uicraft.hubLayout") ?? "launchpad"
         return HubLayoutMode(rawValue: saved) ?? .launchpad
@@ -2417,8 +2452,8 @@ struct ContentView: View {
                     .tint(Color(hex: "#EC4899"))
                 }
 
-                // 2x3 Visual Theme Presets Grid
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 230, maximum: 300), spacing: 14)], spacing: 14) {
+                // Clean 2x3 Visual Theme Presets Grid (never ragged 4+2!)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 3), spacing: 14) {
                     ForEach(engine.launcherThemePresets) { preset in
                         launcherPresetCard(preset)
                     }
@@ -2428,7 +2463,7 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(spacing: 16) {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Theme / 明暗").font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
+                            Text(L.t("lbl_theme")).font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
                             Picker("", selection: $vm.launcherTheme) {
                                 Text("System").tag("System")
                                 Text("Dark").tag("Dark")
@@ -2438,7 +2473,7 @@ struct ContentView: View {
                             .labelsHidden()
                         }
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Card Style / 卡片风").font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
+                            Text(L.t("lbl_card_style")).font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
                             Picker("", selection: $vm.launcherCardLook) {
                                 Text("Modern").tag("Modern")
                                 Text("Classic").tag("Classic")
@@ -2447,7 +2482,7 @@ struct ContentView: View {
                             .labelsHidden()
                         }
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("View / 视图模式").font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
+                            Text(L.t("lbl_view_mode")).font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
                             Picker("", selection: $vm.launcherViewMode) {
                                 Text("Grid").tag("Grid")
                                 Text("List").tag("List")
@@ -2456,7 +2491,7 @@ struct ContentView: View {
                             .labelsHidden()
                         }
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Icon Size / 图标大小").font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
+                            Text(L.t("lbl_icon_size")).font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
                             Picker("", selection: $vm.launcherIconSize) {
                                 Text("Small").tag("Small")
                                 Text("Medium").tag("Medium")
@@ -2493,7 +2528,7 @@ struct ContentView: View {
 
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
-                            Text("卡片间隙比例 / Card Gap")
+                            Text(L.t("label_card_gap"))
                             Spacer()
                             Text("\(Int(vm.cardGapPct))%")
                                 .foregroundColor(Color(hex: "#A855F7"))
@@ -2505,9 +2540,9 @@ struct ContentView: View {
                     HStack(spacing: 22) {
                         Toggle(L.t("toggle_hover"), isOn: $vm.cardColourHover)
                             .toggleStyle(.switch)
-                        Toggle("极简无文字卡片 / Minimal", isOn: $vm.cardMinimal)
+                        Toggle(L.t("toggle_minimal"), isOn: $vm.cardMinimal)
                             .toggleStyle(.switch)
-                        Toggle("紧凑密度 / Compact", isOn: $vm.compactDensity)
+                        Toggle(L.t("toggle_compact"), isOn: $vm.compactDensity)
                             .toggleStyle(.switch)
                     }
                 }
