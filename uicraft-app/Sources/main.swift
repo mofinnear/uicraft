@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.4.1"
+let UICRAFT_VERSION = "1.5.0"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -816,17 +816,278 @@ final class UICraftEngine: @unchecked Sendable {
         } catch {}
     }
 
-    func readLauncherCardShape() -> (shapePct: Int, spacingPct: Int, colourHover: Bool) {
+    struct LauncherAppearanceConfig {
+        var shapePct: Int = 52
+        var spacingPct: Int = 116
+        var gapPct: Int = 120
+        var colourHover: Bool = true
+        var minimal: Bool = false
+        var compact: Bool = false
+        var theme: String = "System"      // System | Dark | Light
+        var cardLook: String = "Modern"   // Modern | Classic
+        var iconSize: String = "Large"    // Small | Medium | Large
+        var suiteThemeId: String = "uicraft.soft-kawaii"
+        var seedNeutralLight: String = "#F5F3F7"
+        var seedNeutralDark: String = "#1B1924"
+        var seedAccentLight: String = "#DB2777"
+        var seedAccentDark: String = "#F472B6"
+        var controlRadius: Double = 7.0
+        var panelRadius: Double = 10.0
+        var windowRadius: Double = 12.0
+    }
+
+    struct LauncherThemePreset: Identifiable {
+        let id: String
+        let nameZh: String
+        let nameEn: String
+        let descZh: String
+        let descEn: String
+        let accentHex: String
+        let isLightPreview: Bool
+        let config: LauncherAppearanceConfig
+    }
+
+    let launcherThemePresets: [LauncherThemePreset] = [
+        LauncherThemePreset(
+            id: "soft-kawaii",
+            nameZh: "软萌柔光画廊",
+            nameEn: "Soft Kawaii Gallery",
+            descZh: "全套件柔粉高亮 + 大圆角 + 舒展留白 + 悬停柔光，萌系图标绝配",
+            descEn: "Suite-wide rose accent, soft squircle corners, airy rhythm & hover glow",
+            accentHex: "#EC4899",
+            isLightPreview: false,
+            config: LauncherAppearanceConfig(
+                shapePct: 52, spacingPct: 116, gapPct: 120, colourHover: true, minimal: false, compact: false,
+                theme: "System", cardLook: "Modern", iconSize: "Large",
+                suiteThemeId: "uicraft.soft-kawaii",
+                seedNeutralLight: "#F5F3F7", seedNeutralDark: "#1B1924",
+                seedAccentLight: "#DB2777", seedAccentDark: "#F472B6",
+                controlRadius: 7.0, panelRadius: 10.0, windowRadius: 12.0
+            )
+        ),
+        LauncherThemePreset(
+            id: "swiss-minimal",
+            nameZh: "极简瑞士画报",
+            nameEn: "Swiss Minimalist",
+            descZh: "全套件钴蓝高对比 + 极简去噪卡片，克制现代设计感",
+            descEn: "Suite-wide Swiss cobalt contrast, minimal cards & crisp geometry",
+            accentHex: "#38BDF8",
+            isLightPreview: false,
+            config: LauncherAppearanceConfig(
+                shapePct: 28, spacingPct: 112, gapPct: 114, colourHover: true, minimal: true, compact: false,
+                theme: "System", cardLook: "Modern", iconSize: "Large",
+                suiteThemeId: "uicraft.swiss-minimal",
+                seedNeutralLight: "#F4F5F7", seedNeutralDark: "#181A1F",
+                seedAccentLight: "#2563EB", seedAccentDark: "#60A5FA",
+                controlRadius: 5.0, panelRadius: 8.0, windowRadius: 10.0
+            )
+        ),
+        LauncherThemePreset(
+            id: "arctic-darkroom",
+            nameZh: "冰川暗房",
+            nameEn: "Arctic Darkroom",
+            descZh: "全套件深蓝灰暗房 + 冰川天蓝，修图/设计久看不偏色",
+            descEn: "Suite-wide deep slate darkroom with glacier-blue accent for photo/CAD work",
+            accentHex: "#60A5FA",
+            isLightPreview: false,
+            config: LauncherAppearanceConfig(
+                shapePct: 36, spacingPct: 112, gapPct: 112, colourHover: true, minimal: false, compact: false,
+                theme: "Dark", cardLook: "Modern", iconSize: "Medium",
+                suiteThemeId: "uicraft.arctic-darkroom",
+                seedNeutralLight: "#EDF2F7", seedNeutralDark: "#111827",
+                seedAccentLight: "#0284C7", seedAccentDark: "#38BDF8",
+                controlRadius: 6.0, panelRadius: 9.0, windowRadius: 12.0
+            )
+        ),
+        LauncherThemePreset(
+            id: "porcelain-daylight",
+            nameZh: "晴昼纸感",
+            nameEn: "Porcelain Daylight",
+            descZh: "全套件暖白宣纸浅色 + 清透青蓝，明亮舒适不刺眼",
+            descEn: "Suite-wide warm porcelain daylight surfaces with sky-blue highlights",
+            accentHex: "#0EA5E9",
+            isLightPreview: true,
+            config: LauncherAppearanceConfig(
+                shapePct: 40, spacingPct: 114, gapPct: 116, colourHover: true, minimal: false, compact: false,
+                theme: "Light", cardLook: "Modern", iconSize: "Large",
+                suiteThemeId: "uicraft.porcelain-daylight",
+                seedNeutralLight: "#F7F6F2", seedNeutralDark: "#1C1D22",
+                seedAccentLight: "#0284C7", seedAccentDark: "#38BDF8",
+                controlRadius: 6.0, panelRadius: 10.0, windowRadius: 12.0
+            )
+        ),
+        LauncherThemePreset(
+            id: "matcha-cream",
+            nameZh: "抹茶奶霜护眼",
+            nameEn: "Matcha Cream",
+            descZh: "全套件低饱和护眼抹茶绿 + 温润微暖灰，治愈系创作氛围",
+            descEn: "Suite-wide calm matcha-green accent on warm neutral surfaces",
+            accentHex: "#10B981",
+            isLightPreview: false,
+            config: LauncherAppearanceConfig(
+                shapePct: 44, spacingPct: 110, gapPct: 108, colourHover: true, minimal: false, compact: false,
+                theme: "System", cardLook: "Modern", iconSize: "Medium",
+                suiteThemeId: "uicraft.matcha-cream",
+                seedNeutralLight: "#F3F5F2", seedNeutralDark: "#171D1A",
+                seedAccentLight: "#059669", seedAccentDark: "#34D399",
+                controlRadius: 7.0, panelRadius: 10.0, windowRadius: 12.0
+            )
+        ),
+        LauncherThemePreset(
+            id: "official-classic",
+            nameZh: "原生经典硬朗",
+            nameEn: "Official Classic",
+            descZh: "一键还原 ArtCraft 官方默认全局主题与经典直角卡片",
+            descEn: "Restore official ArtCraft suite theme & classic square cards",
+            accentHex: "#94A3B8",
+            isLightPreview: false,
+            config: LauncherAppearanceConfig(
+                shapePct: 0, spacingPct: 100, gapPct: 100, colourHover: false, minimal: false, compact: false,
+                theme: "System", cardLook: "Classic", iconSize: "Medium",
+                suiteThemeId: "craft.artcraft",
+                seedNeutralLight: "#F0F0F0", seedNeutralDark: "#535353",
+                seedAccentLight: "#378EF0", seedAccentDark: "#78ADF6",
+                controlRadius: 0.0, panelRadius: 0.0, windowRadius: 0.0
+            )
+        ),
+    ]
+
+    func readLauncherAppearance() -> LauncherAppearanceConfig {
         guard let text = try? String(contentsOf: launcherAppRonURL, encoding: .utf8) else {
-            return (24, 108, true)
+            return LauncherAppearanceConfig()
         }
-        let shape = extractInt(pattern: "card_shape_pct:\\s*(\\d+)", in: text) ?? 0
-        let spacing = extractInt(pattern: "spacing_pct:\\s*(\\d+)", in: text) ?? 100
-        let hover = matchesRegex("card_colour_hover:\\s*true", in: text)
-        return (shape, spacing, hover)
+        return LauncherAppearanceConfig(
+            shapePct: extractInt(pattern: "card_shape_pct:\\s*(\\d+)", in: text) ?? 36,
+            spacingPct: extractInt(pattern: "spacing_pct:\\s*(\\d+)", in: text) ?? 112,
+            gapPct: extractInt(pattern: "card_gap_pct:\\s*(\\d+)", in: text) ?? 100,
+            colourHover: matchesRegex("card_colour_hover:\\s*true", in: text),
+            minimal: matchesRegex("card_minimal:\\s*true", in: text),
+            compact: matchesRegex("compact_density:\\s*true", in: text),
+            theme: extractString(pattern: ",theme:\\s*(System|Dark|Light)", in: text) ?? "System",
+            cardLook: extractString(pattern: "card_look:\\s*(Modern|Classic)", in: text) ?? "Modern",
+            iconSize: extractString(pattern: "icon_size:\\s*(Small|Medium|Large)", in: text) ?? "Medium"
+        )
     }
 
     func writeLauncherAppearance(shapePct: Int, spacingPct: Int, colourHover: Bool) -> Result<Void, Error> {
+        var cfg = readLauncherAppearance()
+        cfg.shapePct = shapePct
+        cfg.spacingPct = spacingPct
+        cfg.colourHover = colourHover
+        return writeLauncherAppearance(cfg)
+    }
+
+    var suiteThemesDir: URL {
+        URL(fileURLWithPath: NSHomeDirectory())
+            .appendingPathComponent("Library/Application Support/ArtCraft/themes")
+    }
+
+    /// Writes a standard `craft-design-theme` v1 JSON to ArtCraft's shared Suite Theme library
+    /// and atomically updates `selection.json`, restyling ALL installed Craft apps (Launcher, PhotoCraft, CADCraft, etc.) live!
+    func applySuiteThemePreset(_ preset: LauncherThemePreset) -> Result<Void, Error> {
+        do {
+            let cfg = preset.config
+            let themesDir = suiteThemesDir
+            let libDir = themesDir.appendingPathComponent("library")
+            try FileManager.default.createDirectory(at: libDir, withIntermediateDirectories: true)
+
+            var bumpLibraryRev = false
+            if !cfg.suiteThemeId.hasPrefix("craft.") {
+                let themeObj: [String: Any] = [
+                    "schema": "craft-design-theme",
+                    "schema_version": 1,
+                    "id": cfg.suiteThemeId,
+                    "name": "\(preset.nameEn) (UICraft)",
+                    "version": 1,
+                    "variants": "both",
+                    "contrast_intent": "standard",
+                    "seeds": [
+                        "neutral": cfg.seedNeutralDark,
+                        "accent": cfg.seedAccentDark,
+                        "status": [
+                            "good": "#52C478",
+                            "warn": "#E8B046",
+                            "bad": "#F06060",
+                            "info": cfg.seedAccentDark,
+                        ],
+                    ],
+                    "shape": [
+                        "edge": "flat",
+                        "radius": [
+                            "button": cfg.controlRadius,
+                            "control": cfg.controlRadius,
+                            "panel": cfg.panelRadius,
+                            "popup": cfg.panelRadius,
+                            "window": cfg.windowRadius,
+                        ],
+                        "wells": "round",
+                    ],
+                    "light": [
+                        "seeds": [
+                            "neutral": cfg.seedNeutralLight,
+                            "accent": cfg.seedAccentLight,
+                            "status": [
+                                "good": "#2E8B57",
+                                "warn": "#B7791F",
+                                "bad": "#C53030",
+                                "info": cfg.seedAccentLight,
+                            ],
+                        ],
+                    ],
+                    "dark": [
+                        "seeds": [
+                            "neutral": cfg.seedNeutralDark,
+                            "accent": cfg.seedAccentDark,
+                            "status": [
+                                "good": "#52C478",
+                                "warn": "#E8B046",
+                                "bad": "#F06060",
+                                "info": cfg.seedAccentDark,
+                            ],
+                        ],
+                    ],
+                ]
+                let themeData = try JSONSerialization.data(withJSONObject: themeObj, options: [.prettyPrinted, .sortedKeys])
+                let themeURL = libDir.appendingPathComponent("\(cfg.suiteThemeId).json")
+                try themeData.write(to: themeURL, options: .atomic)
+                bumpLibraryRev = true
+            }
+
+            // Read existing selection.json to bump revision cleanly without clobbering unknown keys
+            let selURL = themesDir.appendingPathComponent("selection.json")
+            var sel: [String: Any] = [:]
+            if let existing = try? Data(contentsOf: selURL),
+               let obj = try? JSONSerialization.jsonObject(with: existing) as? [String: Any] {
+                sel = obj
+            }
+            let prevRev = (sel["revision"] as? Int) ?? 0
+            let prevLibRev = (sel["library_revision"] as? Int) ?? 0
+            var suite = (sel["suite"] as? [String: Any]) ?? [:]
+            suite["theme"] = [
+                "light": cfg.suiteThemeId,
+                "dark": cfg.suiteThemeId,
+            ]
+            suite["mode"] = cfg.theme.lowercased()
+            suite["size"] = cfg.compact ? "compact" : "comfortable"
+
+            sel["schema_version"] = 2
+            sel["revision"] = prevRev + 1
+            sel["library_revision"] = bumpLibraryRev ? (prevLibRev + 1) : prevLibRev
+            sel["suite"] = suite
+            sel["written_by"] = "uicraft \(UICRAFT_VERSION)"
+
+            let selData = try JSONSerialization.data(withJSONObject: sel, options: [.prettyPrinted, .sortedKeys])
+            try selData.write(to: selURL, options: .atomic)
+
+            // Also ensure ArtCraft Launcher follows Suite theme & applies layout tweaks
+            _ = writeLauncherAppearance(cfg)
+            return .success(())
+        } catch {
+            return .failure(error)
+        }
+    }
+
+    func writeLauncherAppearance(_ cfg: LauncherAppearanceConfig) -> Result<Void, Error> {
         do {
             var text = try String(contentsOf: launcherAppRonURL, encoding: .utf8)
             let backup = launcherAppRonURL.deletingLastPathComponent().appendingPathComponent("app.ron.bak")
@@ -834,9 +1095,18 @@ final class UICraftEngine: @unchecked Sendable {
                 try text.write(to: backup, atomically: true, encoding: .utf8)
             }
             var hitCount = 0
-            (text, hitCount) = replaceFirstRegex("card_shape_pct:\\s*\\d+", with: "card_shape_pct:\(shapePct)", in: text, hits: hitCount)
-            (text, hitCount) = replaceFirstRegex("spacing_pct:\\s*\\d+", with: "spacing_pct:\(spacingPct)", in: text, hits: hitCount)
-            (text, hitCount) = replaceFirstRegex("card_colour_hover:\\s*(true|false)", with: "card_colour_hover:\(colourHover ? "true" : "false")", in: text, hits: hitCount)
+            // Update BOTH top-level fields and nested theme_layouts entries so changes always take effect!
+            (text, hitCount) = replaceAllRegex("card_shape_pct:\\s*\\d+", with: "card_shape_pct:\(cfg.shapePct)", in: text, hits: hitCount)
+            (text, hitCount) = replaceAllRegex("spacing_pct:\\s*\\d+", with: "spacing_pct:\(cfg.spacingPct)", in: text, hits: hitCount)
+            (text, hitCount) = replaceAllRegex("card_gap_pct:\\s*\\d+", with: "card_gap_pct:\(cfg.gapPct)", in: text, hits: hitCount)
+            (text, hitCount) = replaceAllRegex("card_colour_hover:\\s*(true|false)", with: "card_colour_hover:\(cfg.colourHover ? "true" : "false")", in: text, hits: hitCount)
+            (text, _) = replaceAllRegex("card_minimal:\\s*(true|false)", with: "card_minimal:\(cfg.minimal ? "true" : "false")", in: text, hits: hitCount)
+            (text, _) = replaceAllRegex("card_look:\\s*(Modern|Classic)", with: "card_look:\(cfg.cardLook)", in: text, hits: hitCount)
+            (text, _) = replaceFirstRegex("compact_density:\\s*(true|false)", with: "compact_density:\(cfg.compact ? "true" : "false")", in: text, hits: hitCount)
+            (text, _) = replaceFirstRegex("icon_size:\\s*(Small|Medium|Large)", with: "icon_size:\(cfg.iconSize)", in: text, hits: hitCount)
+            (text, _) = replaceFirstRegex(",theme:\\s*(System|Dark|Light)", with: ",theme:\(cfg.theme)", in: text, hits: hitCount)
+            (text, _) = replaceFirstRegex("theme_source:\\s*(Suite|ArtCraft|Legacy|Mine)", with: "theme_source:Suite", in: text, hits: hitCount)
+            (text, _) = replaceFirstRegex("card_minimal_by_theme:\\s*(true|false)", with: "card_minimal_by_theme:false", in: text, hits: hitCount)
             (text, _) = replaceFirstRegex("card_look_by_theme:\\s*(true|false)", with: "card_look_by_theme:false", in: text, hits: hitCount)
             (text, _) = replaceFirstRegex("spacing_by_theme:\\s*(true|false)", with: "spacing_by_theme:false", in: text, hits: hitCount)
 
@@ -857,9 +1127,25 @@ final class UICraftEngine: @unchecked Sendable {
         return Int(text[range])
     }
 
+    private func extractString(pattern: String, in text: String) -> String? {
+        guard let re = try? NSRegularExpression(pattern: pattern),
+              let match = re.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)),
+              let range = Range(match.range(at: 1), in: text) else { return nil }
+        return String(text[range])
+    }
+
     private func matchesRegex(_ pattern: String, in text: String) -> Bool {
         guard let re = try? NSRegularExpression(pattern: pattern) else { return false }
         return re.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
+    }
+
+    private func replaceAllRegex(_ pattern: String, with replacement: String, in text: String, hits: Int) -> (String, Int) {
+        guard let re = try? NSRegularExpression(pattern: pattern) else { return (text, hits) }
+        let full = NSRange(text.startIndex..., in: text)
+        let matches = re.numberOfMatches(in: text, range: full)
+        guard matches > 0 else { return (text, hits) }
+        let updated = re.stringByReplacingMatches(in: text, range: full, withTemplate: replacement)
+        return (updated, hits + matches)
     }
 
     private func replaceFirstRegex(_ pattern: String, with replacement: String, in text: String, hits: Int) -> (String, Int) {
@@ -910,9 +1196,16 @@ final class StudioViewModel: ObservableObject {
     @Published var searchText: String = ""
     @Published var selectedBackdrop: BackdropPreset = .none
 
-    @Published var cardShapePct: Double = 24
-    @Published var spacingPct: Double = 108
+    @Published var cardShapePct: Double = 52
+    @Published var spacingPct: Double = 116
+    @Published var cardGapPct: Double = 120
     @Published var cardColourHover: Bool = true
+    @Published var cardMinimal: Bool = false
+    @Published var compactDensity: Bool = false
+    @Published var launcherTheme: String = "System"
+    @Published var launcherCardLook: String = "Modern"
+    @Published var launcherIconSize: String = "Large"
+    @Published var selectedLauncherPresetId: String = "soft-kawaii"
 
     private let engine = UICraftEngine.shared
 
@@ -936,10 +1229,16 @@ final class StudioViewModel: ObservableObject {
             selectedPackId = first.id
         }
 
-        let ron = engine.readLauncherCardShape()
+        let ron = engine.readLauncherAppearance()
         cardShapePct = Double(ron.shapePct)
         spacingPct = Double(ron.spacingPct)
+        cardGapPct = Double(ron.gapPct)
         cardColourHover = ron.colourHover
+        cardMinimal = ron.minimal
+        compactDensity = ron.compact
+        launcherTheme = ron.theme
+        launcherCardLook = ron.cardLook
+        launcherIconSize = ron.iconSize
 
         Task.detached(priority: .userInitiated) { [engine] in
             let apps = engine.scanInstalledMacApps()
@@ -1105,12 +1404,39 @@ final class StudioViewModel: ObservableObject {
         }
     }
 
+    func applyLauncherPreset(_ preset: UICraftEngine.LauncherThemePreset) {
+        selectedLauncherPresetId = preset.id
+        let c = preset.config
+        cardShapePct = Double(c.shapePct)
+        spacingPct = Double(c.spacingPct)
+        cardGapPct = Double(c.gapPct)
+        cardColourHover = c.colourHover
+        cardMinimal = c.minimal
+        compactDensity = c.compact
+        launcherTheme = c.theme
+        launcherCardLook = c.cardLook
+        launcherIconSize = c.iconSize
+        switch engine.applySuiteThemePreset(preset) {
+        case .success:
+            statusBanner = "✅ 已将「\(preset.nameZh)」应用到 ArtCraft 全家桶全局主题与 Launcher！"
+        case .failure(let err):
+            statusBanner = String(format: l10n.t("banner_tweak_fail"), err.localizedDescription)
+        }
+    }
+
     func applyLauncherTweaks() {
-        switch engine.writeLauncherAppearance(
+        let cfg = UICraftEngine.LauncherAppearanceConfig(
             shapePct: Int(cardShapePct),
             spacingPct: Int(spacingPct),
-            colourHover: cardColourHover
-        ) {
+            gapPct: Int(cardGapPct),
+            colourHover: cardColourHover,
+            minimal: cardMinimal,
+            compact: compactDensity,
+            theme: launcherTheme,
+            cardLook: launcherCardLook,
+            iconSize: launcherIconSize
+        )
+        switch engine.writeLauncherAppearance(cfg) {
         case .success:
             statusBanner = String(format: l10n.t("banner_tweak_ok"), Int(cardShapePct), Int(spacingPct))
         case .failure(let err):
@@ -1545,17 +1871,71 @@ struct ContentView: View {
         }
     }
 
-    // MARK: Tab 3 - Launcher UI Beautifier
+    // MARK: Tab 3 - Launcher UI Theme Studio (Powered by Impeccable + Better-UI Presets)
     private var launcherUIView: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                Text(L.t("header_launcher_title"))
-                    .font(.system(size: 20, weight: .bold))
-                Text(L.t("header_launcher_sub"))
-                    .font(.system(size: 12))
-                    .foregroundColor(.secondary)
+            VStack(alignment: .leading, spacing: 20) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(L.t("header_launcher_title"))
+                            .font(.system(size: 20, weight: .bold))
+                        Text(L.t("header_launcher_sub"))
+                            .font(.system(size: 12))
+                            .foregroundColor(.secondary)
+                    }
+                    Spacer()
+                    Button {
+                        vm.applyLauncherTweaks()
+                    } label: {
+                        Label(L.t("btn_save_tweaks"), systemImage: "checkmark.circle.fill")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Color(hex: "#EC4899"))
+                }
 
+                // 2x3 Visual Theme Presets Grid
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 230, maximum: 300), spacing: 14)], spacing: 14) {
+                    ForEach(engine.launcherThemePresets) { preset in
+                        launcherPresetCard(preset)
+                    }
+                }
+
+                // Fine-Tuning Studio Controls
                 VStack(alignment: .leading, spacing: 16) {
+                    HStack(spacing: 16) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Theme / 明暗").font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
+                            Picker("", selection: $vm.launcherTheme) {
+                                Text("System").tag("System")
+                                Text("Dark").tag("Dark")
+                                Text("Light").tag("Light")
+                            }
+                            .pickerStyle(.segmented)
+                            .labelsHidden()
+                        }
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Card Style / 卡片风").font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
+                            Picker("", selection: $vm.launcherCardLook) {
+                                Text("Modern").tag("Modern")
+                                Text("Classic").tag("Classic")
+                            }
+                            .pickerStyle(.segmented)
+                            .labelsHidden()
+                        }
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Icon Size / 图标大小").font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
+                            Picker("", selection: $vm.launcherIconSize) {
+                                Text("Small").tag("Small")
+                                Text("Medium").tag("Medium")
+                                Text("Large").tag("Large")
+                            }
+                            .pickerStyle(.segmented)
+                            .labelsHidden()
+                        }
+                    }
+
+                    Divider().opacity(0.25)
+
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
                             Text(L.t("label_card_shape"))
@@ -1578,30 +1958,98 @@ struct ContentView: View {
                         Slider(value: $vm.spacingPct, in: 80...140, step: 2)
                     }
 
-                    Toggle(L.t("toggle_hover"), isOn: $vm.cardColourHover)
-                        .toggleStyle(.switch)
-
-                    HStack(spacing: 12) {
-                        Button(L.t("btn_preset_soft")) {
-                            vm.cardShapePct = 36
-                            vm.spacingPct = 112
-                            vm.cardColourHover = true
-                            vm.applyLauncherTweaks()
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("卡片间隙比例 / Card Gap")
+                            Spacer()
+                            Text("\(Int(vm.cardGapPct))%")
+                                .foregroundColor(Color(hex: "#A855F7"))
+                                .monospacedDigit()
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color(hex: "#EC4899"))
+                        Slider(value: $vm.cardGapPct, in: 60...160, step: 4)
+                    }
 
-                        Button(L.t("btn_save_tweaks")) {
-                            vm.applyLauncherTweaks()
-                        }
-                        .buttonStyle(.bordered)
+                    HStack(spacing: 22) {
+                        Toggle(L.t("toggle_hover"), isOn: $vm.cardColourHover)
+                            .toggleStyle(.switch)
+                        Toggle("极简无文字卡片 / Minimal", isOn: $vm.cardMinimal)
+                            .toggleStyle(.switch)
+                        Toggle("紧凑密度 / Compact", isOn: $vm.compactDensity)
+                            .toggleStyle(.switch)
                     }
                 }
                 .padding(18)
                 .background(Color(hex: "#191D26"))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Color.white.opacity(0.07), lineWidth: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
             .padding(22)
+        }
+    }
+
+    private func launcherPresetCard(_ preset: UICraftEngine.LauncherThemePreset) -> some View {
+        let selected = vm.selectedLauncherPresetId == preset.id
+        let isZh = vm.language.resolved == .zhHans || vm.language.resolved == .zhHant
+        let r = CGFloat(preset.config.shapePct) * 0.16
+        let previewBg = preset.isLightPreview ? Color(hex: "#F1F5F9") : Color(hex: "#0F131C")
+        let cardFill = preset.isLightPreview ? Color.white : Color(hex: "#1C2230")
+        let barColor = preset.isLightPreview ? Color.black.opacity(0.14) : Color.white.opacity(0.18)
+
+        return VStack(alignment: .leading, spacing: 10) {
+            // Live miniature visual mockup of the preset
+            HStack(spacing: preset.config.compact ? 5 : 8) {
+                ForEach(0..<3, id: \.self) { i in
+                    VStack(alignment: .leading, spacing: 5) {
+                        RoundedRectangle(cornerRadius: max(3, r * 0.7), style: .continuous)
+                            .fill(Color(hex: preset.accentHex).opacity(i == 0 ? 0.9 : 0.45))
+                            .frame(width: preset.config.iconSize == "Large" ? 22 : (preset.config.iconSize == "Small" ? 14 : 18),
+                                   height: preset.config.iconSize == "Large" ? 22 : (preset.config.iconSize == "Small" ? 14 : 18))
+                        RoundedRectangle(cornerRadius: 2).fill(barColor).frame(height: 4)
+                        if !preset.config.minimal {
+                            RoundedRectangle(cornerRadius: 2).fill(barColor.opacity(0.6)).frame(width: 34, height: 3)
+                        }
+                    }
+                    .padding(7)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(cardFill)
+                    .clipShape(RoundedRectangle(cornerRadius: r, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: r, style: .continuous)
+                            .stroke(i == 0 && preset.config.colourHover ? Color(hex: preset.accentHex).opacity(0.85) : barColor.opacity(0.4), lineWidth: 1)
+                    )
+                }
+            }
+            .padding(10)
+            .background(previewBg)
+            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+
+            HStack {
+                Text(isZh ? preset.nameZh : preset.nameEn)
+                    .font(.system(size: 13.5, weight: .bold))
+                    .foregroundColor(.white)
+                Spacer()
+                if selected {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.system(size: 14))
+                        .foregroundColor(Color(hex: preset.accentHex))
+                }
+            }
+
+            Text(isZh ? preset.descZh : preset.descEn)
+                .font(.system(size: 11))
+                .foregroundColor(.white.opacity(0.62))
+                .lineLimit(2)
+        }
+        .padding(12)
+        .background(selected ? Color(hex: "#23293A") : Color(hex: "#181C26"))
+        .overlay(
+            RoundedRectangle(cornerRadius: 13, style: .continuous)
+                .stroke(selected ? Color(hex: preset.accentHex) : Color.white.opacity(0.08), lineWidth: selected ? 1.8 : 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+        .contentShape(Rectangle())
+        .onTapGesture {
+            vm.applyLauncherPreset(preset)
         }
     }
 }
@@ -1701,6 +2149,21 @@ func runCLIIfNeeded() -> Bool {
             UICraftEngine.shared.refreshDock(wait: true)
         }
         return true
+    }
+    if let idx = args.firstIndex(of: "--apply-theme") {
+        let presetId = (idx + 1 < args.count && !args[idx + 1].hasPrefix("-")) ? args[idx + 1] : "soft-kawaii"
+        guard let preset = UICraftEngine.shared.launcherThemePresets.first(where: { $0.id == presetId }) else {
+            fputs("Error: theme preset '\(presetId)' not found. Available: \(UICraftEngine.shared.launcherThemePresets.map(\.id).joined(separator: ", "))\n", stderr)
+            exit(1)
+        }
+        switch UICraftEngine.shared.applySuiteThemePreset(preset) {
+        case .success:
+            print("OK: Applied suite theme '\(preset.id)' -> \(UICraftEngine.shared.suiteThemesDir.path)")
+            exit(0)
+        case .failure(let e):
+            fputs("FAIL: \(e.localizedDescription)\n", stderr)
+            exit(1)
+        }
     }
     if let idx = args.firstIndex(of: "--set-icon") {
         guard idx + 2 < args.count,
