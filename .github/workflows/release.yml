@@ -1,0 +1,66 @@
+name: Build & Release UICraft (macOS Universal)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine release version
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+            VER="${TAG#v}"
+          else
+            TAG="v1.0.0"
+            VER="1.0.0"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Build Universal macOS DMG & SHA256SUMS.txt
+        env:
+          BUILD_TMP: ${{ runner.temp }}/uicraft-build
+        run: |
+          chmod +x ./uicraft-app/build_uicraft.sh
+          ./uicraft-app/build_uicraft.sh --release "${{ steps.meta.outputs.version }}"
+
+      - name: Verify Release Artifacts
+        env:
+          DIST: ${{ runner.temp }}/uicraft-build/dist
+          VER: ${{ steps.meta.outputs.version }}
+        run: |
+          ls -lh "$DIST"
+          (cd "$DIST" && shasum -a 256 -c SHA256SUMS.txt)
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: UICraft ${{ steps.meta.outputs.tag }} — Kawaii UI & App Icon Studio
+          generate_release_notes: true
+          body: |
+            Open-source release of **UICraft** for macOS 13+ (Universal Binary: Apple Silicon `arm64` + Intel `x86_64`), built reproducibly via GitHub Actions.
+
+            ### Highlights
+            - **5 Built-in Kawaii Icon Packs** (35 crisp squircle icons), defaulting to **Minimalist Flat Kawaii (`flat-kawaii`)**
+            - **Non-Destructive macOS Icon Engine** (`NSWorkspace.shared.setIcon`, preserves code signatures, 1-click restore) + automatic `ArtCraft Launcher` `app-icon-overrides/` sync
+            - **Promote to Any macOS App**: scan `/Applications`, `/Applications/Utilities`, and `~/Applications` and apply unified squircle icons with optional gradient backdrops
+            - **ArtCraft Launcher Appearance Tweaker**: customize card roundness, spacing, and hover highlights with automatic `app.ron.bak` backup
+            - **Dual GUI + CLI Mode** (`--list-packs`, `--apply-pack`, `--set-icon`, `--restore-all`)
+
+            > Note: Community builds are ad-hoc signed. On first launch, right-click `UICraft.app` → **Open** (or run `xattr -dr com.apple.quarantine /Applications/UICraft.app`).
+          files: |
+            ${{ runner.temp }}/uicraft-build/dist/uicraft-${{ steps.meta.outputs.version }}-macos-universal.dmg
+            ${{ runner.temp }}/uicraft-build/dist/SHA256SUMS.txt
