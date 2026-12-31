@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.5.2"
+let UICRAFT_VERSION = "1.5.3"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -723,6 +723,11 @@ final class UICraftEngine: @unchecked Sendable {
                         applied += 1
                     } else {
                         failed.append(target.name)
+                        // Circuit-breaker: if macOS blocks the first bundle icon write (App Management permission),
+                        // stop spamming setIcon on remaining apps so the user doesn't get 10+ repeated notifications!
+                        if applied == 0 && failed.count == 1 {
+                            break
+                        }
                     }
                 } else {
                     failed.append(target.name)
@@ -834,6 +839,19 @@ final class UICraftEngine: @unchecked Sendable {
         var controlRadius: Double = 7.0
         var panelRadius: Double = 10.0
         var windowRadius: Double = 12.0
+        // Explicit high-contrast surface pins so skin changes are unmistakable!
+        var darkBg: String = "#191224"
+        var darkPanel: String = "#241A33"
+        var darkChrome: String = "#130D1C"
+        var darkSunken: String = "#150F20"
+        var darkBorder: String = "#3D2C56"
+        var darkHover: String = "#2F2242"
+        var lightBg: String = "#FDF4F8"
+        var lightPanel: String = "#FFFFFF"
+        var lightChrome: String = "#F8E8F0"
+        var lightSunken: String = "#F5E2EC"
+        var lightBorder: String = "#EBCAD9"
+        var lightHover: String = "#F6E4EE"
     }
 
     struct LauncherThemePreset: Identifiable {
@@ -850,87 +868,97 @@ final class UICraftEngine: @unchecked Sendable {
     let launcherThemePresets: [LauncherThemePreset] = [
         LauncherThemePreset(
             id: "soft-kawaii",
-            nameZh: "软萌柔光画廊",
-            nameEn: "Soft Kawaii Gallery",
-            descZh: "全套件柔粉高亮 + 柔和圆角 + 舒展留白 + 悬停柔光，萌系图标绝配",
-            descEn: "Suite-wide rose accent, soft rounded corners, airy rhythm & hover glow",
-            accentHex: "#EC4899",
+            nameZh: "樱花莓果暗房",
+            nameEn: "Sakura Berry Studio",
+            descZh: "深莓紫绒面卡片 + 樱粉高亮 + 柔和圆角，与萌系图标绝配",
+            descEn: "Velvet berry-purple surfaces, sakura rose accent & soft rounded corners",
+            accentHex: "#F472B6",
             isLightPreview: false,
             config: LauncherAppearanceConfig(
                 shapePct: 0, spacingPct: 104, gapPct: 112, colourHover: true, minimal: false, compact: false,
                 theme: "System", cardLook: "Modern", iconSize: "Medium",
                 suiteThemeId: "uicraft.soft-kawaii",
-                seedNeutralLight: "#F5F3F7", seedNeutralDark: "#1E1B26",
+                seedNeutralLight: "#FDF4F8", seedNeutralDark: "#191224",
                 seedAccentLight: "#DB2777", seedAccentDark: "#F472B6",
-                controlRadius: 8.0, panelRadius: 12.0, windowRadius: 14.0
+                controlRadius: 8.0, panelRadius: 12.0, windowRadius: 14.0,
+                darkBg: "#191224", darkPanel: "#251B35", darkChrome: "#130D1C", darkSunken: "#150F20", darkBorder: "#402E5C", darkHover: "#322447",
+                lightBg: "#FDF4F8", lightPanel: "#FFFFFF", lightChrome: "#F8E8F0", lightSunken: "#F5E2EC", lightBorder: "#EBCAD9", lightHover: "#F6E4EE"
             )
         ),
         LauncherThemePreset(
             id: "swiss-minimal",
             nameZh: "极简瑞士画报",
             nameEn: "Swiss Minimalist",
-            descZh: "全套件钴蓝高对比 + 极简去噪卡片，克制现代设计感",
-            descEn: "Suite-wide Swiss cobalt contrast, minimal cards & crisp geometry",
-            accentHex: "#38BDF8",
+            descZh: "纯净瑞士灰 + 钴蓝高亮 + 极简无冗余文字卡片",
+            descEn: "Crisp Swiss contrast, cobalt accent & minimal clutter-free cards",
+            accentHex: "#60A5FA",
             isLightPreview: false,
             config: LauncherAppearanceConfig(
                 shapePct: 0, spacingPct: 104, gapPct: 110, colourHover: true, minimal: true, compact: false,
                 theme: "System", cardLook: "Modern", iconSize: "Medium",
                 suiteThemeId: "uicraft.swiss-minimal",
-                seedNeutralLight: "#F4F5F7", seedNeutralDark: "#181A1F",
+                seedNeutralLight: "#F3F5F8", seedNeutralDark: "#111318",
                 seedAccentLight: "#2563EB", seedAccentDark: "#60A5FA",
-                controlRadius: 6.0, panelRadius: 9.0, windowRadius: 12.0
+                controlRadius: 6.0, panelRadius: 9.0, windowRadius: 12.0,
+                darkBg: "#111318", darkPanel: "#1A1E26", darkChrome: "#0C0E12", darkSunken: "#141820", darkBorder: "#2B3240", darkHover: "#242A36",
+                lightBg: "#F3F5F8", lightPanel: "#FFFFFF", lightChrome: "#E9EDF2", lightSunken: "#ECEFF4", lightBorder: "#D4DBE4", lightHover: "#E6EBF2"
             )
         ),
         LauncherThemePreset(
             id: "arctic-darkroom",
-            nameZh: "冰川暗房",
-            nameEn: "Arctic Darkroom",
-            descZh: "全套件深蓝灰暗房 + 冰川天蓝，修图/设计久看不偏色",
-            descEn: "Suite-wide deep slate darkroom with glacier-blue accent for photo/CAD work",
-            accentHex: "#60A5FA",
+            nameZh: "深海冰川蓝",
+            nameEn: "Arctic Deep Sea",
+            descZh: "深邃北冰洋蓝底色 + 冰蓝卡片 + 天青高亮，高级沉浸感",
+            descEn: "Deep ocean-blue darkroom surfaces with glacier-cyan accents",
+            accentHex: "#38BDF8",
             isLightPreview: false,
             config: LauncherAppearanceConfig(
                 shapePct: 0, spacingPct: 104, gapPct: 108, colourHover: true, minimal: false, compact: false,
                 theme: "Dark", cardLook: "Modern", iconSize: "Medium",
                 suiteThemeId: "uicraft.arctic-darkroom",
-                seedNeutralLight: "#EDF2F7", seedNeutralDark: "#131926",
+                seedNeutralLight: "#F0F7FC", seedNeutralDark: "#0B1526",
                 seedAccentLight: "#0284C7", seedAccentDark: "#38BDF8",
-                controlRadius: 7.0, panelRadius: 10.0, windowRadius: 12.0
+                controlRadius: 7.0, panelRadius: 11.0, windowRadius: 13.0,
+                darkBg: "#0B1526", darkPanel: "#12223A", darkChrome: "#08101E", darkSunken: "#0E1A2E", darkBorder: "#213B60", darkHover: "#1A3050",
+                lightBg: "#F0F7FC", lightPanel: "#FFFFFF", lightChrome: "#E1EFF8", lightSunken: "#E6F1F9", lightBorder: "#C5DDF0", lightHover: "#DCECF7"
             )
         ),
         LauncherThemePreset(
             id: "porcelain-daylight",
-            nameZh: "晴昼纸感",
+            nameZh: "晴昼暖宣纸",
             nameEn: "Porcelain Daylight",
-            descZh: "全套件暖白宣纸浅色 + 清透青蓝，明亮舒适不刺眼",
-            descEn: "Suite-wide warm porcelain daylight surfaces with sky-blue highlights",
-            accentHex: "#0EA5E9",
+            descZh: "强制明亮暖白宣纸底色 + 象牙白卡片 + 琉璃蓝高亮",
+            descEn: "Bright warm porcelain daylight surfaces with crisp ivory cards",
+            accentHex: "#0284C7",
             isLightPreview: true,
             config: LauncherAppearanceConfig(
                 shapePct: 0, spacingPct: 104, gapPct: 112, colourHover: true, minimal: false, compact: false,
                 theme: "Light", cardLook: "Modern", iconSize: "Medium",
                 suiteThemeId: "uicraft.porcelain-daylight",
-                seedNeutralLight: "#F7F6F2", seedNeutralDark: "#1C1D22",
+                seedNeutralLight: "#F5F2EB", seedNeutralDark: "#1C1D22",
                 seedAccentLight: "#0284C7", seedAccentDark: "#38BDF8",
-                controlRadius: 7.0, panelRadius: 10.0, windowRadius: 12.0
+                controlRadius: 8.0, panelRadius: 11.0, windowRadius: 13.0,
+                darkBg: "#1C1B18", darkPanel: "#262420", darkChrome: "#151412", darkSunken: "#1F1D1A", darkBorder: "#3D3A33", darkHover: "#302D28",
+                lightBg: "#F5F2EB", lightPanel: "#FFFFFF", lightChrome: "#ECE7DD", lightSunken: "#EFECE4", lightBorder: "#DDD6C8", lightHover: "#EAE4D8"
             )
         ),
         LauncherThemePreset(
             id: "matcha-cream",
-            nameZh: "抹茶奶霜护眼",
-            nameEn: "Matcha Cream",
-            descZh: "全套件低饱和护眼抹茶绿 + 温润微暖灰，治愈系创作氛围",
-            descEn: "Suite-wide calm matcha-green accent on warm neutral surfaces",
-            accentHex: "#10B981",
+            nameZh: "抹茶森系护眼",
+            nameEn: "Matcha Forest",
+            descZh: "深森林墨绿暗房 / 抹茶奶霜浅色 + 翡翠绿高亮，护眼治愈",
+            descEn: "Calm deep forest-green dark / matcha-cream light surfaces",
+            accentHex: "#34D399",
             isLightPreview: false,
             config: LauncherAppearanceConfig(
                 shapePct: 0, spacingPct: 104, gapPct: 108, colourHover: true, minimal: false, compact: false,
                 theme: "System", cardLook: "Modern", iconSize: "Medium",
                 suiteThemeId: "uicraft.matcha-cream",
-                seedNeutralLight: "#F3F5F2", seedNeutralDark: "#18201C",
+                seedNeutralLight: "#F2F7F4", seedNeutralDark: "#0F1C17",
                 seedAccentLight: "#059669", seedAccentDark: "#34D399",
-                controlRadius: 8.0, panelRadius: 11.0, windowRadius: 13.0
+                controlRadius: 8.0, panelRadius: 11.0, windowRadius: 13.0,
+                darkBg: "#0F1C17", darkPanel: "#172B23", darkChrome: "#0A1410", darkSunken: "#12211B", darkBorder: "#27473A", darkHover: "#1E382E",
+                lightBg: "#F2F7F4", lightPanel: "#FFFFFF", lightChrome: "#E4EFE9", lightSunken: "#E8F2EC", lightBorder: "#C8DED2", lightHover: "#DCECE3"
             )
         ),
         LauncherThemePreset(
@@ -1023,6 +1051,20 @@ final class UICraftEngine: @unchecked Sendable {
                         "wells": "round",
                     ],
                     "light": [
+                        "surface.background": cfg.lightBg,
+                        "surface.canvas": cfg.lightSunken,
+                        "surface.chrome": cfg.lightChrome,
+                        "surface.panel": cfg.lightPanel,
+                        "surface.sunken": cfg.lightSunken,
+                        "line.border": cfg.lightBorder,
+                        "line.control_edge": cfg.lightBorder,
+                        "line.divider": cfg.lightBorder,
+                        "state.hover": cfg.lightHover,
+                        "accent.solid": cfg.seedAccentLight,
+                        "text.normal": "#18181C",
+                        "text.muted": "#52525E",
+                        "text.faint": "#868694",
+                        "text.on_accent": "#FFFFFF",
                         "seeds": [
                             "neutral": cfg.seedNeutralLight,
                             "accent": cfg.seedAccentLight,
@@ -1035,6 +1077,20 @@ final class UICraftEngine: @unchecked Sendable {
                         ],
                     ],
                     "dark": [
+                        "surface.background": cfg.darkBg,
+                        "surface.canvas": cfg.darkChrome,
+                        "surface.chrome": cfg.darkChrome,
+                        "surface.panel": cfg.darkPanel,
+                        "surface.sunken": cfg.darkSunken,
+                        "line.border": cfg.darkBorder,
+                        "line.control_edge": cfg.darkBorder,
+                        "line.divider": cfg.darkBorder,
+                        "state.hover": cfg.darkHover,
+                        "accent.solid": cfg.seedAccentDark,
+                        "text.normal": "#F3F1F8",
+                        "text.muted": "#B8B2C8",
+                        "text.faint": "#847D99",
+                        "text.on_accent": "#111018",
                         "seeds": [
                             "neutral": cfg.seedNeutralDark,
                             "accent": cfg.seedAccentDark,
@@ -2021,8 +2077,8 @@ struct ContentView: View {
         let selected = vm.selectedLauncherPresetId == preset.id
         let isZh = vm.language.resolved == .zhHans || vm.language.resolved == .zhHant
         let r = CGFloat(preset.config.panelRadius) * 0.75
-        let previewBg = preset.isLightPreview ? Color(hex: "#F1F5F9") : Color(hex: "#0F131C")
-        let cardFill = preset.isLightPreview ? Color.white : Color(hex: "#1C2230")
+        let previewBg = preset.isLightPreview ? Color(hex: preset.config.lightBg) : Color(hex: preset.config.darkBg)
+        let cardFill = preset.isLightPreview ? Color(hex: preset.config.lightPanel) : Color(hex: preset.config.darkPanel)
         let barColor = preset.isLightPreview ? Color.black.opacity(0.14) : Color.white.opacity(0.18)
 
         return VStack(alignment: .leading, spacing: 10) {
