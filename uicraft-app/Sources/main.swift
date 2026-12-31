@@ -3,7 +3,404 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.1.0"
+let UICRAFT_VERSION = "1.2.0"
+
+// MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
+
+enum AppLanguage: String, CaseIterable, Identifiable {
+    case auto = "auto"
+    case en = "en"
+    case zhHans = "zh-Hans"
+    case zhHant = "zh-Hant"
+    case ja = "ja"
+    case ko = "ko"
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .auto: return "Auto / 自动"
+        case .en: return "English"
+        case .zhHans: return "简体中文"
+        case .zhHant: return "繁體中文"
+        case .ja: return "日本語"
+        case .ko: return "한국어"
+        }
+    }
+
+    var resolved: AppLanguage {
+        if self != .auto { return self }
+        let pref = Locale.preferredLanguages.first?.lowercased() ?? "en"
+        if pref.hasPrefix("zh-hant") || pref.hasPrefix("zh-tw") || pref.hasPrefix("zh-hk") { return .zhHant }
+        if pref.hasPrefix("zh") { return .zhHans }
+        if pref.hasPrefix("ja") { return .ja }
+        if pref.hasPrefix("ko") { return .ko }
+        return .en
+    }
+}
+
+struct L10n {
+    let lang: AppLanguage
+
+    private var r: AppLanguage { lang.resolved }
+
+    func t(_ key: String) -> String {
+        let table: [AppLanguage: [String: String]] = [
+            .en: [
+                "subtitle_app": "UI & Icon Studio",
+                "tab_artcraft": "ArtCraft Skins",
+                "tab_all_apps": "All macOS Apps",
+                "tab_launcher": "Launcher UI",
+                "btn_refresh_dock": "Refresh macOS Dock",
+                "help_refresh_dock": "Restart Dock to immediately refresh cached app icons",
+                "footer_tagline": "Non-destructive · Preserves Signatures",
+                "banner_welcome": "Pick a kawaii icon pack to beautify the ArtCraft Suite or any macOS app.",
+                "banner_no_packs": "icon-packs/manifest.json not found. Please check app resources.",
+                "banner_applying": "Applying \"%@\"…",
+                "banner_applied": "Applied \"%@\": synced %d macOS apps + %d Launcher card icons%@.",
+                "banner_applied_failed_suffix": " (%@ restricted)",
+                "banner_restoring": "Restoring original ArtCraft icons…",
+                "banner_restored": "Restored %d ArtCraft apps and cleared Launcher icon overrides.",
+                "banner_custom_ok": "Updated custom icon for %@!",
+                "banner_custom_fail": "Failed to update icon for %@.",
+                "banner_restore_one_ok": "Restored original icon for %@.",
+                "banner_restore_one_fail": "Could not restore %@. Check permissions.",
+                "banner_any_ok": "Beautified icon for \"%@\"!",
+                "banner_any_fail": "\"%@\" is system-protected or lacks write permission.",
+                "banner_img_read_fail": "Could not read the selected image file.",
+                "banner_tweak_ok": "Saved ArtCraft Launcher appearance (roundness %d%%, spacing %d%%). Restart Launcher to apply.",
+                "banner_tweak_fail": "Save failed: %@",
+                "banner_dock_ok": "Refreshed macOS Dock icon cache (Dock will briefly restart).",
+                "header_artcraft_title": "ArtCraft Suite Kawaii Icon Packs",
+                "header_artcraft_sub": "Syncs ArtCraft Launcher card icons and macOS Dock/Finder app icons together",
+                "btn_restore_all": "Restore Originals",
+                "btn_apply_pack": "Apply to Suite",
+                "empty_packs_warn": "No built-in icon packs loaded. Check UICraft.app/Contents/Resources/icon-packs/manifest.json.",
+                "section_preview_mix": "Pack Preview & Per-App Mix-and-Match",
+                "badge_installed": "Installed",
+                "btn_custom_pick": "Custom Image…",
+                "btn_restore": "Restore",
+                "panel_pick_craft": "Choose an image for %@ (auto-cropped to macOS squircle)",
+                "panel_pick_any": "Choose a new icon for %@ (non-destructive, preserves signature)",
+                "header_all_title": "All macOS Apps Icon Customizer",
+                "header_all_sub": "Apply the same kawaii squircle standard to any macOS app (%d apps found)",
+                "label_backdrop": "Backdrop",
+                "placeholder_search": "Search apps…",
+                "btn_change_icon": "Set Icon",
+                "header_launcher_title": "ArtCraft Launcher Appearance Tweaker",
+                "header_launcher_sub": "Tune card roundness, breathing spacing, and hover highlights (auto-backs up app.ron.bak).",
+                "label_card_shape": "Card Roundness (card_shape_pct)",
+                "label_spacing": "Card Spacing (spacing_pct)",
+                "toggle_hover": "Highlight card border with app accent on hover (card_colour_hover)",
+                "btn_preset_soft": "Recommended Soft Kawaii Preset (36% · 112% · Hover)",
+                "btn_save_tweaks": "Save Settings",
+                "label_language": "Language",
+                "bd_none": "Original Image (Squircle)",
+                "bd_cyan": "Sky Cyan Gradient",
+                "bd_mint": "Mint Teal Gradient",
+                "bd_indigo": "Twilight Indigo",
+                "bd_sakura": "Sakura Pink-Violet",
+                "bd_tangerine": "Warm Tangerine",
+                "bd_obsidian": "Deep Charcoal",
+            ],
+            .zhHans: [
+                "subtitle_app": "UI 与图标美化工作室",
+                "tab_artcraft": "ArtCraft 换肤",
+                "tab_all_apps": "推广至其他 App",
+                "tab_launcher": "Launcher 界面美化",
+                "btn_refresh_dock": "刷新 macOS Dock",
+                "help_refresh_dock": "重启 Dock 进程以立刻刷新图标缓存",
+                "footer_tagline": "无损换肤 · 不破签名 · 一键还原",
+                "banner_welcome": "选择一套萌系图标风格，一键美化 ArtCraft 全家桶或推广到本机任意 App。",
+                "banner_no_packs": "未找到 icon-packs/manifest.json，请确认资源包完整。",
+                "banner_applying": "正在应用「%@」…",
+                "banner_applied": "已应用「%@」：同步 %d 个 macOS 应用图标 + %d 个 Launcher 卡片图标%@。",
+                "banner_applied_failed_suffix": "（%@ 写入受限）",
+                "banner_restoring": "正在还原 ArtCraft 全家桶原版图标…",
+                "banner_restored": "已无损还原 %d 个 ArtCraft 应用为原版图标并清理 Launcher 覆写。",
+                "banner_custom_ok": "已为 %@ 更换自定义图标！",
+                "banner_custom_fail": "更换 %@ 图标失败。",
+                "banner_restore_one_ok": "已还原 %@ 原版图标。",
+                "banner_restore_one_fail": "还原 %@ 失败，请检查写入权限。",
+                "banner_any_ok": "已无损美化「%@」的图标！",
+                "banner_any_fail": "「%@」受系统保护或缺少写入权限，无法写入自定义图标。",
+                "banner_img_read_fail": "无法读取所选图片文件。",
+                "banner_tweak_ok": "已保存 ArtCraft Launcher 外观配置（圆角 %d%%，间距 %d%%），重启 Launcher 生效。",
+                "banner_tweak_fail": "保存失败：%@",
+                "banner_dock_ok": "已通知 macOS Dock 刷新图标缓存（Dock 会短暂闪动一次）。",
+                "header_artcraft_title": "ArtCraft 全家桶萌系图标主题包",
+                "header_artcraft_sub": "同步美化 ArtCraft Launcher 卡片图标与 macOS 桌面/Dock 应用图标",
+                "btn_restore_all": "还原原版",
+                "btn_apply_pack": "一键应用到全家桶",
+                "empty_packs_warn": "未加载到内置图标主题包，请检查 UICraft.app/Contents/Resources/icon-packs/manifest.json。",
+                "section_preview_mix": "当前主题包预览与单应用混搭",
+                "badge_installed": "已安装",
+                "btn_custom_pick": "自定义换图…",
+                "btn_restore": "还原",
+                "panel_pick_craft": "为 %@ 选择一张图片（将自动裁剪为 macOS 萌系圆角图标）",
+                "panel_pick_any": "为 %@ 选择一张新图标（无损应用，不破坏应用签名）",
+                "header_all_title": "全机 macOS 应用图标美化中心",
+                "header_all_sub": "同一套 Squircle 萌系规范，直接推广到本机任意第三方 App（共扫描到 %d 个应用）",
+                "label_backdrop": "圆角底框",
+                "placeholder_search": "搜索应用…",
+                "btn_change_icon": "换图标",
+                "header_launcher_title": "ArtCraft Launcher 界面美学调节",
+                "header_launcher_sub": "直接优化卡片圆角、呼吸间距与悬浮高亮，告别生硬直角，自动保留备份（app.ron.bak）。",
+                "label_card_shape": "卡片圆角柔和度 (card_shape_pct)",
+                "label_spacing": "卡片呼吸间距 (spacing_pct)",
+                "toggle_hover": "鼠标悬停时点亮应用主题色边框 (card_colour_hover)",
+                "btn_preset_soft": "推荐萌系柔和预设（圆角 36% · 间距 112% · 悬浮高亮）",
+                "btn_save_tweaks": "保存当前调节",
+                "label_language": "语言 / Language",
+                "bd_none": "原图直出 (Squircle)",
+                "bd_cyan": "天空青渐变",
+                "bd_mint": "薄荷绿渐变",
+                "bd_indigo": "星夜蓝紫",
+                "bd_sakura": "樱花粉紫",
+                "bd_tangerine": "暖阳活力橙",
+                "bd_obsidian": "深邃炭黑",
+            ],
+            .zhHant: [
+                "subtitle_app": "UI 與圖示美化工作室",
+                "tab_artcraft": "ArtCraft 換膚",
+                "tab_all_apps": "推廣至其他 App",
+                "tab_launcher": "Launcher 介面美化",
+                "btn_refresh_dock": "重新整理 macOS Dock",
+                "help_refresh_dock": "重啟 Dock 以立即更新圖示快取",
+                "footer_tagline": "無損換膚 · 不破簽名 · 一鍵還原",
+                "banner_welcome": "選擇一套萌系圖示風格，一鍵美化 ArtCraft 全家桶或本機任意 App。",
+                "banner_no_packs": "找不到 icon-packs/manifest.json，請確認資源包完整。",
+                "banner_applying": "正在套用「%@」…",
+                "banner_applied": "已套用「%@」：同步 %d 個 macOS 應用圖示 + %d 個 Launcher 卡片圖示%@。",
+                "banner_applied_failed_suffix": "（%@ 寫入受限）",
+                "banner_restoring": "正在還原 ArtCraft 全家桶原版圖示…",
+                "banner_restored": "已無損還原 %d 個 ArtCraft 應用並清理 Launcher 覆寫。",
+                "banner_custom_ok": "已為 %@ 更換自訂圖示！",
+                "banner_custom_fail": "更換 %@ 圖示失敗。",
+                "banner_restore_one_ok": "已還原 %@ 原版圖示。",
+                "banner_restore_one_fail": "還原 %@ 失敗，請檢查寫入權限。",
+                "banner_any_ok": "已無損美化「%@」的圖示！",
+                "banner_any_fail": "「%@」受系統保護或缺少寫入權限。",
+                "banner_img_read_fail": "無法讀取所選圖片檔案。",
+                "banner_tweak_ok": "已儲存 ArtCraft Launcher 外觀設定（圓角 %d%%，間距 %d%%），重啟 Launcher 生效。",
+                "banner_tweak_fail": "儲存失敗：%@",
+                "banner_dock_ok": "已通知 macOS Dock 重新整理圖示快取。",
+                "header_artcraft_title": "ArtCraft 全家桶萌系圖示主題包",
+                "header_artcraft_sub": "同步美化 ArtCraft Launcher 卡片圖示與 macOS 桌面/Dock 應用圖示",
+                "btn_restore_all": "還原原版",
+                "btn_apply_pack": "一鍵套用至全家桶",
+                "empty_packs_warn": "未載入內建圖示主題包，請檢查資源檔案。",
+                "section_preview_mix": "目前主題包預覽與單應用混搭",
+                "badge_installed": "已安裝",
+                "btn_custom_pick": "自訂換圖…",
+                "btn_restore": "還原",
+                "panel_pick_craft": "為 %@ 選擇一張圖片（自動裁切為 macOS 圓角圖示）",
+                "panel_pick_any": "為 %@ 選擇一張新圖示（無損套用，不破壞簽名）",
+                "header_all_title": "全機 macOS 應用圖示美化中心",
+                "header_all_sub": "同一套 Squircle 萌系規範，直接推廣至本機任意第三方 App（共掃描 %d 個）",
+                "label_backdrop": "圓角底框",
+                "placeholder_search": "搜尋應用…",
+                "btn_change_icon": "換圖示",
+                "header_launcher_title": "ArtCraft Launcher 介面美學調節",
+                "header_launcher_sub": "視覺化調整卡片圓角、呼吸間距與懸浮高亮（自動備份 app.ron.bak）。",
+                "label_card_shape": "卡片圓角柔和度 (card_shape_pct)",
+                "label_spacing": "卡片呼吸間距 (spacing_pct)",
+                "toggle_hover": "滑鼠懸停時點亮應用主題色邊框 (card_colour_hover)",
+                "btn_preset_soft": "推薦萌系柔和預設（圓角 36% · 間距 112% · 懸浮高亮）",
+                "btn_save_tweaks": "儲存目前調節",
+                "label_language": "語言 / Language",
+                "bd_none": "原圖直出 (Squircle)",
+                "bd_cyan": "天空青漸層",
+                "bd_mint": "薄荷綠漸層",
+                "bd_indigo": "星夜藍紫",
+                "bd_sakura": "櫻花粉紫",
+                "bd_tangerine": "暖陽活力橙",
+                "bd_obsidian": "深邃炭黑",
+            ],
+            .ja: [
+                "subtitle_app": "UI＆アイコン美化スタジオ",
+                "tab_artcraft": "ArtCraft 着せ替え",
+                "tab_all_apps": "他の macOS アプリ",
+                "tab_launcher": "Launcher 外観調整",
+                "btn_refresh_dock": "Dock を再読み込み",
+                "help_refresh_dock": "Dock を再起動してアイコンキャッシュを即時更新します",
+                "footer_tagline": "非破壊 · 署名維持 · ワンクリック復元",
+                "banner_welcome": "かわいいアイコンパックを選んで、ArtCraft やお好きな macOS アプリを美化しましょう。",
+                "banner_no_packs": "icon-packs/manifest.json が見つかりません。",
+                "banner_applying": "「%@」を適用中…",
+                "banner_applied": "「%@」を適用完了：%d 個の macOS アプリ + %d 個の Launcher カードを同期%@。",
+                "banner_applied_failed_suffix": "（%@ は書き込み制限）",
+                "banner_restoring": "ArtCraft の標準アイコンを復元中…",
+                "banner_restored": "%d 個の ArtCraft アプリを標準アイコンに復元しました。",
+                "banner_custom_ok": "%@ のカスタムアイコンを更新しました！",
+                "banner_custom_fail": "%@ のアイコン更新に失敗しました。",
+                "banner_restore_one_ok": "%@ を標準アイコンに復元しました。",
+                "banner_restore_one_fail": "%@ の復元に失敗しました。権限を確認してください。",
+                "banner_any_ok": "「%@」のアイコンを美化しました！",
+                "banner_any_fail": "「%@」はシステム保護されているか書き込み権限がありません。",
+                "banner_img_read_fail": "選択した画像ファイルを読み込めません。",
+                "banner_tweak_ok": "Launcher 外観を保存しました（角丸 %d%%、余白 %d%%）。再起動で反映されます。",
+                "banner_tweak_fail": "保存失敗：%@",
+                "banner_dock_ok": "macOS Dock のアイコンキャッシュを更新しました。",
+                "header_artcraft_title": "ArtCraft スイート かわいいアイコンパック",
+                "header_artcraft_sub": "ArtCraft Launcher のカードと macOS の Dock / Finder アイコンを一括同期",
+                "btn_restore_all": "すべて復元",
+                "btn_apply_pack": "一括適用",
+                "empty_packs_warn": "内蔵アイコンパックを読み込めませんでした。",
+                "section_preview_mix": "プレビュー＆アプリ別カスタマイズ",
+                "badge_installed": "導入済",
+                "btn_custom_pick": "画像を選択…",
+                "btn_restore": "復元",
+                "panel_pick_craft": "%@ の画像を選択（macOS スクワークルに自動整形）",
+                "panel_pick_any": "%@ の新しいアイコンを選択（非破壊・署名維持）",
+                "header_all_title": "全 macOS アプリ アイコン美化センター",
+                "header_all_sub": "同じかわいいスクワークル基準をあらゆる macOS アプリに適用（%d 個検出）",
+                "label_backdrop": "背景フレーム",
+                "placeholder_search": "アプリを検索…",
+                "btn_change_icon": "変更",
+                "header_launcher_title": "ArtCraft Launcher 外観カスタマイズ",
+                "header_launcher_sub": "カードの角丸・余白・ホバー発光を直感調整（app.ron.bak を自動バックアップ）。",
+                "label_card_shape": "カードの角丸 (card_shape_pct)",
+                "label_spacing": "カード間隔 (spacing_pct)",
+                "toggle_hover": "ホバー時にアプリのテーマ色で枠を光らせる (card_colour_hover)",
+                "btn_preset_soft": "おすすめソフト萌えプリセット（36% · 112% · ホバー）",
+                "btn_save_tweaks": "設定を保存",
+                "label_language": "言語 / Language",
+                "bd_none": "元画像そのまま (Squircle)",
+                "bd_cyan": "スカイシアン",
+                "bd_mint": "ミントティール",
+                "bd_indigo": "トワイライト藍紫",
+                "bd_sakura": "サクラピンク紫",
+                "bd_tangerine": "サンセットオレンジ",
+                "bd_obsidian": "ディープチャコール",
+            ],
+            .ko: [
+                "subtitle_app": "UI & 아이콘 꾸미기 스튜디오",
+                "tab_artcraft": "ArtCraft 테마",
+                "tab_all_apps": "모든 macOS 앱",
+                "tab_launcher": "Launcher UI 조정",
+                "btn_refresh_dock": "macOS Dock 새로고침",
+                "help_refresh_dock": "Dock을 재시작하여 아이콘 캐시를 즉시 갱신합니다",
+                "footer_tagline": "비파괴 · 서명 유지 · 원클릭 복원",
+                "banner_welcome": "귀여운 아이콘 팩을 선택해 ArtCraft 제품군과 모든 macOS 앱을 꾸며보세요.",
+                "banner_no_packs": "icon-packs/manifest.json 파일을 찾을 수 없습니다.",
+                "banner_applying": "「%@」 적용 중…",
+                "banner_applied": "「%@」 적용 완료: macOS 앱 %d개 + Launcher 카드 %d개 동기화%@.",
+                "banner_applied_failed_suffix": " (%@ 권한 제한)",
+                "banner_restoring": "ArtCraft 기본 아이콘 복원 중…",
+                "banner_restored": "ArtCraft 앱 %d개의 기본 아이콘을 복원했습니다.",
+                "banner_custom_ok": "%@ 사용자 지정 아이콘이 적용되었습니다!",
+                "banner_custom_fail": "%@ 아이콘 변경에 실패했습니다.",
+                "banner_restore_one_ok": "%@ 기본 아이콘을 복원했습니다.",
+                "banner_restore_one_fail": "%@ 복원에 실패했습니다. 권한을 확인하세요.",
+                "banner_any_ok": "「%@」 아이콘이 적용되었습니다!",
+                "banner_any_fail": "「%@」은(는) 시스템 보호 앱이거나 쓰기 권한이 없습니다.",
+                "banner_img_read_fail": "선택한 이미지 파일을 읽을 수 없습니다.",
+                "banner_tweak_ok": "Launcher 외관 설정 저장됨 (둥글기 %d%%, 간격 %d%%). 재시작 후 적용됩니다.",
+                "banner_tweak_fail": "저장 실패: %@",
+                "banner_dock_ok": "macOS Dock 아이콘 캐시를 새로고침했습니다.",
+                "header_artcraft_title": "ArtCraft 제품군 귀여운 아이콘 팩",
+                "header_artcraft_sub": "ArtCraft Launcher 카드 아이콘과 macOS Dock/Finder 아이콘을 한 번에 동기화",
+                "btn_restore_all": "기본값 복원",
+                "btn_apply_pack": "전체 일괄 적용",
+                "empty_packs_warn": "내장 아이콘 팩을 불러오지 못했습니다.",
+                "section_preview_mix": "팩 미리보기 및 개별 커스텀",
+                "badge_installed": "설치됨",
+                "btn_custom_pick": "이미지 선택…",
+                "btn_restore": "복원",
+                "panel_pick_craft": "%@ 이미지 선택 (macOS 스쿼클 자동 적용)",
+                "panel_pick_any": "%@ 새 아이콘 선택 (비파괴, 서명 유지)",
+                "header_all_title": "모든 macOS 앱 아이콘 꾸미기",
+                "header_all_sub": "동일한 귀여운 스쿼클 스타일을 모든 macOS 앱에 적용 (%d개 발견)",
+                "label_backdrop": "배경 프레임",
+                "placeholder_search": "앱 검색…",
+                "btn_change_icon": "아이콘 변경",
+                "header_launcher_title": "ArtCraft Launcher 외관 설정",
+                "header_launcher_sub": "카드 둥글기, 간격 및 호버 강조 효과를 조정합니다 (app.ron.bak 자동 백업).",
+                "label_card_shape": "카드 모서리 둥글기 (card_shape_pct)",
+                "label_spacing": "카드 간격 (spacing_pct)",
+                "toggle_hover": "호버 시 앱 테마 색상 테두리 강조 (card_colour_hover)",
+                "btn_preset_soft": "추천 소프트 프리셋 (36% · 112% · 호버)",
+                "btn_save_tweaks": "설정 저장",
+                "label_language": "언어 / Language",
+                "bd_none": "원본 이미지 (Squircle)",
+                "bd_cyan": "스카이 시안",
+                "bd_mint": "민트 틸",
+                "bd_indigo": "트와일라잇 인디고",
+                "bd_sakura": "사쿠라 핑크-바이올렛",
+                "bd_tangerine": "웜 탠저린",
+                "bd_obsidian": "딥 차콜",
+            ],
+        ]
+        return table[r]?[key] ?? table[.en]?[key] ?? key
+    }
+
+    func packName(_ pack: IconPack) -> String {
+        switch r {
+        case .zhHans, .zhHant: return pack.name
+        case .ja:
+            switch pack.id {
+            case "flat-kawaii": return "ミニマルフラット萌え (Style E)"
+            case "clay-3d": return "3D クレイトイ風 (Style A)"
+            case "flat-cats": return "癒やし系ネコ家族 (Style B)"
+            case "plush-jelly": return "ぬいぐるみ＆ゼリーガラス (Style C)"
+            case "pixel-tools": return "レトロピクセル擬人化 (Style D)"
+            default: return pack.name_en
+            }
+        case .ko:
+            switch pack.id {
+            case "flat-kawaii": return "미니멀 플랫 귀여움 (Style E)"
+            case "clay-3d": return "3D 클레이 토이 (Style A)"
+            case "flat-cats": return "힐링 고양이 패밀리 (Style B)"
+            case "plush-jelly": return "플러시 & 젤리 글래스 (Style C)"
+            case "pixel-tools": return "레트로 픽셀 도구 (Style D)"
+            default: return pack.name_en
+            }
+        default:
+            return pack.name_en
+        }
+    }
+
+    func packDesc(_ pack: IconPack) -> String {
+        switch r {
+        case .zhHans, .zhHant: return pack.description
+        case .ja:
+            switch pack.id {
+            case "flat-kawaii": return "全 23 アプリ対応のフラット幾何学アイコン。小サイズでもくっきり。"
+            case "clay-3d": return "立体クレイ質感のキュートなマスコット風デザイン。"
+            case "flat-cats": return "職業ごとのかわいいネコで統一された癒やし系パック。"
+            case "plush-jelly": return "すりガラスとふわふわ質感が映えるプレミアム仕様。"
+            case "pixel-tools": return "かわいい表情つきのドット絵クリエイティブツール。"
+            default: return pack.name_en
+            }
+        case .ko:
+            switch pack.id {
+            case "flat-kawaii": return "전체 23개 앱을 지원하는 깔끔한 플랫 지오메트리 귀여운 스타일."
+            case "clay-3d": return "입체 클레이 피규어 감성의 귀여운 마스코트 스타일."
+            case "flat-cats": return "직업별 귀여운 고양이로 통일된 힐링 아이콘 팩."
+            case "plush-jelly": return "반투명 젤리 글래스와 포근한 플러시 질감."
+            case "pixel-tools": return "귀여운 표정이 담긴 레트로 픽셀 도구 아이콘."
+            default: return pack.name_en
+            }
+        default:
+            switch pack.id {
+            case "flat-kawaii": return "Crisp flat geometric kawaii icons covering all 23 Craft Suite apps."
+            case "clay-3d": return "Pixar-like 3D soft clay toy mascots for macOS."
+            case "flat-cats": return "Unified occupational kawaii cat family across the suite."
+            case "plush-jelly": return "Frosted candy jelly glass with soft plush mascots."
+            case "pixel-tools": return "Neo-retro kawaii anthropomorphic creative tool sprites."
+            default: return pack.name_en
+            }
+        }
+    }
+
+    func appSubtitle(_ target: CraftTarget) -> String {
+        switch r {
+        case .zhHans, .zhHant: return target.subtitleZh
+        default: return target.subtitleEn
+        }
+    }
+}
 
 // MARK: - Models
 
@@ -31,7 +428,8 @@ struct IconPackManifest: Codable {
 struct CraftTarget: Identifiable {
     let id: String
     let name: String
-    let subtitle: String
+    let subtitleZh: String
+    let subtitleEn: String
     let bundleName: String
     let accentHex: String
     let isOfficialOverride: Bool
@@ -57,13 +455,13 @@ struct DiscoveredApp: Identifiable, Hashable {
 }
 
 enum BackdropPreset: String, CaseIterable, Identifiable {
-    case none = "原图直出 (Squircle)"
-    case cyan = "天空青渐变"
-    case mint = "薄荷绿渐变"
-    case indigo = "星夜蓝紫"
-    case sakura = "樱花粉紫"
-    case tangerine = "暖阳活力橙"
-    case obsidian = "深邃炭黑"
+    case none = "bd_none"
+    case cyan = "bd_cyan"
+    case mint = "bd_mint"
+    case indigo = "bd_indigo"
+    case sakura = "bd_sakura"
+    case tangerine = "bd_tangerine"
+    case obsidian = "bd_obsidian"
 
     var id: String { rawValue }
 
@@ -106,29 +504,29 @@ final class UICraftEngine: @unchecked Sendable {
     static let shared = UICraftEngine()
 
     let craftTargets: [CraftTarget] = [
-        CraftTarget(id: "cadcraft", name: "CADCraft", subtitle: "计算机辅助设计与制图", bundleName: "CADCraft", accentHex: "#2EC4E6", isOfficialOverride: true),
-        CraftTarget(id: "materialcraft", name: "MaterialCraft", subtitle: "程序化材质设计", bundleName: "MaterialCraft", accentHex: "#38B2AC", isOfficialOverride: true),
-        CraftTarget(id: "photocraft", name: "PhotoCraft", subtitle: "图像编辑", bundleName: "PhotoCraft", accentHex: "#5B6EE1", isOfficialOverride: true),
-        CraftTarget(id: "soundcraft", name: "SoundCraft", subtitle: "音频录制、编辑与混音", bundleName: "SoundCraft", accentHex: "#2B9EB3", isOfficialOverride: true),
-        CraftTarget(id: "texturecraft", name: "TextureCraft", subtitle: "3D 纹理绘制", bundleName: "TextureCraft", accentHex: "#E67E22", isOfficialOverride: true),
-        CraftTarget(id: "uicraft", name: "UICraft", subtitle: "UI 与应用图标美化工作室", bundleName: "UICraft", accentHex: "#EC4899", isOfficialOverride: true),
-        CraftTarget(id: "artcraft", name: "ArtCraft Launcher", subtitle: "Craft 应用套件启动器", bundleName: "ArtCraft Launcher", accentHex: "#8B5CF6", isOfficialOverride: false),
-        CraftTarget(id: "vectorcraft", name: "VectorCraft", subtitle: "矢量插画设计", bundleName: "VectorCraft", accentHex: "#E8573F", isOfficialOverride: true),
-        CraftTarget(id: "filmcraft", name: "FilmCraft", subtitle: "视频剪辑、调色与音频", bundleName: "FilmCraft", accentHex: "#8B5CF6", isOfficialOverride: true),
-        CraftTarget(id: "lightcraft", name: "LightCraft", subtitle: "照片库与 RAW 冲印", bundleName: "LightCraft", accentHex: "#F2A516", isOfficialOverride: true),
-        CraftTarget(id: "pdfcraft", name: "PdfCraft", subtitle: "PDF 阅读、整理与保护", bundleName: "PdfCraft", accentHex: "#E8204F", isOfficialOverride: true),
-        CraftTarget(id: "effectcraft", name: "EffectCraft", subtitle: "动态图形与视觉特效", bundleName: "EffectCraft", accentHex: "#E0368F", isOfficialOverride: true),
-        CraftTarget(id: "anicraft", name: "AniCraft", subtitle: "2D 矢量动画", bundleName: "AniCraft", accentHex: "#DAC604", isOfficialOverride: true),
-        CraftTarget(id: "designcraft", name: "DesignCraft", subtitle: "页面排版与出版", bundleName: "DesignCraft", accentHex: "#7BB51C", isOfficialOverride: true),
-        CraftTarget(id: "figcraft", name: "FigCraft", subtitle: "界面设计与原型", bundleName: "FigCraft", accentHex: "#02DA96", isOfficialOverride: true),
-        CraftTarget(id: "wordcraft", name: "WordCraft", subtitle: "写作与文档排版", bundleName: "WordCraft", accentHex: "#3F5FE0", isOfficialOverride: true),
-        CraftTarget(id: "deckcraft", name: "DeckCraft", subtitle: "演示文稿与幻灯片", bundleName: "DeckCraft", accentHex: "#F07A1E", isOfficialOverride: true),
-        CraftTarget(id: "gridcraft", name: "GridCraft", subtitle: "电子表格与数据", bundleName: "GridCraft", accentHex: "#1F9D55", isOfficialOverride: true),
-        CraftTarget(id: "craft-anything", name: "Craft Anything", subtitle: "拆解并创造你的专属软件", bundleName: "Craft Anything", accentHex: "#4E7BFB", isOfficialOverride: true),
-        CraftTarget(id: "stencilcraft", name: "StencilCraft", subtitle: "刻字、镂空与激光切割", bundleName: "StencilCraft", accentHex: "#7E3AF2", isOfficialOverride: true),
-        CraftTarget(id: "loopcraft", name: "LoopCraft", subtitle: "节拍与循环音乐工作站", bundleName: "LoopCraft", accentHex: "#8A4DEA", isOfficialOverride: true),
-        CraftTarget(id: "boxcraft", name: "BoxCraft", subtitle: "虚拟机管理器", bundleName: "BoxCraft", accentHex: "#0069F5", isOfficialOverride: true),
-        CraftTarget(id: "notecraft", name: "NoteCraft", subtitle: "笔记、笔记本与画布页面（社区）", bundleName: "NoteCraft", accentHex: "#7A45B8", isOfficialOverride: false),
+        CraftTarget(id: "cadcraft", name: "CADCraft", subtitleZh: "计算机辅助设计与制图", subtitleEn: "Computer-aided design & drafting", bundleName: "CADCraft", accentHex: "#2EC4E6", isOfficialOverride: true),
+        CraftTarget(id: "materialcraft", name: "MaterialCraft", subtitleZh: "程序化材质设计", subtitleEn: "Procedural material design", bundleName: "MaterialCraft", accentHex: "#38B2AC", isOfficialOverride: true),
+        CraftTarget(id: "photocraft", name: "PhotoCraft", subtitleZh: "图像编辑", subtitleEn: "Image editing", bundleName: "PhotoCraft", accentHex: "#5B6EE1", isOfficialOverride: true),
+        CraftTarget(id: "soundcraft", name: "SoundCraft", subtitleZh: "音频录制、编辑与混音", subtitleEn: "Audio recording, editing & mixing", bundleName: "SoundCraft", accentHex: "#2B9EB3", isOfficialOverride: true),
+        CraftTarget(id: "texturecraft", name: "TextureCraft", subtitleZh: "3D 纹理绘制", subtitleEn: "3D texture painting", bundleName: "TextureCraft", accentHex: "#E67E22", isOfficialOverride: true),
+        CraftTarget(id: "uicraft", name: "UICraft", subtitleZh: "UI 与应用图标美化工作室", subtitleEn: "UI & App icon beautifier", bundleName: "UICraft", accentHex: "#EC4899", isOfficialOverride: true),
+        CraftTarget(id: "artcraft", name: "ArtCraft Launcher", subtitleZh: "Craft 应用套件启动器", subtitleEn: "Craft App Suite launcher", bundleName: "ArtCraft Launcher", accentHex: "#8B5CF6", isOfficialOverride: false),
+        CraftTarget(id: "vectorcraft", name: "VectorCraft", subtitleZh: "矢量插画设计", subtitleEn: "Vector illustration", bundleName: "VectorCraft", accentHex: "#E8573F", isOfficialOverride: true),
+        CraftTarget(id: "filmcraft", name: "FilmCraft", subtitleZh: "视频剪辑、调色与音频", subtitleEn: "Video editing, color & sound", bundleName: "FilmCraft", accentHex: "#8B5CF6", isOfficialOverride: true),
+        CraftTarget(id: "lightcraft", name: "LightCraft", subtitleZh: "照片库与 RAW 冲印", subtitleEn: "Photo library & RAW development", bundleName: "LightCraft", accentHex: "#F2A516", isOfficialOverride: true),
+        CraftTarget(id: "pdfcraft", name: "PdfCraft", subtitleZh: "PDF 阅读、整理与保护", subtitleEn: "Reading, organizing & protecting PDFs", bundleName: "PdfCraft", accentHex: "#E8204F", isOfficialOverride: true),
+        CraftTarget(id: "effectcraft", name: "EffectCraft", subtitleZh: "动态图形与视觉特效", subtitleEn: "Motion graphics & visual effects", bundleName: "EffectCraft", accentHex: "#E0368F", isOfficialOverride: true),
+        CraftTarget(id: "anicraft", name: "AniCraft", subtitleZh: "2D 矢量动画", subtitleEn: "2D vector animation", bundleName: "AniCraft", accentHex: "#DAC604", isOfficialOverride: true),
+        CraftTarget(id: "designcraft", name: "DesignCraft", subtitleZh: "页面排版与出版", subtitleEn: "Page layout & publishing", bundleName: "DesignCraft", accentHex: "#7BB51C", isOfficialOverride: true),
+        CraftTarget(id: "figcraft", name: "FigCraft", subtitleZh: "界面设计与原型", subtitleEn: "Interface design & prototyping", bundleName: "FigCraft", accentHex: "#02DA96", isOfficialOverride: true),
+        CraftTarget(id: "wordcraft", name: "WordCraft", subtitleZh: "写作与文档排版", subtitleEn: "Writing & document design", bundleName: "WordCraft", accentHex: "#3F5FE0", isOfficialOverride: true),
+        CraftTarget(id: "deckcraft", name: "DeckCraft", subtitleZh: "演示文稿与幻灯片", subtitleEn: "Presentations & slide shows", bundleName: "DeckCraft", accentHex: "#F07A1E", isOfficialOverride: true),
+        CraftTarget(id: "gridcraft", name: "GridCraft", subtitleZh: "电子表格与数据", subtitleEn: "Spreadsheets & data", bundleName: "GridCraft", accentHex: "#1F9D55", isOfficialOverride: true),
+        CraftTarget(id: "craft-anything", name: "Craft Anything", subtitleZh: "拆解并创造你的专属软件", subtitleEn: "Craft your own software", bundleName: "Craft Anything", accentHex: "#4E7BFB", isOfficialOverride: true),
+        CraftTarget(id: "stencilcraft", name: "StencilCraft", subtitleZh: "刻字、镂空与激光切割", subtitleEn: "Vinyl, stencil & laser cut studio", bundleName: "StencilCraft", accentHex: "#7E3AF2", isOfficialOverride: true),
+        CraftTarget(id: "loopcraft", name: "LoopCraft", subtitleZh: "节拍与循环音乐工作站", subtitleEn: "Pattern-based music workstation", bundleName: "LoopCraft", accentHex: "#8A4DEA", isOfficialOverride: true),
+        CraftTarget(id: "boxcraft", name: "BoxCraft", subtitleZh: "虚拟机管理器", subtitleEn: "Virtual machine manager", bundleName: "BoxCraft", accentHex: "#0069F5", isOfficialOverride: true),
+        CraftTarget(id: "notecraft", name: "NoteCraft", subtitleZh: "笔记、笔记本与画布（社区）", subtitleEn: "Notes & canvas pages (Community)", bundleName: "NoteCraft", accentHex: "#7A45B8", isOfficialOverride: false),
     ]
 
     var launcherOverridesDir: URL {
@@ -141,7 +539,6 @@ final class UICraftEngine: @unchecked Sendable {
             .appendingPathComponent("Library/Application Support/ai.storyteller.artcraft-launcher/app.ron")
     }
 
-    /// Portable icon-packs directory resolution (no hardcoded personal machine paths).
     var iconPacksRoot: URL {
         if let envPath = ProcessInfo.processInfo.environment["UICRAFT_ICON_PACKS_DIR"], !envPath.isEmpty {
             let envURL = URL(fileURLWithPath: envPath)
@@ -183,7 +580,6 @@ final class UICraftEngine: @unchecked Sendable {
         return URL(fileURLWithPath: rawPath)
     }
 
-    /// Display-independent, thread-safe exact-pixel bitmap renderer (avoids deprecated Retina-dependent lockFocus).
     private func renderExactBitmap(pixelSize: Int, draw: (NSRect) -> Void) -> NSBitmapImageRep? {
         guard let rep = NSBitmapImageRep(
             bitmapDataPlanes: nil,
@@ -209,7 +605,6 @@ final class UICraftEngine: @unchecked Sendable {
         return rep
     }
 
-    /// Render any source NSImage into an exact-pixel macOS squircle icon (1024x1024 padded for Dock/Finder, or 512x512 full-bleed for cards).
     func renderMacOSSquircleIcon(from source: NSImage, backdrop: BackdropPreset, paddedForMacOS: Bool) -> NSImage {
         let canvasPx = paddedForMacOS ? 1024 : 512
         let bodySize: CGFloat = paddedForMacOS ? 832 : 512
@@ -264,20 +659,17 @@ final class UICraftEngine: @unchecked Sendable {
         guard let rep = renderExactBitmap(pixelSize: size, draw: { rect in
             image.draw(in: rect, from: .zero, operation: .copy, fraction: 1.0)
         }), let pngData = rep.representation(using: .png, properties: [:]) else {
-            throw NSError(domain: "UICraft", code: 1, userInfo: [NSLocalizedDescriptionKey: "无法编码 PNG 图像"])
+            throw NSError(domain: "UICraft", code: 1, userInfo: [NSLocalizedDescriptionKey: "Failed to encode PNG"])
         }
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try pngData.write(to: url, options: .atomic)
     }
 
-    /// Non-destructive macOS custom icon assignment (preserves app code signature).
     @discardableResult
     func setAppBundleIcon(appPath: String, iconImage: NSImage) -> Bool {
         guard FileManager.default.fileExists(atPath: appPath) else { return false }
         let ok = NSWorkspace.shared.setIcon(iconImage, forFile: appPath, options: [])
-        if ok {
-            NSWorkspace.shared.noteFileSystemChanged(appPath)
-        }
+        if ok { NSWorkspace.shared.noteFileSystemChanged(appPath) }
         return ok
     }
 
@@ -285,9 +677,7 @@ final class UICraftEngine: @unchecked Sendable {
     func restoreAppBundleIcon(appPath: String) -> Bool {
         guard FileManager.default.fileExists(atPath: appPath) else { return false }
         let ok = NSWorkspace.shared.setIcon(nil, forFile: appPath, options: [])
-        if ok {
-            NSWorkspace.shared.noteFileSystemChanged(appPath)
-        }
+        if ok { NSWorkspace.shared.noteFileSystemChanged(appPath) }
         return ok
     }
 
@@ -333,7 +723,7 @@ final class UICraftEngine: @unchecked Sendable {
 
     func applySingleImageToCraftTarget(target: CraftTarget, sourceURL: URL, backdrop: BackdropPreset) -> (ok: Bool, cardPreview: NSImage?, error: String?) {
         guard let src = NSImage(contentsOf: sourceURL) else {
-            return (false, nil, "无法读取所选图片文件")
+            return (false, nil, "Cannot read selected image")
         }
         let cardImg = renderMacOSSquircleIcon(from: src, backdrop: backdrop, paddedForMacOS: false)
         let macImg = renderMacOSSquircleIcon(from: src, backdrop: backdrop, paddedForMacOS: true)
@@ -353,7 +743,7 @@ final class UICraftEngine: @unchecked Sendable {
             if setAppBundleIcon(appPath: target.appPath, iconImage: macImg) {
                 anyOK = true
             } else {
-                errMsg = errMsg ?? "macOS 拒绝写入 \(target.name) 图标（可能需要“App 管理”权限或应用受系统保护）"
+                errMsg = errMsg ?? "macOS denied icon write for \(target.name)"
             }
         }
         return (anyOK, anyOK ? cardImg : nil, errMsg)
@@ -412,12 +802,8 @@ final class UICraftEngine: @unchecked Sendable {
         do {
             try task.run()
             if wait { task.waitUntilExit() }
-        } catch {
-            // Non-fatal
-        }
+        } catch {}
     }
-
-    // MARK: - Launcher Appearance Tweak (app.ron)
 
     func readLauncherCardShape() -> (shapePct: Int, spacingPct: Int, colourHover: Bool) {
         guard let text = try? String(contentsOf: launcherAppRonURL, encoding: .utf8) else {
@@ -444,7 +830,7 @@ final class UICraftEngine: @unchecked Sendable {
             (text, _) = replaceFirstRegex("spacing_by_theme:\\s*(true|false)", with: "spacing_by_theme:false", in: text, hits: hitCount)
 
             guard hitCount > 0 else {
-                return .failure(NSError(domain: "UICraft", code: 2, userInfo: [NSLocalizedDescriptionKey: "app.ron 中未匹配到外观字段，请先启动一次 ArtCraft Launcher 生成配置"]))
+                return .failure(NSError(domain: "UICraft", code: 2, userInfo: [NSLocalizedDescriptionKey: "No matching appearance fields found in app.ron"]))
             }
             try text.write(to: launcherAppRonURL, atomically: true, encoding: .utf8)
             return .success(())
@@ -482,9 +868,9 @@ final class UICraftEngine: @unchecked Sendable {
 @MainActor
 final class StudioViewModel: ObservableObject {
     enum SidebarTab: String, CaseIterable, Identifiable {
-        case artcraft = "ArtCraft 换肤"
-        case allApps = "推广至其他 App"
-        case launcherUI = "Launcher 界面美化"
+        case artcraft = "tab_artcraft"
+        case allApps = "tab_all_apps"
+        case launcherUI = "tab_launcher"
         var id: String { rawValue }
         var icon: String {
             switch self {
@@ -495,36 +881,44 @@ final class StudioViewModel: ObservableObject {
         }
     }
 
+    @Published var language: AppLanguage {
+        didSet {
+            UserDefaults.standard.set(language.rawValue, forKey: "uicraft.language")
+            statusBanner = l10n.t("banner_welcome")
+        }
+    }
     @Published var tab: SidebarTab = .artcraft
     @Published var packs: [IconPack] = []
     @Published var selectedPackId: String = "flat-kawaii"
-    @Published var statusBanner: String = "选择一套萌系图标风格，一键美化 ArtCraft 全家桶或推广到本机任意 App。"
+    @Published var statusBanner: String = ""
     @Published var isBusy: Bool = false
 
-    // Custom live preview cache for Tab 1 (keyed by CraftTarget.id)
     @Published var customCraftPreviews: [String: NSImage] = [:]
-
-    // All Apps tab + cached icons to prevent synchronous NSWorkspace lag during scroll/search
     @Published var discoveredApps: [DiscoveredApp] = []
     @Published var appIconCache: [String: NSImage] = [:]
     @Published var searchText: String = ""
     @Published var selectedBackdrop: BackdropPreset = .none
 
-    // Launcher UI tab
     @Published var cardShapePct: Double = 24
     @Published var spacingPct: Double = 108
     @Published var cardColourHover: Bool = true
 
     private let engine = UICraftEngine.shared
 
+    var l10n: L10n { L10n(lang: language) }
+
     init() {
+        let saved = UserDefaults.standard.string(forKey: "uicraft.language") ?? "auto"
+        let initLang = AppLanguage(rawValue: saved) ?? .auto
+        self.language = initLang
+        self.statusBanner = L10n(lang: initLang).t("banner_welcome")
         reload()
     }
 
     func reload() {
         packs = engine.loadPacks()
         if packs.isEmpty {
-            statusBanner = "未找到 icon-packs/manifest.json，请确认资源包完整。"
+            statusBanner = l10n.t("banner_no_packs")
         } else if let def = packs.first(where: { $0.default }) {
             selectedPackId = def.id
         } else if let first = packs.first {
@@ -563,8 +957,10 @@ final class StudioViewModel: ObservableObject {
 
     func applySelectedPack() {
         guard let pack = selectedPack, !isBusy else { return }
+        let loc = l10n
+        let displayPackName = loc.packName(pack)
         isBusy = true
-        statusBanner = "正在应用「\(pack.name)」…"
+        statusBanner = String(format: loc.t("banner_applying"), displayPackName)
         Task.detached(priority: .userInitiated) { [engine] in
             let res = engine.applyPackToCraftSuite(pack: pack)
             var refreshedIcons: [String: NSImage] = [:]
@@ -584,16 +980,17 @@ final class StudioViewModel: ObservableObject {
                     }
                 }
                 self.isBusy = false
-                let failNote = res.failedApps.isEmpty ? "" : "（\(res.failedApps.joined(separator: "、")) 写入受限）"
-                self.statusBanner = "已应用「\(pack.name)」：同步 \(res.appliedApps) 个 macOS 应用图标 + \(res.launcherOverrides) 个 Launcher 卡片图标\(failNote)。"
+                let failNote = res.failedApps.isEmpty ? "" : String(format: loc.t("banner_applied_failed_suffix"), res.failedApps.joined(separator: ", "))
+                self.statusBanner = String(format: loc.t("banner_applied"), displayPackName, res.appliedApps, res.launcherOverrides, failNote)
             }
         }
     }
 
     func restoreAllCraft() {
         guard !isBusy else { return }
+        let loc = l10n
         isBusy = true
-        statusBanner = "正在还原 ArtCraft 全家桶原版图标…"
+        statusBanner = loc.t("banner_restoring")
         Task.detached(priority: .userInitiated) { [engine] in
             let res = engine.restoreCraftSuite()
             var refreshedIcons: [String: NSImage] = [:]
@@ -607,16 +1004,17 @@ final class StudioViewModel: ObservableObject {
                     self.appIconCache[path] = img
                 }
                 self.isBusy = false
-                self.statusBanner = "已无损还原 \(res.restored) 个 ArtCraft 应用为原版图标并清理 Launcher 覆写。"
+                self.statusBanner = String(format: loc.t("banner_restored"), res.restored)
             }
         }
     }
 
     func pickCustomIcon(for target: CraftTarget) {
+        let loc = l10n
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.png, .jpeg, .icns, .bmp, .webP]
         panel.allowsMultipleSelection = false
-        panel.message = "为 \(target.name) 选择一张图片（将自动裁剪为 macOS 萌系圆角图标）"
+        panel.message = String(format: loc.t("panel_pick_craft"), target.name)
         if panel.runModal() == .OK, let url = panel.url {
             let backdrop = selectedBackdrop
             isBusy = true
@@ -635,9 +1033,9 @@ final class StudioViewModel: ObservableObject {
                         if let updated = updatedAppIcon {
                             self.appIconCache[target.appPath] = updated
                         }
-                        self.statusBanner = "已为 \(target.name) 更换自定义图标！"
+                        self.statusBanner = String(format: loc.t("banner_custom_ok"), target.name)
                     } else {
-                        self.statusBanner = res.error ?? "更换 \(target.name) 图标失败。"
+                        self.statusBanner = res.error ?? String(format: loc.t("banner_custom_fail"), target.name)
                     }
                 }
             }
@@ -649,17 +1047,18 @@ final class StudioViewModel: ObservableObject {
         if engine.restoreAppBundleIcon(appPath: target.appPath) {
             customCraftPreviews.removeValue(forKey: target.id)
             appIconCache[target.appPath] = NSWorkspace.shared.icon(forFile: target.appPath)
-            statusBanner = "已还原 \(target.name) 原版图标。"
+            statusBanner = String(format: l10n.t("banner_restore_one_ok"), target.name)
         } else {
-            statusBanner = "还原 \(target.name) 失败，请检查写入权限。"
+            statusBanner = String(format: l10n.t("banner_restore_one_fail"), target.name)
         }
     }
 
     func pickCustomIconForAnyApp(_ app: DiscoveredApp) {
+        let loc = l10n
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.png, .jpeg, .icns, .bmp, .webP]
         panel.allowsMultipleSelection = false
-        panel.message = "为 \(app.name) 选择一张新图标（无损应用，不破坏应用签名）"
+        panel.message = String(format: loc.t("panel_pick_any"), app.name)
         if panel.runModal() == .OK, let url = panel.url {
             let backdrop = selectedBackdrop
             isBusy = true
@@ -667,7 +1066,7 @@ final class StudioViewModel: ObservableObject {
                 guard let src = NSImage(contentsOf: url) else {
                     await MainActor.run {
                         self.isBusy = false
-                        self.statusBanner = "无法读取图片文件。"
+                        self.statusBanner = loc.t("banner_img_read_fail")
                     }
                     return
                 }
@@ -677,9 +1076,9 @@ final class StudioViewModel: ObservableObject {
                     self.isBusy = false
                     if ok {
                         self.appIconCache[app.id] = rendered
-                        self.statusBanner = "已无损美化「\(app.name)」的图标！"
+                        self.statusBanner = String(format: loc.t("banner_any_ok"), app.name)
                     } else {
-                        self.statusBanner = "「\(app.name)」受系统保护或缺少写入权限，无法写入自定义图标。"
+                        self.statusBanner = String(format: loc.t("banner_any_fail"), app.name)
                     }
                 }
             }
@@ -689,9 +1088,9 @@ final class StudioViewModel: ObservableObject {
     func restoreAnyApp(_ app: DiscoveredApp) {
         if engine.restoreAppBundleIcon(appPath: app.path) {
             appIconCache[app.id] = NSWorkspace.shared.icon(forFile: app.path)
-            statusBanner = "已还原「\(app.name)」为原版图标。"
+            statusBanner = String(format: l10n.t("banner_restore_one_ok"), app.name)
         } else {
-            statusBanner = "无法还原「\(app.name)」，请检查权限。"
+            statusBanner = String(format: l10n.t("banner_restore_one_fail"), app.name)
         }
     }
 
@@ -702,15 +1101,15 @@ final class StudioViewModel: ObservableObject {
             colourHover: cardColourHover
         ) {
         case .success:
-            statusBanner = "已保存 ArtCraft Launcher 外观配置（圆角 \(Int(cardShapePct))%，间距 \(Int(spacingPct))%），重启 Launcher 生效。"
+            statusBanner = String(format: l10n.t("banner_tweak_ok"), Int(cardShapePct), Int(spacingPct))
         case .failure(let err):
-            statusBanner = "保存失败：\(err.localizedDescription)"
+            statusBanner = String(format: l10n.t("banner_tweak_fail"), err.localizedDescription)
         }
     }
 
     func refreshDock() {
         engine.refreshDock(wait: false)
-        statusBanner = "已通知 macOS Dock 刷新图标缓存（Dock 会短暂闪动一次）。"
+        statusBanner = l10n.t("banner_dock_ok")
     }
 }
 
@@ -719,6 +1118,8 @@ final class StudioViewModel: ObservableObject {
 struct ContentView: View {
     @StateObject private var vm = StudioViewModel()
     private let engine = UICraftEngine.shared
+
+    private var L: L10n { vm.l10n }
 
     var body: some View {
         NavigationSplitView {
@@ -736,7 +1137,7 @@ struct ContentView: View {
                         Text("UICraft")
                             .font(.system(size: 16, weight: .bold))
                             .foregroundColor(.white)
-                        Text("UI & 图标美化工作室 v\(UICRAFT_VERSION)")
+                        Text("\(L.t("subtitle_app")) v\(UICRAFT_VERSION)")
                             .font(.system(size: 10.5))
                             .foregroundColor(.secondary)
                     }
@@ -746,7 +1147,7 @@ struct ContentView: View {
                 .padding(.bottom, 10)
 
                 List(StudioViewModel.SidebarTab.allCases, selection: $vm.tab) { item in
-                    Label(item.rawValue, systemImage: item.icon)
+                    Label(L.t(item.rawValue), systemImage: item.icon)
                         .font(.system(size: 13, weight: .medium))
                         .padding(.vertical, 4)
                         .tag(item)
@@ -755,25 +1156,38 @@ struct ContentView: View {
 
                 Spacer()
 
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "globe")
+                            .font(.system(size: 11))
+                            .foregroundColor(.secondary)
+                        Picker("", selection: $vm.language) {
+                            ForEach(AppLanguage.allCases) { lang in
+                                Text(lang.displayName).tag(lang)
+                            }
+                        }
+                        .labelsHidden()
+                        .controlSize(.small)
+                    }
+
                     Button {
                         vm.refreshDock()
                     } label: {
-                        Label("刷新 macOS Dock", systemImage: "arrow.clockwise")
+                        Label(L.t("btn_refresh_dock"), systemImage: "arrow.clockwise")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
-                    .help("重启 Dock 进程以立刻刷新图标缓存")
+                    .help(L.t("help_refresh_dock"))
 
-                    Text("无损换肤 · 不破签名 · 一键还原")
+                    Text(L.t("footer_tagline"))
                         .font(.system(size: 10))
                         .foregroundColor(.secondary)
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
                 .padding(12)
             }
-            .navigationSplitViewColumnWidth(min: 205, ideal: 220, max: 245)
+            .navigationSplitViewColumnWidth(min: 210, ideal: 225, max: 250)
         } detail: {
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
@@ -819,14 +1233,14 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 20) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("ArtCraft 全家桶萌系图标主题包")
+                        Text(L.t("header_artcraft_title"))
                             .font(.system(size: 20, weight: .bold))
-                        Text("同步美化 ArtCraft Launcher 卡片图标与 macOS 桌面/Dock 应用图标")
+                        Text(L.t("header_artcraft_sub"))
                             .font(.system(size: 12))
                             .foregroundColor(.secondary)
                     }
                     Spacer()
-                    Button("还原原版") {
+                    Button(L.t("btn_restore_all")) {
                         vm.restoreAllCraft()
                     }
                     .buttonStyle(.bordered)
@@ -835,7 +1249,7 @@ struct ContentView: View {
                     Button {
                         vm.applySelectedPack()
                     } label: {
-                        Label("一键应用到全家桶", systemImage: "wand.and.stars")
+                        Label(L.t("btn_apply_pack"), systemImage: "wand.and.stars")
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(Color(hex: "#EC4899"))
@@ -843,7 +1257,7 @@ struct ContentView: View {
                 }
 
                 if vm.packs.isEmpty {
-                    Text("未加载到内置图标主题包，请检查 UICraft.app/Contents/Resources/icon-packs/manifest.json。")
+                    Text(L.t("empty_packs_warn"))
                         .font(.system(size: 13))
                         .foregroundColor(.orange)
                         .padding(14)
@@ -869,14 +1283,14 @@ struct ContentView: View {
                                             }
                                         }
                                     }
-                                    Text(pack.name)
+                                    Text(L.packName(pack))
                                         .font(.system(size: 13, weight: .semibold))
                                         .foregroundColor(.white)
-                                    Text(pack.description)
+                                    Text(L.packDesc(pack))
                                         .font(.system(size: 11))
                                         .foregroundColor(.secondary)
                                         .lineLimit(2)
-                                        .frame(width: 190, alignment: .leading)
+                                        .frame(width: 195, alignment: .leading)
                                 }
                                 .padding(12)
                                 .background(selected ? Color(hex: "#252B3B") : Color(hex: "#191D26"))
@@ -895,7 +1309,7 @@ struct ContentView: View {
                     }
                 }
 
-                Text("当前主题包预览与单应用混搭")
+                Text(L.t("section_preview_mix"))
                     .font(.system(size: 15, weight: .semibold))
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 320), spacing: 14)], spacing: 14) {
@@ -942,7 +1356,7 @@ struct ContentView: View {
                             .font(.system(size: 15, weight: .bold))
                             .foregroundColor(Color(hex: target.accentHex))
                         if target.isInstalled {
-                            Text("已安装")
+                            Text(L.t("badge_installed"))
                                 .font(.system(size: 10, weight: .medium))
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
@@ -951,7 +1365,7 @@ struct ContentView: View {
                                 .clipShape(Capsule())
                         }
                     }
-                    Text(target.subtitle)
+                    Text(L.appSubtitle(target))
                         .font(.system(size: 12))
                         .foregroundColor(.secondary)
                 }
@@ -959,7 +1373,7 @@ struct ContentView: View {
             }
 
             HStack(spacing: 8) {
-                Button("自定义换图…") {
+                Button(L.t("btn_custom_pick")) {
                     vm.pickCustomIcon(for: target)
                 }
                 .buttonStyle(.bordered)
@@ -967,7 +1381,7 @@ struct ContentView: View {
                 .disabled(vm.isBusy)
 
                 if target.isInstalled {
-                    Button("还原") {
+                    Button(L.t("btn_restore")) {
                         vm.restoreSingleCraft(target)
                     }
                     .buttonStyle(.bordered)
@@ -991,23 +1405,23 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("全机 macOS 应用图标美化中心")
+                    Text(L.t("header_all_title"))
                         .font(.system(size: 20, weight: .bold))
-                    Text("同一套 Squircle 萌系规范，直接推广到本机任意第三方 App（共扫描到 \(vm.discoveredApps.count) 个应用）")
+                    Text(String(format: L.t("header_all_sub"), vm.discoveredApps.count))
                         .font(.system(size: 12))
                         .foregroundColor(.secondary)
                 }
                 Spacer()
-                Picker("圆角底框", selection: $vm.selectedBackdrop) {
+                Picker(L.t("label_backdrop"), selection: $vm.selectedBackdrop) {
                     ForEach(BackdropPreset.allCases) { preset in
-                        Text(preset.rawValue).tag(preset)
+                        Text(L.t(preset.rawValue)).tag(preset)
                     }
                 }
-                .frame(width: 200)
+                .frame(width: 215)
 
-                TextField("搜索应用…", text: $vm.searchText)
+                TextField(L.t("placeholder_search"), text: $vm.searchText)
                     .textFieldStyle(.roundedBorder)
-                    .frame(width: 190)
+                    .frame(width: 180)
             }
             .padding(.horizontal, 22)
             .padding(.top, 18)
@@ -1031,7 +1445,7 @@ struct ContentView: View {
                                     .font(.system(size: 13, weight: .semibold))
                                     .lineLimit(1)
                                 HStack(spacing: 6) {
-                                    Button("换图标") {
+                                    Button(L.t("btn_change_icon")) {
                                         vm.pickCustomIconForAnyApp(app)
                                     }
                                     .buttonStyle(.borderedProminent)
@@ -1039,7 +1453,7 @@ struct ContentView: View {
                                     .controlSize(.mini)
                                     .disabled(vm.isBusy)
 
-                                    Button("还原") {
+                                    Button(L.t("btn_restore")) {
                                         vm.restoreAnyApp(app)
                                     }
                                     .buttonStyle(.bordered)
@@ -1068,16 +1482,16 @@ struct ContentView: View {
     private var launcherUIView: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("ArtCraft Launcher 界面美学调节")
+                Text(L.t("header_launcher_title"))
                     .font(.system(size: 20, weight: .bold))
-                Text("直接优化 ArtCraft Launcher 的卡片圆角、呼吸间距与悬浮高亮，告别生硬直角，自动保留原配置备份（app.ron.bak）。")
+                Text(L.t("header_launcher_sub"))
                     .font(.system(size: 12))
                     .foregroundColor(.secondary)
 
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
-                            Text("卡片圆角柔和度 (card_shape_pct)")
+                            Text(L.t("label_card_shape"))
                             Spacer()
                             Text("\(Int(vm.cardShapePct))%")
                                 .foregroundColor(Color(hex: "#F472B6"))
@@ -1088,7 +1502,7 @@ struct ContentView: View {
 
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
-                            Text("卡片呼吸间距 (spacing_pct)")
+                            Text(L.t("label_spacing"))
                             Spacer()
                             Text("\(Int(vm.spacingPct))%")
                                 .foregroundColor(Color(hex: "#38BDF8"))
@@ -1097,11 +1511,11 @@ struct ContentView: View {
                         Slider(value: $vm.spacingPct, in: 80...140, step: 2)
                     }
 
-                    Toggle("鼠标悬停时点亮应用主题色边框 (card_colour_hover)", isOn: $vm.cardColourHover)
+                    Toggle(L.t("toggle_hover"), isOn: $vm.cardColourHover)
                         .toggleStyle(.switch)
 
                     HStack(spacing: 12) {
-                        Button("推荐萌系柔和预设（圆角 36% · 间距 112% · 悬浮高亮）") {
+                        Button(L.t("btn_preset_soft")) {
                             vm.cardShapePct = 36
                             vm.spacingPct = 112
                             vm.cardColourHover = true
@@ -1110,7 +1524,7 @@ struct ContentView: View {
                         .buttonStyle(.borderedProminent)
                         .tint(Color(hex: "#EC4899"))
 
-                        Button("保存当前调节") {
+                        Button(L.t("btn_save_tweaks")) {
                             vm.applyLauncherTweaks()
                         }
                         .buttonStyle(.bordered)
@@ -1155,7 +1569,6 @@ func printCLIUsage() {
 }
 
 func runCLIIfNeeded() -> Bool {
-    // Filter out macOS LaunchServices / AppKit system arguments (e.g. -psn_*, -NSDocumentRevisionsDebugMode)
     let rawArgs = Array(CommandLine.arguments.dropFirst())
     var args: [String] = []
     var i = 0
@@ -1186,7 +1599,7 @@ func runCLIIfNeeded() -> Bool {
     if args.contains("--list-packs") {
         let packs = UICraftEngine.shared.loadPacks()
         for p in packs {
-            print("\(p.id)\t\(p.name)\tdefault=\(p.default)")
+            print("\(p.id)\t\(p.name_en)\tdefault=\(p.default)")
         }
         return true
     }
@@ -1245,7 +1658,6 @@ func runCLIIfNeeded() -> Bool {
         exit(ok ? 0 : 1)
     }
 
-    // Any unrecognized CLI flag exits with error instead of unexpectedly opening GUI
     fputs("Error: unrecognized arguments: \(args.joined(separator: " "))\n", stderr)
     printCLIUsage()
     exit(1)

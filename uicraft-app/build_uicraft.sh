@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$ROOT/uicraft-app/Sources/main.swift"
 PACKS="$ROOT/icon-packs"
-VERSION="${UICRAFT_VERSION:-1.0.0}"
+VERSION="${UICRAFT_VERSION:-1.2.0}"
 BUILD_TMP="${BUILD_TMP:-$ROOT/.build/uicraft}"
 MODE="install"
 
@@ -76,7 +76,15 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<PLIST
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key>
-  <string>zh_CN</string>
+  <string>en</string>
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string>
+    <string>zh-Hans</string>
+    <string>zh-Hant</string>
+    <string>ja</string>
+    <string>ko</string>
+  </array>
   <key>CFBundleDisplayName</key>
   <string>UICraft</string>
   <key>CFBundleName</key>
