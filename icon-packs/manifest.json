@@ -2,6 +2,962 @@
   "version": 1,
   "packs": [
     {
+      "id": "clay-3d",
+      "name": "3D 软萌盲盒黏土 (方案 A)",
+      "name_en": "3D Soft Clay Blind-Box",
+      "default": false,
+      "description": "皮克斯盲盒黏土立体质感 + 原版动物 Q 版萌化",
+      "apps": {
+        "cadcraft": {
+          "label": "CADCraft",
+          "png": "clay-3d/png/cadcraft.png",
+          "png_256": "clay-3d/png/cadcraft_256.png",
+          "icns": "clay-3d/png/cadcraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "materialcraft": {
+          "label": "MaterialCraft",
+          "png": "clay-3d/png/materialcraft.png",
+          "png_256": "clay-3d/png/materialcraft_256.png",
+          "icns": "clay-3d/png/materialcraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "photocraft": {
+          "label": "PhotoCraft",
+          "png": "clay-3d/png/photocraft.png",
+          "png_256": "clay-3d/png/photocraft_256.png",
+          "icns": "clay-3d/png/photocraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "soundcraft": {
+          "label": "SoundCraft",
+          "png": "clay-3d/png/soundcraft.png",
+          "png_256": "clay-3d/png/soundcraft_256.png",
+          "icns": "clay-3d/png/soundcraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "texturecraft": {
+          "label": "TextureCraft",
+          "png": "clay-3d/png/texturecraft.png",
+          "png_256": "clay-3d/png/texturecraft_256.png",
+          "icns": "clay-3d/png/texturecraft.png",
+          "crop_size": [
+            226,
+            226
+          ]
+        },
+        "uicraft": {
+          "label": "UICraft",
+          "png": "clay-3d/png/uicraft.png",
+          "png_256": "clay-3d/png/uicraft_256.png",
+          "icns": "clay-3d/png/uicraft.png",
+          "crop_size": [
+            226,
+            226
+          ]
+        },
+        "artcraft": {
+          "label": "ArtCraft Launcher",
+          "png": "clay-3d/png/artcraft.png",
+          "png_256": "clay-3d/png/artcraft_256.png",
+          "icns": "clay-3d/png/artcraft.png",
+          "crop_size": [
+            257,
+            257
+          ]
+        },
+        "vectorcraft": {
+          "label": "VectorCraft",
+          "png": "clay-3d/png/vectorcraft.png",
+          "png_256": "clay-3d/png/vectorcraft_256.png",
+          "icns": "clay-3d/png/vectorcraft.png",
+          "crop_size": [
+            194,
+            194
+          ]
+        },
+        "filmcraft": {
+          "label": "FilmCraft",
+          "png": "clay-3d/png/filmcraft.png",
+          "png_256": "clay-3d/png/filmcraft_256.png",
+          "icns": "clay-3d/png/filmcraft.png",
+          "crop_size": [
+            199,
+            199
+          ]
+        },
+        "lightcraft": {
+          "label": "LightCraft",
+          "png": "clay-3d/png/lightcraft.png",
+          "png_256": "clay-3d/png/lightcraft_256.png",
+          "icns": "clay-3d/png/lightcraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "pdfcraft": {
+          "label": "PdfCraft",
+          "png": "clay-3d/png/pdfcraft.png",
+          "png_256": "clay-3d/png/pdfcraft_256.png",
+          "icns": "clay-3d/png/pdfcraft.png",
+          "crop_size": [
+            194,
+            194
+          ]
+        },
+        "effectcraft": {
+          "label": "EffectCraft",
+          "png": "clay-3d/png/effectcraft.png",
+          "png_256": "clay-3d/png/effectcraft_256.png",
+          "icns": "clay-3d/png/effectcraft.png",
+          "crop_size": [
+            194,
+            194
+          ]
+        },
+        "anicraft": {
+          "label": "AniCraft",
+          "png": "clay-3d/png/anicraft.png",
+          "png_256": "clay-3d/png/anicraft_256.png",
+          "icns": "clay-3d/png/anicraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "designcraft": {
+          "label": "DesignCraft",
+          "png": "clay-3d/png/designcraft.png",
+          "png_256": "clay-3d/png/designcraft_256.png",
+          "icns": "clay-3d/png/designcraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "figcraft": {
+          "label": "FigCraft",
+          "png": "clay-3d/png/figcraft.png",
+          "png_256": "clay-3d/png/figcraft_256.png",
+          "icns": "clay-3d/png/figcraft.png",
+          "crop_size": [
+            194,
+            194
+          ]
+        },
+        "wordcraft": {
+          "label": "WordCraft",
+          "png": "clay-3d/png/wordcraft.png",
+          "png_256": "clay-3d/png/wordcraft_256.png",
+          "icns": "clay-3d/png/wordcraft.png",
+          "crop_size": [
+            214,
+            214
+          ]
+        },
+        "deckcraft": {
+          "label": "DeckCraft",
+          "png": "clay-3d/png/deckcraft.png",
+          "png_256": "clay-3d/png/deckcraft_256.png",
+          "icns": "clay-3d/png/deckcraft.png",
+          "crop_size": [
+            215,
+            215
+          ]
+        },
+        "gridcraft": {
+          "label": "GridCraft",
+          "png": "clay-3d/png/gridcraft.png",
+          "png_256": "clay-3d/png/gridcraft_256.png",
+          "icns": "clay-3d/png/gridcraft.png",
+          "crop_size": [
+            215,
+            215
+          ]
+        },
+        "craft-anything": {
+          "label": "Craft Anything",
+          "png": "clay-3d/png/craft-anything.png",
+          "png_256": "clay-3d/png/craft-anything_256.png",
+          "icns": "clay-3d/png/craft-anything.png",
+          "crop_size": [
+            214,
+            214
+          ]
+        },
+        "stencilcraft": {
+          "label": "StencilCraft",
+          "png": "clay-3d/png/stencilcraft.png",
+          "png_256": "clay-3d/png/stencilcraft_256.png",
+          "icns": "clay-3d/png/stencilcraft.png",
+          "crop_size": [
+            214,
+            214
+          ]
+        },
+        "loopcraft": {
+          "label": "LoopCraft",
+          "png": "clay-3d/png/loopcraft.png",
+          "png_256": "clay-3d/png/loopcraft_256.png",
+          "icns": "clay-3d/png/loopcraft.png",
+          "crop_size": [
+            214,
+            214
+          ]
+        },
+        "boxcraft": {
+          "label": "BoxCraft",
+          "png": "clay-3d/png/boxcraft.png",
+          "png_256": "clay-3d/png/boxcraft_256.png",
+          "icns": "clay-3d/png/boxcraft.png",
+          "crop_size": [
+            215,
+            215
+          ]
+        },
+        "notecraft": {
+          "label": "NoteCraft",
+          "png": "clay-3d/png/notecraft.png",
+          "png_256": "clay-3d/png/notecraft_256.png",
+          "icns": "clay-3d/png/notecraft.png",
+          "crop_size": [
+            214,
+            214
+          ]
+        }
+      }
+    },
+    {
+      "id": "flat-cats",
+      "name": "日系治愈萌猫家族 (方案 B)",
+      "name_en": "Kawaii Flat Cat Family",
+      "default": false,
+      "description": "全员职业治愈系小猫，统一萌宠 IP 辨识度拉满",
+      "apps": {
+        "cadcraft": {
+          "label": "CADCraft",
+          "png": "flat-cats/png/cadcraft.png",
+          "png_256": "flat-cats/png/cadcraft_256.png",
+          "icns": "flat-cats/png/cadcraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "materialcraft": {
+          "label": "MaterialCraft",
+          "png": "flat-cats/png/materialcraft.png",
+          "png_256": "flat-cats/png/materialcraft_256.png",
+          "icns": "flat-cats/png/materialcraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "photocraft": {
+          "label": "PhotoCraft",
+          "png": "flat-cats/png/photocraft.png",
+          "png_256": "flat-cats/png/photocraft_256.png",
+          "icns": "flat-cats/png/photocraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "soundcraft": {
+          "label": "SoundCraft",
+          "png": "flat-cats/png/soundcraft.png",
+          "png_256": "flat-cats/png/soundcraft_256.png",
+          "icns": "flat-cats/png/soundcraft.png",
+          "crop_size": [
+            200,
+            200
+          ]
+        },
+        "texturecraft": {
+          "label": "TextureCraft",
+          "png": "flat-cats/png/texturecraft.png",
+          "png_256": "flat-cats/png/texturecraft_256.png",
+          "icns": "flat-cats/png/texturecraft.png",
+          "crop_size": [
+            210,
+            210
+          ]
+        },
+        "uicraft": {
+          "label": "UICraft",
+          "png": "flat-cats/png/uicraft.png",
+          "png_256": "flat-cats/png/uicraft_256.png",
+          "icns": "flat-cats/png/uicraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "artcraft": {
+          "label": "ArtCraft Launcher",
+          "png": "flat-cats/png/artcraft.png",
+          "png_256": "flat-cats/png/artcraft_256.png",
+          "icns": "flat-cats/png/artcraft.png",
+          "crop_size": [
+            206,
+            206
+          ]
+        },
+        "vectorcraft": {
+          "label": "VectorCraft",
+          "png": "flat-cats/png/vectorcraft.png",
+          "png_256": "flat-cats/png/vectorcraft_256.png",
+          "icns": "flat-cats/png/vectorcraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "filmcraft": {
+          "label": "FilmCraft",
+          "png": "flat-cats/png/filmcraft.png",
+          "png_256": "flat-cats/png/filmcraft_256.png",
+          "icns": "flat-cats/png/filmcraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "lightcraft": {
+          "label": "LightCraft",
+          "png": "flat-cats/png/lightcraft.png",
+          "png_256": "flat-cats/png/lightcraft_256.png",
+          "icns": "flat-cats/png/lightcraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "pdfcraft": {
+          "label": "PdfCraft",
+          "png": "flat-cats/png/pdfcraft.png",
+          "png_256": "flat-cats/png/pdfcraft_256.png",
+          "icns": "flat-cats/png/pdfcraft.png",
+          "crop_size": [
+            216,
+            216
+          ]
+        },
+        "effectcraft": {
+          "label": "EffectCraft",
+          "png": "flat-cats/png/effectcraft.png",
+          "png_256": "flat-cats/png/effectcraft_256.png",
+          "icns": "flat-cats/png/effectcraft.png",
+          "crop_size": [
+            219,
+            219
+          ]
+        },
+        "anicraft": {
+          "label": "AniCraft",
+          "png": "flat-cats/png/anicraft.png",
+          "png_256": "flat-cats/png/anicraft_256.png",
+          "icns": "flat-cats/png/anicraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        },
+        "designcraft": {
+          "label": "DesignCraft",
+          "png": "flat-cats/png/designcraft.png",
+          "png_256": "flat-cats/png/designcraft_256.png",
+          "icns": "flat-cats/png/designcraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        },
+        "figcraft": {
+          "label": "FigCraft",
+          "png": "flat-cats/png/figcraft.png",
+          "png_256": "flat-cats/png/figcraft_256.png",
+          "icns": "flat-cats/png/figcraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        },
+        "wordcraft": {
+          "label": "WordCraft",
+          "png": "flat-cats/png/wordcraft.png",
+          "png_256": "flat-cats/png/wordcraft_256.png",
+          "icns": "flat-cats/png/wordcraft.png",
+          "crop_size": [
+            226,
+            226
+          ]
+        },
+        "deckcraft": {
+          "label": "DeckCraft",
+          "png": "flat-cats/png/deckcraft.png",
+          "png_256": "flat-cats/png/deckcraft_256.png",
+          "icns": "flat-cats/png/deckcraft.png",
+          "crop_size": [
+            226,
+            226
+          ]
+        },
+        "gridcraft": {
+          "label": "GridCraft",
+          "png": "flat-cats/png/gridcraft.png",
+          "png_256": "flat-cats/png/gridcraft_256.png",
+          "icns": "flat-cats/png/gridcraft.png",
+          "crop_size": [
+            226,
+            226
+          ]
+        },
+        "craft-anything": {
+          "label": "Craft Anything",
+          "png": "flat-cats/png/craft-anything.png",
+          "png_256": "flat-cats/png/craft-anything_256.png",
+          "icns": "flat-cats/png/craft-anything.png",
+          "crop_size": [
+            226,
+            226
+          ]
+        },
+        "stencilcraft": {
+          "label": "StencilCraft",
+          "png": "flat-cats/png/stencilcraft.png",
+          "png_256": "flat-cats/png/stencilcraft_256.png",
+          "icns": "flat-cats/png/stencilcraft.png",
+          "crop_size": [
+            234,
+            234
+          ]
+        },
+        "loopcraft": {
+          "label": "LoopCraft",
+          "png": "flat-cats/png/loopcraft.png",
+          "png_256": "flat-cats/png/loopcraft_256.png",
+          "icns": "flat-cats/png/loopcraft.png",
+          "crop_size": [
+            233,
+            233
+          ]
+        },
+        "boxcraft": {
+          "label": "BoxCraft",
+          "png": "flat-cats/png/boxcraft.png",
+          "png_256": "flat-cats/png/boxcraft_256.png",
+          "icns": "flat-cats/png/boxcraft.png",
+          "crop_size": [
+            234,
+            234
+          ]
+        },
+        "notecraft": {
+          "label": "NoteCraft",
+          "png": "flat-cats/png/notecraft.png",
+          "png_256": "flat-cats/png/notecraft_256.png",
+          "icns": "flat-cats/png/notecraft.png",
+          "crop_size": [
+            233,
+            233
+          ]
+        }
+      }
+    },
+    {
+      "id": "plush-jelly",
+      "name": "毛绒果冻玻璃质感 (方案 C)",
+      "name_en": "Plush & Jelly Glass",
+      "default": false,
+      "description": "磨砂糖果果冻玻璃 + 绒毛萌宠，精致通透",
+      "apps": {
+        "cadcraft": {
+          "label": "CADCraft",
+          "png": "plush-jelly/png/cadcraft.png",
+          "png_256": "plush-jelly/png/cadcraft_256.png",
+          "icns": "plush-jelly/png/cadcraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        },
+        "materialcraft": {
+          "label": "MaterialCraft",
+          "png": "plush-jelly/png/materialcraft.png",
+          "png_256": "plush-jelly/png/materialcraft_256.png",
+          "icns": "plush-jelly/png/materialcraft.png",
+          "crop_size": [
+            219,
+            219
+          ]
+        },
+        "photocraft": {
+          "label": "PhotoCraft",
+          "png": "plush-jelly/png/photocraft.png",
+          "png_256": "plush-jelly/png/photocraft_256.png",
+          "icns": "plush-jelly/png/photocraft.png",
+          "crop_size": [
+            220,
+            220
+          ]
+        },
+        "soundcraft": {
+          "label": "SoundCraft",
+          "png": "plush-jelly/png/soundcraft.png",
+          "png_256": "plush-jelly/png/soundcraft_256.png",
+          "icns": "plush-jelly/png/soundcraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        },
+        "texturecraft": {
+          "label": "TextureCraft",
+          "png": "plush-jelly/png/texturecraft.png",
+          "png_256": "plush-jelly/png/texturecraft_256.png",
+          "icns": "plush-jelly/png/texturecraft.png",
+          "crop_size": [
+            239,
+            239
+          ]
+        },
+        "uicraft": {
+          "label": "UICraft",
+          "png": "plush-jelly/png/uicraft.png",
+          "png_256": "plush-jelly/png/uicraft_256.png",
+          "icns": "plush-jelly/png/uicraft.png",
+          "crop_size": [
+            252,
+            252
+          ]
+        },
+        "artcraft": {
+          "label": "ArtCraft Launcher",
+          "png": "plush-jelly/png/artcraft.png",
+          "png_256": "plush-jelly/png/artcraft_256.png",
+          "icns": "plush-jelly/png/artcraft.png",
+          "crop_size": [
+            226,
+            226
+          ]
+        },
+        "vectorcraft": {
+          "label": "VectorCraft",
+          "png": "plush-jelly/png/vectorcraft.png",
+          "png_256": "plush-jelly/png/vectorcraft_256.png",
+          "icns": "plush-jelly/png/vectorcraft.png",
+          "crop_size": [
+            219,
+            219
+          ]
+        },
+        "filmcraft": {
+          "label": "FilmCraft",
+          "png": "plush-jelly/png/filmcraft.png",
+          "png_256": "plush-jelly/png/filmcraft_256.png",
+          "icns": "plush-jelly/png/filmcraft.png",
+          "crop_size": [
+            222,
+            222
+          ]
+        },
+        "lightcraft": {
+          "label": "LightCraft",
+          "png": "plush-jelly/png/lightcraft.png",
+          "png_256": "plush-jelly/png/lightcraft_256.png",
+          "icns": "plush-jelly/png/lightcraft.png",
+          "crop_size": [
+            222,
+            222
+          ]
+        },
+        "pdfcraft": {
+          "label": "PdfCraft",
+          "png": "plush-jelly/png/pdfcraft.png",
+          "png_256": "plush-jelly/png/pdfcraft_256.png",
+          "icns": "plush-jelly/png/pdfcraft.png",
+          "crop_size": [
+            218,
+            218
+          ]
+        },
+        "effectcraft": {
+          "label": "EffectCraft",
+          "png": "plush-jelly/png/effectcraft.png",
+          "png_256": "plush-jelly/png/effectcraft_256.png",
+          "icns": "plush-jelly/png/effectcraft.png",
+          "crop_size": [
+            220,
+            220
+          ]
+        },
+        "anicraft": {
+          "label": "AniCraft",
+          "png": "plush-jelly/png/anicraft.png",
+          "png_256": "plush-jelly/png/anicraft_256.png",
+          "icns": "plush-jelly/png/anicraft.png",
+          "crop_size": [
+            237,
+            237
+          ]
+        },
+        "designcraft": {
+          "label": "DesignCraft",
+          "png": "plush-jelly/png/designcraft.png",
+          "png_256": "plush-jelly/png/designcraft_256.png",
+          "icns": "plush-jelly/png/designcraft.png",
+          "crop_size": [
+            231,
+            231
+          ]
+        },
+        "figcraft": {
+          "label": "FigCraft",
+          "png": "plush-jelly/png/figcraft.png",
+          "png_256": "plush-jelly/png/figcraft_256.png",
+          "icns": "plush-jelly/png/figcraft.png",
+          "crop_size": [
+            219,
+            219
+          ]
+        },
+        "wordcraft": {
+          "label": "WordCraft",
+          "png": "plush-jelly/png/wordcraft.png",
+          "png_256": "plush-jelly/png/wordcraft_256.png",
+          "icns": "plush-jelly/png/wordcraft.png",
+          "crop_size": [
+            218,
+            218
+          ]
+        },
+        "deckcraft": {
+          "label": "DeckCraft",
+          "png": "plush-jelly/png/deckcraft.png",
+          "png_256": "plush-jelly/png/deckcraft_256.png",
+          "icns": "plush-jelly/png/deckcraft.png",
+          "crop_size": [
+            219,
+            219
+          ]
+        },
+        "gridcraft": {
+          "label": "GridCraft",
+          "png": "plush-jelly/png/gridcraft.png",
+          "png_256": "plush-jelly/png/gridcraft_256.png",
+          "icns": "plush-jelly/png/gridcraft.png",
+          "crop_size": [
+            215,
+            215
+          ]
+        },
+        "craft-anything": {
+          "label": "Craft Anything",
+          "png": "plush-jelly/png/craft-anything.png",
+          "png_256": "plush-jelly/png/craft-anything_256.png",
+          "icns": "plush-jelly/png/craft-anything.png",
+          "crop_size": [
+            218,
+            218
+          ]
+        },
+        "stencilcraft": {
+          "label": "StencilCraft",
+          "png": "plush-jelly/png/stencilcraft.png",
+          "png_256": "plush-jelly/png/stencilcraft_256.png",
+          "icns": "plush-jelly/png/stencilcraft.png",
+          "crop_size": [
+            215,
+            215
+          ]
+        },
+        "loopcraft": {
+          "label": "LoopCraft",
+          "png": "plush-jelly/png/loopcraft.png",
+          "png_256": "plush-jelly/png/loopcraft_256.png",
+          "icns": "plush-jelly/png/loopcraft.png",
+          "crop_size": [
+            220,
+            220
+          ]
+        },
+        "boxcraft": {
+          "label": "BoxCraft",
+          "png": "plush-jelly/png/boxcraft.png",
+          "png_256": "plush-jelly/png/boxcraft_256.png",
+          "icns": "plush-jelly/png/boxcraft.png",
+          "crop_size": [
+            219,
+            219
+          ]
+        },
+        "notecraft": {
+          "label": "NoteCraft",
+          "png": "plush-jelly/png/notecraft.png",
+          "png_256": "plush-jelly/png/notecraft_256.png",
+          "icns": "plush-jelly/png/notecraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        }
+      }
+    },
+    {
+      "id": "pixel-tools",
+      "name": "软萌像素拟人工具 (方案 D)",
+      "name_en": "Kawaii Pixel Tools",
+      "default": false,
+      "description": "复古潮玩像素风 + 拟人化萌系创意工具",
+      "apps": {
+        "cadcraft": {
+          "label": "CADCraft",
+          "png": "pixel-tools/png/cadcraft.png",
+          "png_256": "pixel-tools/png/cadcraft_256.png",
+          "icns": "pixel-tools/png/cadcraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "materialcraft": {
+          "label": "MaterialCraft",
+          "png": "pixel-tools/png/materialcraft.png",
+          "png_256": "pixel-tools/png/materialcraft_256.png",
+          "icns": "pixel-tools/png/materialcraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "photocraft": {
+          "label": "PhotoCraft",
+          "png": "pixel-tools/png/photocraft.png",
+          "png_256": "pixel-tools/png/photocraft_256.png",
+          "icns": "pixel-tools/png/photocraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "soundcraft": {
+          "label": "SoundCraft",
+          "png": "pixel-tools/png/soundcraft.png",
+          "png_256": "pixel-tools/png/soundcraft_256.png",
+          "icns": "pixel-tools/png/soundcraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "texturecraft": {
+          "label": "TextureCraft",
+          "png": "pixel-tools/png/texturecraft.png",
+          "png_256": "pixel-tools/png/texturecraft_256.png",
+          "icns": "pixel-tools/png/texturecraft.png",
+          "crop_size": [
+            222,
+            222
+          ]
+        },
+        "uicraft": {
+          "label": "UICraft",
+          "png": "pixel-tools/png/uicraft.png",
+          "png_256": "pixel-tools/png/uicraft_256.png",
+          "icns": "pixel-tools/png/uicraft.png",
+          "crop_size": [
+            221,
+            221
+          ]
+        },
+        "artcraft": {
+          "label": "ArtCraft Launcher",
+          "png": "pixel-tools/png/artcraft.png",
+          "png_256": "pixel-tools/png/artcraft_256.png",
+          "icns": "pixel-tools/png/artcraft.png",
+          "crop_size": [
+            220,
+            220
+          ]
+        },
+        "vectorcraft": {
+          "label": "VectorCraft",
+          "png": "pixel-tools/png/vectorcraft.png",
+          "png_256": "pixel-tools/png/vectorcraft_256.png",
+          "icns": "pixel-tools/png/vectorcraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "filmcraft": {
+          "label": "FilmCraft",
+          "png": "pixel-tools/png/filmcraft.png",
+          "png_256": "pixel-tools/png/filmcraft_256.png",
+          "icns": "pixel-tools/png/filmcraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "lightcraft": {
+          "label": "LightCraft",
+          "png": "pixel-tools/png/lightcraft.png",
+          "png_256": "pixel-tools/png/lightcraft_256.png",
+          "icns": "pixel-tools/png/lightcraft.png",
+          "crop_size": [
+            209,
+            209
+          ]
+        },
+        "pdfcraft": {
+          "label": "PdfCraft",
+          "png": "pixel-tools/png/pdfcraft.png",
+          "png_256": "pixel-tools/png/pdfcraft_256.png",
+          "icns": "pixel-tools/png/pdfcraft.png",
+          "crop_size": [
+            208,
+            208
+          ]
+        },
+        "effectcraft": {
+          "label": "EffectCraft",
+          "png": "pixel-tools/png/effectcraft.png",
+          "png_256": "pixel-tools/png/effectcraft_256.png",
+          "icns": "pixel-tools/png/effectcraft.png",
+          "crop_size": [
+            211,
+            211
+          ]
+        },
+        "anicraft": {
+          "label": "AniCraft",
+          "png": "pixel-tools/png/anicraft.png",
+          "png_256": "pixel-tools/png/anicraft_256.png",
+          "icns": "pixel-tools/png/anicraft.png",
+          "crop_size": [
+            213,
+            213
+          ]
+        },
+        "designcraft": {
+          "label": "DesignCraft",
+          "png": "pixel-tools/png/designcraft.png",
+          "png_256": "pixel-tools/png/designcraft_256.png",
+          "icns": "pixel-tools/png/designcraft.png",
+          "crop_size": [
+            213,
+            213
+          ]
+        },
+        "figcraft": {
+          "label": "FigCraft",
+          "png": "pixel-tools/png/figcraft.png",
+          "png_256": "pixel-tools/png/figcraft_256.png",
+          "icns": "pixel-tools/png/figcraft.png",
+          "crop_size": [
+            213,
+            213
+          ]
+        },
+        "wordcraft": {
+          "label": "WordCraft",
+          "png": "pixel-tools/png/wordcraft.png",
+          "png_256": "pixel-tools/png/wordcraft_256.png",
+          "icns": "pixel-tools/png/wordcraft.png",
+          "crop_size": [
+            210,
+            210
+          ]
+        },
+        "deckcraft": {
+          "label": "DeckCraft",
+          "png": "pixel-tools/png/deckcraft.png",
+          "png_256": "pixel-tools/png/deckcraft_256.png",
+          "icns": "pixel-tools/png/deckcraft.png",
+          "crop_size": [
+            210,
+            210
+          ]
+        },
+        "gridcraft": {
+          "label": "GridCraft",
+          "png": "pixel-tools/png/gridcraft.png",
+          "png_256": "pixel-tools/png/gridcraft_256.png",
+          "icns": "pixel-tools/png/gridcraft.png",
+          "crop_size": [
+            210,
+            210
+          ]
+        },
+        "craft-anything": {
+          "label": "Craft Anything",
+          "png": "pixel-tools/png/craft-anything.png",
+          "png_256": "pixel-tools/png/craft-anything_256.png",
+          "icns": "pixel-tools/png/craft-anything.png",
+          "crop_size": [
+            210,
+            210
+          ]
+        },
+        "stencilcraft": {
+          "label": "StencilCraft",
+          "png": "pixel-tools/png/stencilcraft.png",
+          "png_256": "pixel-tools/png/stencilcraft_256.png",
+          "icns": "pixel-tools/png/stencilcraft.png",
+          "crop_size": [
+            210,
+            210
+          ]
+        },
+        "loopcraft": {
+          "label": "LoopCraft",
+          "png": "pixel-tools/png/loopcraft.png",
+          "png_256": "pixel-tools/png/loopcraft_256.png",
+          "icns": "pixel-tools/png/loopcraft.png",
+          "crop_size": [
+            209,
+            209
+          ]
+        },
+        "boxcraft": {
+          "label": "BoxCraft",
+          "png": "pixel-tools/png/boxcraft.png",
+          "png_256": "pixel-tools/png/boxcraft_256.png",
+          "icns": "pixel-tools/png/boxcraft.png",
+          "crop_size": [
+            211,
+            211
+          ]
+        },
+        "notecraft": {
+          "label": "NoteCraft",
+          "png": "pixel-tools/png/notecraft.png",
+          "png_256": "pixel-tools/png/notecraft_256.png",
+          "icns": "pixel-tools/png/notecraft.png",
+          "crop_size": [
+            209,
+            209
+          ]
+        }
+      }
+    },
+    {
       "id": "flat-kawaii",
       "name": "极简扁平萌系 (方案 E)",
       "name_en": "Minimalist Flat Kawaii",
@@ -241,317 +1197,250 @@
       }
     },
     {
-      "id": "clay-3d",
-      "name": "3D 软萌盲盒黏土 (方案 A)",
-      "name_en": "3D Soft Clay Blind-Box",
+      "id": "official-original",
+      "name": "ArtCraft 官方原生 (Original)",
+      "name_en": "ArtCraft Official Original",
       "default": false,
-      "description": "皮克斯盲盒黏土立体质感 + 原版动物 Q 版萌化",
+      "description": "ArtCraft 套件出厂原生图标，随时一键无损切回官方原版",
       "apps": {
-        "cadcraft": {
-          "label": "CADCraft",
-          "png": "clay-3d/png/cadcraft.png",
-          "png_256": "clay-3d/png/cadcraft_256.png",
-          "icns": "clay-3d/png/cadcraft.png",
+        "anicraft": {
+          "label": "anicraft",
+          "png": "official-original/png/anicraft.png",
+          "png_256": "official-original/png/anicraft_256.png",
+          "icns": "official-original/png/anicraft.png",
           "crop_size": [
-            216,
-            216
+            256,
+            256
+          ]
+        },
+        "boxcraft": {
+          "label": "boxcraft",
+          "png": "official-original/png/boxcraft.png",
+          "png_256": "official-original/png/boxcraft_256.png",
+          "icns": "official-original/png/boxcraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "cadcraft": {
+          "label": "cadcraft",
+          "png": "official-original/png/cadcraft.png",
+          "png_256": "official-original/png/cadcraft_256.png",
+          "icns": "official-original/png/cadcraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "craft-anything": {
+          "label": "craft-anything",
+          "png": "official-original/png/craft-anything.png",
+          "png_256": "official-original/png/craft-anything_256.png",
+          "icns": "official-original/png/craft-anything.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "deckcraft": {
+          "label": "deckcraft",
+          "png": "official-original/png/deckcraft.png",
+          "png_256": "official-original/png/deckcraft_256.png",
+          "icns": "official-original/png/deckcraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "designcraft": {
+          "label": "designcraft",
+          "png": "official-original/png/designcraft.png",
+          "png_256": "official-original/png/designcraft_256.png",
+          "icns": "official-original/png/designcraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "effectcraft": {
+          "label": "effectcraft",
+          "png": "official-original/png/effectcraft.png",
+          "png_256": "official-original/png/effectcraft_256.png",
+          "icns": "official-original/png/effectcraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "figcraft": {
+          "label": "figcraft",
+          "png": "official-original/png/figcraft.png",
+          "png_256": "official-original/png/figcraft_256.png",
+          "icns": "official-original/png/figcraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "filmcraft": {
+          "label": "filmcraft",
+          "png": "official-original/png/filmcraft.png",
+          "png_256": "official-original/png/filmcraft_256.png",
+          "icns": "official-original/png/filmcraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "gridcraft": {
+          "label": "gridcraft",
+          "png": "official-original/png/gridcraft.png",
+          "png_256": "official-original/png/gridcraft_256.png",
+          "icns": "official-original/png/gridcraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "lightcraft": {
+          "label": "lightcraft",
+          "png": "official-original/png/lightcraft.png",
+          "png_256": "official-original/png/lightcraft_256.png",
+          "icns": "official-original/png/lightcraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "loopcraft": {
+          "label": "loopcraft",
+          "png": "official-original/png/loopcraft.png",
+          "png_256": "official-original/png/loopcraft_256.png",
+          "icns": "official-original/png/loopcraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "mailcraft": {
+          "label": "mailcraft",
+          "png": "official-original/png/mailcraft.png",
+          "png_256": "official-original/png/mailcraft_256.png",
+          "icns": "official-original/png/mailcraft.png",
+          "crop_size": [
+            256,
+            256
           ]
         },
         "materialcraft": {
-          "label": "MaterialCraft",
-          "png": "clay-3d/png/materialcraft.png",
-          "png_256": "clay-3d/png/materialcraft_256.png",
-          "icns": "clay-3d/png/materialcraft.png",
+          "label": "materialcraft",
+          "png": "official-original/png/materialcraft.png",
+          "png_256": "official-original/png/materialcraft_256.png",
+          "icns": "official-original/png/materialcraft.png",
           "crop_size": [
-            216,
-            216
+            256,
+            256
+          ]
+        },
+        "notecraft": {
+          "label": "notecraft",
+          "png": "official-original/png/notecraft.png",
+          "png_256": "official-original/png/notecraft_256.png",
+          "icns": "official-original/png/notecraft.png",
+          "crop_size": [
+            256,
+            256
+          ]
+        },
+        "pdfcraft": {
+          "label": "pdfcraft",
+          "png": "official-original/png/pdfcraft.png",
+          "png_256": "official-original/png/pdfcraft_256.png",
+          "icns": "official-original/png/pdfcraft.png",
+          "crop_size": [
+            256,
+            256
           ]
         },
         "photocraft": {
-          "label": "PhotoCraft",
-          "png": "clay-3d/png/photocraft.png",
-          "png_256": "clay-3d/png/photocraft_256.png",
-          "icns": "clay-3d/png/photocraft.png",
+          "label": "photocraft",
+          "png": "official-original/png/photocraft.png",
+          "png_256": "official-original/png/photocraft_256.png",
+          "icns": "official-original/png/photocraft.png",
           "crop_size": [
-            216,
-            216
+            256,
+            256
+          ]
+        },
+        "solidcraft": {
+          "label": "solidcraft",
+          "png": "official-original/png/solidcraft.png",
+          "png_256": "official-original/png/solidcraft_256.png",
+          "icns": "official-original/png/solidcraft.png",
+          "crop_size": [
+            256,
+            256
           ]
         },
         "soundcraft": {
-          "label": "SoundCraft",
-          "png": "clay-3d/png/soundcraft.png",
-          "png_256": "clay-3d/png/soundcraft_256.png",
-          "icns": "clay-3d/png/soundcraft.png",
+          "label": "soundcraft",
+          "png": "official-original/png/soundcraft.png",
+          "png_256": "official-original/png/soundcraft_256.png",
+          "icns": "official-original/png/soundcraft.png",
           "crop_size": [
-            216,
-            216
+            256,
+            256
+          ]
+        },
+        "stencilcraft": {
+          "label": "stencilcraft",
+          "png": "official-original/png/stencilcraft.png",
+          "png_256": "official-original/png/stencilcraft_256.png",
+          "icns": "official-original/png/stencilcraft.png",
+          "crop_size": [
+            256,
+            256
           ]
         },
         "texturecraft": {
-          "label": "TextureCraft",
-          "png": "clay-3d/png/texturecraft.png",
-          "png_256": "clay-3d/png/texturecraft_256.png",
-          "icns": "clay-3d/png/texturecraft.png",
+          "label": "texturecraft",
+          "png": "official-original/png/texturecraft.png",
+          "png_256": "official-original/png/texturecraft_256.png",
+          "icns": "official-original/png/texturecraft.png",
           "crop_size": [
-            226,
-            226
+            256,
+            256
           ]
         },
         "uicraft": {
-          "label": "UICraft",
-          "png": "clay-3d/png/uicraft.png",
-          "png_256": "clay-3d/png/uicraft_256.png",
-          "icns": "clay-3d/png/uicraft.png",
+          "label": "uicraft",
+          "png": "official-original/png/uicraft.png",
+          "png_256": "official-original/png/uicraft_256.png",
+          "icns": "official-original/png/uicraft.png",
           "crop_size": [
-            226,
-            226
+            256,
+            256
           ]
         },
-        "artcraft": {
-          "label": "ArtCraft Launcher",
-          "png": "clay-3d/png/artcraft.png",
-          "png_256": "clay-3d/png/artcraft_256.png",
-          "icns": "clay-3d/png/artcraft.png",
+        "vectorcraft": {
+          "label": "vectorcraft",
+          "png": "official-original/png/vectorcraft.png",
+          "png_256": "official-original/png/vectorcraft_256.png",
+          "icns": "official-original/png/vectorcraft.png",
           "crop_size": [
-            257,
-            257
-          ]
-        }
-      }
-    },
-    {
-      "id": "flat-cats",
-      "name": "日系治愈萌猫家族 (方案 B)",
-      "name_en": "Kawaii Flat Cat Family",
-      "default": false,
-      "description": "全员职业治愈系小猫，统一萌宠 IP 辨识度拉满",
-      "apps": {
-        "cadcraft": {
-          "label": "CADCraft",
-          "png": "flat-cats/png/cadcraft.png",
-          "png_256": "flat-cats/png/cadcraft_256.png",
-          "icns": "flat-cats/png/cadcraft.png",
-          "crop_size": [
-            200,
-            200
+            256,
+            256
           ]
         },
-        "materialcraft": {
-          "label": "MaterialCraft",
-          "png": "flat-cats/png/materialcraft.png",
-          "png_256": "flat-cats/png/materialcraft_256.png",
-          "icns": "flat-cats/png/materialcraft.png",
+        "wordcraft": {
+          "label": "wordcraft",
+          "png": "official-original/png/wordcraft.png",
+          "png_256": "official-original/png/wordcraft_256.png",
+          "icns": "official-original/png/wordcraft.png",
           "crop_size": [
-            200,
-            200
-          ]
-        },
-        "photocraft": {
-          "label": "PhotoCraft",
-          "png": "flat-cats/png/photocraft.png",
-          "png_256": "flat-cats/png/photocraft_256.png",
-          "icns": "flat-cats/png/photocraft.png",
-          "crop_size": [
-            200,
-            200
-          ]
-        },
-        "soundcraft": {
-          "label": "SoundCraft",
-          "png": "flat-cats/png/soundcraft.png",
-          "png_256": "flat-cats/png/soundcraft_256.png",
-          "icns": "flat-cats/png/soundcraft.png",
-          "crop_size": [
-            200,
-            200
-          ]
-        },
-        "texturecraft": {
-          "label": "TextureCraft",
-          "png": "flat-cats/png/texturecraft.png",
-          "png_256": "flat-cats/png/texturecraft_256.png",
-          "icns": "flat-cats/png/texturecraft.png",
-          "crop_size": [
-            210,
-            210
-          ]
-        },
-        "uicraft": {
-          "label": "UICraft",
-          "png": "flat-cats/png/uicraft.png",
-          "png_256": "flat-cats/png/uicraft_256.png",
-          "icns": "flat-cats/png/uicraft.png",
-          "crop_size": [
-            208,
-            208
-          ]
-        },
-        "artcraft": {
-          "label": "ArtCraft Launcher",
-          "png": "flat-cats/png/artcraft.png",
-          "png_256": "flat-cats/png/artcraft_256.png",
-          "icns": "flat-cats/png/artcraft.png",
-          "crop_size": [
-            206,
-            206
-          ]
-        }
-      }
-    },
-    {
-      "id": "plush-jelly",
-      "name": "毛绒果冻玻璃质感 (方案 C)",
-      "name_en": "Plush & Jelly Glass",
-      "default": false,
-      "description": "磨砂糖果果冻玻璃 + 绒毛萌宠，精致通透",
-      "apps": {
-        "cadcraft": {
-          "label": "CADCraft",
-          "png": "plush-jelly/png/cadcraft.png",
-          "png_256": "plush-jelly/png/cadcraft_256.png",
-          "icns": "plush-jelly/png/cadcraft.png",
-          "crop_size": [
-            221,
-            221
-          ]
-        },
-        "materialcraft": {
-          "label": "MaterialCraft",
-          "png": "plush-jelly/png/materialcraft.png",
-          "png_256": "plush-jelly/png/materialcraft_256.png",
-          "icns": "plush-jelly/png/materialcraft.png",
-          "crop_size": [
-            219,
-            219
-          ]
-        },
-        "photocraft": {
-          "label": "PhotoCraft",
-          "png": "plush-jelly/png/photocraft.png",
-          "png_256": "plush-jelly/png/photocraft_256.png",
-          "icns": "plush-jelly/png/photocraft.png",
-          "crop_size": [
-            220,
-            220
-          ]
-        },
-        "soundcraft": {
-          "label": "SoundCraft",
-          "png": "plush-jelly/png/soundcraft.png",
-          "png_256": "plush-jelly/png/soundcraft_256.png",
-          "icns": "plush-jelly/png/soundcraft.png",
-          "crop_size": [
-            221,
-            221
-          ]
-        },
-        "texturecraft": {
-          "label": "TextureCraft",
-          "png": "plush-jelly/png/texturecraft.png",
-          "png_256": "plush-jelly/png/texturecraft_256.png",
-          "icns": "plush-jelly/png/texturecraft.png",
-          "crop_size": [
-            239,
-            239
-          ]
-        },
-        "uicraft": {
-          "label": "UICraft",
-          "png": "plush-jelly/png/uicraft.png",
-          "png_256": "plush-jelly/png/uicraft_256.png",
-          "icns": "plush-jelly/png/uicraft.png",
-          "crop_size": [
-            252,
-            252
-          ]
-        },
-        "artcraft": {
-          "label": "ArtCraft Launcher",
-          "png": "plush-jelly/png/artcraft.png",
-          "png_256": "plush-jelly/png/artcraft_256.png",
-          "icns": "plush-jelly/png/artcraft.png",
-          "crop_size": [
-            226,
-            226
-          ]
-        }
-      }
-    },
-    {
-      "id": "pixel-tools",
-      "name": "软萌像素拟人工具 (方案 D)",
-      "name_en": "Kawaii Pixel Tools",
-      "default": false,
-      "description": "复古潮玩像素风 + 拟人化萌系创意工具",
-      "apps": {
-        "cadcraft": {
-          "label": "CADCraft",
-          "png": "pixel-tools/png/cadcraft.png",
-          "png_256": "pixel-tools/png/cadcraft_256.png",
-          "icns": "pixel-tools/png/cadcraft.png",
-          "crop_size": [
-            208,
-            208
-          ]
-        },
-        "materialcraft": {
-          "label": "MaterialCraft",
-          "png": "pixel-tools/png/materialcraft.png",
-          "png_256": "pixel-tools/png/materialcraft_256.png",
-          "icns": "pixel-tools/png/materialcraft.png",
-          "crop_size": [
-            208,
-            208
-          ]
-        },
-        "photocraft": {
-          "label": "PhotoCraft",
-          "png": "pixel-tools/png/photocraft.png",
-          "png_256": "pixel-tools/png/photocraft_256.png",
-          "icns": "pixel-tools/png/photocraft.png",
-          "crop_size": [
-            208,
-            208
-          ]
-        },
-        "soundcraft": {
-          "label": "SoundCraft",
-          "png": "pixel-tools/png/soundcraft.png",
-          "png_256": "pixel-tools/png/soundcraft_256.png",
-          "icns": "pixel-tools/png/soundcraft.png",
-          "crop_size": [
-            208,
-            208
-          ]
-        },
-        "texturecraft": {
-          "label": "TextureCraft",
-          "png": "pixel-tools/png/texturecraft.png",
-          "png_256": "pixel-tools/png/texturecraft_256.png",
-          "icns": "pixel-tools/png/texturecraft.png",
-          "crop_size": [
-            222,
-            222
-          ]
-        },
-        "uicraft": {
-          "label": "UICraft",
-          "png": "pixel-tools/png/uicraft.png",
-          "png_256": "pixel-tools/png/uicraft_256.png",
-          "icns": "pixel-tools/png/uicraft.png",
-          "crop_size": [
-            221,
-            221
-          ]
-        },
-        "artcraft": {
-          "label": "ArtCraft Launcher",
-          "png": "pixel-tools/png/artcraft.png",
-          "png_256": "pixel-tools/png/artcraft_256.png",
-          "icns": "pixel-tools/png/artcraft.png",
-          "crop_size": [
-            220,
-            220
+            256,
+            256
           ]
         }
       }

@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.2.0"
+let UICRAFT_VERSION = "1.3.0"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -345,6 +345,7 @@ struct L10n {
             case "flat-cats": return "癒やし系ネコ家族 (Style B)"
             case "plush-jelly": return "ぬいぐるみ＆ゼリーガラス (Style C)"
             case "pixel-tools": return "レトロピクセル擬人化 (Style D)"
+            case "official-original": return "ArtCraft 公式オリジナル"
             default: return pack.name_en
             }
         case .ko:
@@ -354,6 +355,7 @@ struct L10n {
             case "flat-cats": return "힐링 고양이 패밀리 (Style B)"
             case "plush-jelly": return "플러시 & 젤리 글래스 (Style C)"
             case "pixel-tools": return "레트로 픽셀 도구 (Style D)"
+            case "official-original": return "ArtCraft 공식 오리지널"
             default: return pack.name_en
             }
         default:
@@ -371,6 +373,7 @@ struct L10n {
             case "flat-cats": return "職業ごとのかわいいネコで統一された癒やし系パック。"
             case "plush-jelly": return "すりガラスとふわふわ質感が映えるプレミアム仕様。"
             case "pixel-tools": return "かわいい表情つきのドット絵クリエイティブツール。"
+            case "official-original": return "ArtCraft 本来の公式アイコンに戻します。"
             default: return pack.name_en
             }
         case .ko:
@@ -380,15 +383,17 @@ struct L10n {
             case "flat-cats": return "직업별 귀여운 고양이로 통일된 힐링 아이콘 팩."
             case "plush-jelly": return "반투명 젤리 글래스와 포근한 플러시 질감."
             case "pixel-tools": return "귀여운 표정이 담긴 레트로 픽셀 도구 아이콘."
+            case "official-original": return "ArtCraft 기본 공식 아이콘으로 언제든 되돌릴 수 있습니다."
             default: return pack.name_en
             }
         default:
             switch pack.id {
             case "flat-kawaii": return "Crisp flat geometric kawaii icons covering all 23 Craft Suite apps."
-            case "clay-3d": return "Pixar-like 3D soft clay toy mascots for macOS."
-            case "flat-cats": return "Unified occupational kawaii cat family across the suite."
-            case "plush-jelly": return "Frosted candy jelly glass with soft plush mascots."
-            case "pixel-tools": return "Neo-retro kawaii anthropomorphic creative tool sprites."
+            case "clay-3d": return "Pixar-like 3D soft clay toy mascots for macOS (all 23 apps)."
+            case "flat-cats": return "Unified occupational kawaii cat family across all 23 apps."
+            case "plush-jelly": return "Frosted candy jelly glass with soft plush mascots (all 23 apps)."
+            case "pixel-tools": return "Neo-retro kawaii anthropomorphic creative tools (all 23 apps)."
+            case "official-original": return "Original built-in ArtCraft icons — switch back anytime."
             default: return pack.name_en
             }
         }
@@ -682,6 +687,10 @@ final class UICraftEngine: @unchecked Sendable {
     }
 
     func applyPackToCraftSuite(pack: IconPack) -> (appliedApps: Int, launcherOverrides: Int, failedApps: [String]) {
+        if pack.id == "official-original" {
+            let res = restoreCraftSuite()
+            return (res.restored, 0, res.failed)
+        }
         let fallbackPack = loadPacks().first(where: { $0.id == "flat-kawaii" })
         var applied = 0
         var overrides = 0
@@ -1265,47 +1274,89 @@ struct ContentView: View {
                         .background(Color.orange.opacity(0.1))
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                 } else {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 12) {
-                            ForEach(vm.packs) { pack in
-                                let selected = pack.id == vm.selectedPackId
-                                VStack(alignment: .leading, spacing: 8) {
-                                    HStack(spacing: 6) {
-                                        ForEach(["cadcraft", "photocraft", "soundcraft", "uicraft"], id: \.self) { aid in
-                                            if let info = pack.apps[aid] {
-                                                let url = engine.resolveAssetPath(info.png_256, packId: pack.id, subdir: "png", filename: "\(aid)_256.png")
-                                                if let nsImg = NSImage(contentsOf: url) {
-                                                    Image(nsImage: nsImg)
-                                                        .resizable()
-                                                        .frame(width: 34, height: 34)
-                                                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    ScrollViewReader { proxy in
+                        HStack(spacing: 8) {
+                            Button {
+                                if let idx = vm.packs.firstIndex(where: { $0.id == vm.selectedPackId }), idx > 0 {
+                                    let prev = vm.packs[idx - 1].id
+                                    vm.selectedPackId = prev
+                                    vm.customCraftPreviews.removeAll()
+                                    withAnimation(.easeInOut(duration: 0.25)) {
+                                        proxy.scrollTo(prev, anchor: .center)
+                                    }
+                                }
+                            } label: {
+                                Image(systemName: "chevron.left")
+                                    .font(.system(size: 13, weight: .bold))
+                                    .frame(width: 26, height: 84)
+                            }
+                            .buttonStyle(.bordered)
+                            .disabled(vm.packs.first?.id == vm.selectedPackId)
+
+                            ScrollView(.horizontal, showsIndicators: true) {
+                                HStack(spacing: 12) {
+                                    ForEach(vm.packs) { pack in
+                                        let selected = pack.id == vm.selectedPackId
+                                        VStack(alignment: .leading, spacing: 8) {
+                                            HStack(spacing: 6) {
+                                                ForEach(["cadcraft", "photocraft", "soundcraft", "texturecraft"], id: \.self) { aid in
+                                                    if let info = pack.apps[aid] {
+                                                        let url = engine.resolveAssetPath(info.png_256, packId: pack.id, subdir: "png", filename: "\(aid)_256.png")
+                                                        if let nsImg = NSImage(contentsOf: url) {
+                                                            Image(nsImage: nsImg)
+                                                                .resizable()
+                                                                .frame(width: 34, height: 34)
+                                                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                                        }
+                                                    }
                                                 }
+                                            }
+                                            Text(L.packName(pack))
+                                                .font(.system(size: 13, weight: .semibold))
+                                                .foregroundColor(.white)
+                                            Text(L.packDesc(pack))
+                                                .font(.system(size: 11))
+                                                .foregroundColor(.secondary)
+                                                .lineLimit(2)
+                                                .frame(width: 195, alignment: .leading)
+                                        }
+                                        .padding(12)
+                                        .background(selected ? Color(hex: "#252B3B") : Color(hex: "#191D26"))
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                                .stroke(selected ? Color(hex: "#EC4899") : Color.white.opacity(0.08), lineWidth: selected ? 2 : 1)
+                                        )
+                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                        .id(pack.id)
+                                        .onTapGesture {
+                                            vm.selectedPackId = pack.id
+                                            vm.customCraftPreviews.removeAll()
+                                            withAnimation(.easeInOut(duration: 0.2)) {
+                                                proxy.scrollTo(pack.id, anchor: .center)
                                             }
                                         }
                                     }
-                                    Text(L.packName(pack))
-                                        .font(.system(size: 13, weight: .semibold))
-                                        .foregroundColor(.white)
-                                    Text(L.packDesc(pack))
-                                        .font(.system(size: 11))
-                                        .foregroundColor(.secondary)
-                                        .lineLimit(2)
-                                        .frame(width: 195, alignment: .leading)
                                 }
-                                .padding(12)
-                                .background(selected ? Color(hex: "#252B3B") : Color(hex: "#191D26"))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                        .stroke(selected ? Color(hex: "#EC4899") : Color.white.opacity(0.08), lineWidth: selected ? 2 : 1)
-                                )
-                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                .onTapGesture {
-                                    vm.selectedPackId = pack.id
-                                    vm.customCraftPreviews.removeAll()
-                                }
+                                .padding(.vertical, 4)
                             }
+
+                            Button {
+                                if let idx = vm.packs.firstIndex(where: { $0.id == vm.selectedPackId }), idx + 1 < vm.packs.count {
+                                    let next = vm.packs[idx + 1].id
+                                    vm.selectedPackId = next
+                                    vm.customCraftPreviews.removeAll()
+                                    withAnimation(.easeInOut(duration: 0.25)) {
+                                        proxy.scrollTo(next, anchor: .center)
+                                    }
+                                }
+                            } label: {
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 13, weight: .bold))
+                                    .frame(width: 26, height: 84)
+                            }
+                            .buttonStyle(.bordered)
+                            .disabled(vm.packs.last?.id == vm.selectedPackId)
                         }
-                        .padding(.vertical, 2)
                     }
                 }
 

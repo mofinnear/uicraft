@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$ROOT/uicraft-app/Sources/main.swift"
 PACKS="$ROOT/icon-packs"
-VERSION="${UICRAFT_VERSION:-1.2.0}"
+VERSION="${UICRAFT_VERSION:-1.3.0}"
 BUILD_TMP="${BUILD_TMP:-$ROOT/.build/uicraft}"
 MODE="install"
 
