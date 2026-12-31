@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.5.7"
+let UICRAFT_VERSION = "1.6.0"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -48,6 +48,7 @@ struct L10n {
         let table: [AppLanguage: [String: String]] = [
             .en: [
                 "subtitle_app": "UI & Icon Studio",
+                "tab_hub": "Craft Hub",
                 "tab_artcraft": "ArtCraft Skins",
                 "tab_all_apps": "All macOS Apps",
                 "tab_launcher": "Launcher UI",
@@ -105,6 +106,7 @@ struct L10n {
             ],
             .zhHans: [
                 "subtitle_app": "UI 与图标美化工作室",
+                "tab_hub": "颜值启动台",
                 "tab_artcraft": "ArtCraft 换肤",
                 "tab_all_apps": "推广至其他 App",
                 "tab_launcher": "Launcher 界面美化",
@@ -162,6 +164,7 @@ struct L10n {
             ],
             .zhHant: [
                 "subtitle_app": "UI 與圖示美化工作室",
+                "tab_hub": "顏值啟動台",
                 "tab_artcraft": "ArtCraft 換膚",
                 "tab_all_apps": "推廣至其他 App",
                 "tab_launcher": "Launcher 介面美化",
@@ -219,6 +222,7 @@ struct L10n {
             ],
             .ja: [
                 "subtitle_app": "UI＆アイコン美化スタジオ",
+                "tab_hub": "ランチャーハブ",
                 "tab_artcraft": "ArtCraft 着せ替え",
                 "tab_all_apps": "他の macOS アプリ",
                 "tab_launcher": "Launcher 外観調整",
@@ -276,6 +280,7 @@ struct L10n {
             ],
             .ko: [
                 "subtitle_app": "UI & 아이콘 꾸미기 스튜디오",
+                "tab_hub": "런처 허브",
                 "tab_artcraft": "ArtCraft 테마",
                 "tab_all_apps": "모든 macOS 앱",
                 "tab_launcher": "Launcher UI 조정",
@@ -449,6 +454,26 @@ struct CraftTarget: Identifiable {
 
     var isInstalled: Bool {
         FileManager.default.fileExists(atPath: appPath)
+    }
+
+    var installedVersion: String? {
+        guard isInstalled,
+              let bundle = Bundle(path: appPath),
+              let ver = bundle.infoDictionary?["CFBundleShortVersionString"] as? String else { return nil }
+        return ver
+    }
+
+    var hubCategory: String {
+        switch id {
+        case "photocraft", "lightcraft", "lenscraft", "vectorcraft", "designcraft", "figcraft", "stencilcraft", "filmcraft", "effectcraft", "anicraft":
+            return "visual"
+        case "memocraft", "notecraft", "pdfcraft", "gridcraft", "wordcraft", "deckcraft":
+            return "office"
+        case "soundcraft", "loopcraft", "cadcraft", "materialcraft", "texturecraft":
+            return "studio"
+        default:
+            return "system"
+        }
     }
 }
 
@@ -831,6 +856,7 @@ final class UICraftEngine: @unchecked Sendable {
         var theme: String = "System"      // System | Dark | Light
         var cardLook: String = "Modern"   // Modern | Classic
         var iconSize: String = "Medium"   // Small | Medium | Large
+        var viewMode: String = "Grid"     // Grid | List
         var suiteThemeId: String = "uicraft.soft-kawaii"
         var seedNeutralLight: String = "#F5F3F7"
         var seedNeutralDark: String = "#1B1924"
@@ -993,7 +1019,8 @@ final class UICraftEngine: @unchecked Sendable {
             compact: matchesRegex("compact_density:\\s*true", in: text),
             theme: extractString(pattern: ",theme:\\s*(System|Dark|Light)", in: text) ?? "System",
             cardLook: extractString(pattern: "card_look:\\s*(Modern|Classic)", in: text) ?? "Modern",
-            iconSize: extractString(pattern: "icon_size:\\s*(Small|Medium|Large)", in: text) ?? "Medium"
+            iconSize: extractString(pattern: "icon_size:\\s*(Small|Medium|Large)", in: text) ?? "Medium",
+            viewMode: extractString(pattern: ",view:\\s*(Grid|List)", in: text) ?? "Grid"
         )
     }
 
@@ -1197,6 +1224,7 @@ final class UICraftEngine: @unchecked Sendable {
             (text, _) = replaceAllRegex("card_look:\\s*(Modern|Classic)", with: "card_look:\(cfg.cardLook)", in: text, hits: hitCount)
             (text, _) = replaceFirstRegex("compact_density:\\s*(true|false)", with: "compact_density:\(cfg.compact ? "true" : "false")", in: text, hits: hitCount)
             (text, _) = replaceFirstRegex("icon_size:\\s*(Small|Medium|Large)", with: "icon_size:\(cfg.iconSize)", in: text, hits: hitCount)
+            (text, _) = replaceFirstRegex(",view:\\s*(Grid|List)", with: ",view:\(cfg.viewMode)", in: text, hits: hitCount)
             (text, _) = replaceFirstRegex(",theme:\\s*(System|Dark|Light)", with: ",theme:\(cfg.theme)", in: text, hits: hitCount)
             (text, _) = replaceFirstRegex("theme_source:\\s*(Suite|ArtCraft|Legacy|Mine)", with: "theme_source:Suite", in: text, hits: hitCount)
             (text, _) = replaceFirstRegex("card_minimal_by_theme:\\s*(true|false)", with: "card_minimal_by_theme:false", in: text, hits: hitCount)
@@ -1266,15 +1294,41 @@ final class UICraftEngine: @unchecked Sendable {
 @MainActor
 final class StudioViewModel: ObservableObject {
     enum SidebarTab: String, CaseIterable, Identifiable {
+        case hub = "tab_hub"
         case artcraft = "tab_artcraft"
         case allApps = "tab_all_apps"
         case launcherUI = "tab_launcher"
         var id: String { rawValue }
         var icon: String {
             switch self {
+            case .hub: return "rocket.fill"
             case .artcraft: return "sparkles"
             case .allApps: return "square.grid.2x2"
             case .launcherUI: return "slider.horizontal.3"
+            }
+        }
+    }
+
+    enum HubLayoutMode: String, CaseIterable, Identifiable {
+        case launchpad = "launchpad"
+        case sidebar = "sidebar"
+        case gallery = "gallery"
+        case compact = "compact"
+        var id: String { rawValue }
+        var icon: String {
+            switch self {
+            case .launchpad: return "square.grid.3x3.fill"
+            case .sidebar: return "sidebar.left"
+            case .gallery: return "rectangle.grid.2x2.fill"
+            case .compact: return "list.bullet"
+            }
+        }
+        func label(isZh: Bool) -> String {
+            switch self {
+            case .launchpad: return isZh ? "启动台" : "Launchpad"
+            case .sidebar: return isZh ? "分类工作台" : "Sidebar"
+            case .gallery: return isZh ? "画廊卡片" : "Gallery"
+            case .compact: return isZh ? "紧凑清单" : "Compact"
             }
         }
     }
@@ -1285,7 +1339,16 @@ final class StudioViewModel: ObservableObject {
             statusBanner = l10n.t("banner_welcome")
         }
     }
-    @Published var tab: SidebarTab = .artcraft
+    @Published var tab: SidebarTab = .hub
+    @Published var hubLayout: HubLayoutMode = {
+        let saved = UserDefaults.standard.string(forKey: "uicraft.hubLayout") ?? "launchpad"
+        return HubLayoutMode(rawValue: saved) ?? .launchpad
+    }() {
+        didSet { UserDefaults.standard.set(hubLayout.rawValue, forKey: "uicraft.hubLayout") }
+    }
+    @Published var hubSearch: String = ""
+    @Published var hubOnlyInstalled: Bool = true
+    @Published var hubCategory: String = "all"
     @Published var packs: [IconPack] = []
     @Published var selectedPackId: String = "flat-kawaii"
     @Published var statusBanner: String = ""
@@ -1297,16 +1360,39 @@ final class StudioViewModel: ObservableObject {
     @Published var searchText: String = ""
     @Published var selectedBackdrop: BackdropPreset = .none
 
-    @Published var cardShapePct: Double = 52
-    @Published var spacingPct: Double = 116
-    @Published var cardGapPct: Double = 120
+    @Published var cardShapePct: Double = 0
+    @Published var spacingPct: Double = 104
+    @Published var cardGapPct: Double = 112
     @Published var cardColourHover: Bool = true
     @Published var cardMinimal: Bool = false
     @Published var compactDensity: Bool = false
     @Published var launcherTheme: String = "System"
     @Published var launcherCardLook: String = "Modern"
-    @Published var launcherIconSize: String = "Large"
-    @Published var selectedLauncherPresetId: String = "soft-kawaii"
+    @Published var launcherIconSize: String = "Medium"
+    @Published var launcherViewMode: String = "Grid"
+    @Published var selectedLauncherPresetId: String = {
+        UserDefaults.standard.string(forKey: "uicraft.skinPreset") ?? "soft-kawaii"
+    }() {
+        didSet { UserDefaults.standard.set(selectedLauncherPresetId, forKey: "uicraft.skinPreset") }
+    }
+
+    var activeSkin: UICraftEngine.LauncherThemePreset {
+        engine.launcherThemePresets.first(where: { $0.id == selectedLauncherPresetId }) ?? engine.launcherThemePresets[0]
+    }
+
+    func launchTarget(_ target: CraftTarget) {
+        guard target.isInstalled else { return }
+        let url = URL(fileURLWithPath: target.appPath)
+        NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+        statusBanner = "🚀 \(target.name)"
+    }
+
+    func openOfficialLauncher() {
+        let url = URL(fileURLWithPath: "/Applications/ArtCraft Launcher.app")
+        if FileManager.default.fileExists(atPath: url.path) {
+            NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+        }
+    }
 
     private let engine = UICraftEngine.shared
 
@@ -1340,6 +1426,7 @@ final class StudioViewModel: ObservableObject {
         launcherTheme = ron.theme
         launcherCardLook = ron.cardLook
         launcherIconSize = ron.iconSize
+        launcherViewMode = ron.viewMode
 
         Task.detached(priority: .userInitiated) { [engine] in
             let apps = engine.scanInstalledMacApps()
@@ -1517,6 +1604,7 @@ final class StudioViewModel: ObservableObject {
         launcherTheme = c.theme
         launcherCardLook = c.cardLook
         launcherIconSize = c.iconSize
+        launcherViewMode = c.viewMode
         switch engine.applySuiteThemePreset(preset) {
         case .success:
             statusBanner = "✅ 已将「\(preset.nameZh)」应用到 ArtCraft 全家桶全局主题与 Launcher！"
@@ -1535,7 +1623,8 @@ final class StudioViewModel: ObservableObject {
             compact: compactDensity,
             theme: launcherTheme,
             cardLook: launcherCardLook,
-            iconSize: launcherIconSize
+            iconSize: launcherIconSize,
+            viewMode: launcherViewMode
         )
         switch engine.writeLauncherAppearance(cfg) {
         case .success:
@@ -1649,6 +1738,8 @@ struct ContentView: View {
 
                 Group {
                     switch vm.tab {
+                    case .hub:
+                        craftHubView
                     case .artcraft:
                         artcraftView
                     case .allApps:
@@ -1658,11 +1749,343 @@ struct ContentView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color(hex: "#12151C"))
+                .background(Color(hex: vm.activeSkin.isLightPreview ? vm.activeSkin.config.lightBg : vm.activeSkin.config.darkBg))
             }
         }
-        .preferredColorScheme(.dark)
-        .frame(minWidth: 960, minHeight: 660)
+        .preferredColorScheme(vm.activeSkin.isLightPreview ? .light : .dark)
+        .frame(minWidth: 980, minHeight: 680)
+    }
+
+    // MARK: Tab 0 - Multi-Layout Craft Hub (Launchpad / Sidebar / Gallery / Compact)
+    private var hubFilteredTargets: [CraftTarget] {
+        let base = engine.craftTargets.filter { $0.id != "artcraft" && $0.id != "uicraft" }
+        let installedFilter = vm.hubOnlyInstalled ? base.filter(\.isInstalled) : base
+        let catFilter: [CraftTarget] = {
+            if vm.hubLayout != .sidebar || vm.hubCategory == "all" { return installedFilter }
+            return installedFilter.filter { $0.hubCategory == vm.hubCategory }
+        }()
+        let q = vm.hubSearch.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if q.isEmpty { return catFilter }
+        return catFilter.filter {
+            $0.name.lowercased().contains(q) || $0.subtitleZh.lowercased().contains(q) || $0.subtitleEn.lowercased().contains(q)
+        }
+    }
+
+    private func hubIcon(for target: CraftTarget) -> NSImage? {
+        if let custom = vm.customCraftPreviews[target.id] { return custom }
+        if let pack = vm.selectedPack, let info = pack.apps[target.id] {
+            let url = engine.resolveAssetPath(info.png_256, packId: pack.id, subdir: "png", filename: "\(target.id)_256.png")
+            if let im = NSImage(contentsOf: url) { return im }
+        }
+        if target.isInstalled {
+            return NSWorkspace.shared.icon(forFile: target.appPath)
+        }
+        return nil
+    }
+
+    private var craftHubView: some View {
+        let skin = vm.activeSkin
+        let isLight = skin.isLightPreview
+        let isZh = vm.language.resolved == .zhHans || vm.language.resolved == .zhHant
+        let panelColor = Color(hex: isLight ? skin.config.lightPanel : skin.config.darkPanel)
+        let borderColor = Color(hex: isLight ? skin.config.lightBorder : skin.config.darkBorder)
+        let accentColor = Color(hex: skin.accentHex)
+        let primaryText: Color = isLight ? Color(hex: "#18181C") : .white
+        let mutedText: Color = isLight ? Color(hex: "#52525E") : Color.white.opacity(0.62)
+
+        return VStack(spacing: 0) {
+            // Top Hub Control Deck: Layout Switcher + Skin Swatches + Search + Official Launcher
+            HStack(spacing: 12) {
+                // 4-Layout Segmented Switcher
+                HStack(spacing: 3) {
+                    ForEach(StudioViewModel.HubLayoutMode.allCases) { mode in
+                        let active = vm.hubLayout == mode
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.18)) { vm.hubLayout = mode }
+                        } label: {
+                            HStack(spacing: 5) {
+                                Image(systemName: mode.icon)
+                                    .font(.system(size: 11))
+                                Text(mode.label(isZh: isZh))
+                                    .font(.system(size: 11.5, weight: active ? .semibold : .medium))
+                            }
+                            .foregroundColor(active ? .white : mutedText)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5.5)
+                            .background(active ? accentColor : Color.clear)
+                            .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(3)
+                .background(panelColor)
+                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(borderColor, lineWidth: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+
+                // Quick Skin Color Dots
+                HStack(spacing: 6) {
+                    ForEach(engine.launcherThemePresets) { preset in
+                        let isCur = vm.selectedLauncherPresetId == preset.id
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.2)) { vm.applyLauncherPreset(preset) }
+                        } label: {
+                            Circle()
+                                .fill(Color(hex: preset.accentHex))
+                                .frame(width: 15, height: 15)
+                                .overlay(Circle().stroke(isCur ? primaryText : Color.clear, lineWidth: 2))
+                                .scaleEffect(isCur ? 1.15 : 1.0)
+                        }
+                        .buttonStyle(.plain)
+                        .help(isZh ? preset.nameZh : preset.nameEn)
+                    }
+                }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 5)
+                .background(panelColor)
+                .clipShape(Capsule())
+
+                Spacer(minLength: 8)
+
+                // Search Box
+                HStack(spacing: 6) {
+                    Image(systemName: "magnifyingglass").font(.system(size: 11)).foregroundColor(mutedText)
+                    TextField(isZh ? "搜索 Craft 应用…" : "Search Craft apps…", text: $vm.hubSearch)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 12))
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5.5)
+                .frame(width: 168)
+                .background(panelColor)
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(borderColor, lineWidth: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+
+                Toggle(isZh ? "仅已安装" : "Installed", isOn: $vm.hubOnlyInstalled)
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+
+                Button {
+                    vm.openOfficialLauncher()
+                } label: {
+                    Label(isZh ? "官方更新" : "Launcher", systemImage: "arrow.up.right.square")
+                        .font(.system(size: 11.5, weight: .medium))
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
+            .background(Color(hex: isLight ? skin.config.lightChrome : skin.config.darkChrome))
+
+            Rectangle().fill(borderColor.opacity(0.7)).frame(height: 1)
+
+            // Main Layout Body
+            let items = hubFilteredTargets
+            switch vm.hubLayout {
+            case .launchpad:
+                ScrollView {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 118, maximum: 138), spacing: 18)], spacing: 22) {
+                        ForEach(items) { target in
+                            Button {
+                                vm.launchTarget(target)
+                            } label: {
+                                VStack(spacing: 9) {
+                                    ZStack(alignment: .bottomTrailing) {
+                                        if let im = hubIcon(for: target) {
+                                            Image(nsImage: im)
+                                                .resizable()
+                                                .frame(width: 72, height: 72)
+                                                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                                .shadow(color: Color.black.opacity(isLight ? 0.14 : 0.35), radius: 8, x: 0, y: 4)
+                                                .opacity(target.isInstalled ? 1.0 : 0.42)
+                                        }
+                                        if target.isInstalled {
+                                            Circle()
+                                                .fill(Color.green)
+                                                .frame(width: 9, height: 9)
+                                                .overlay(Circle().stroke(panelColor, lineWidth: 1.5))
+                                                .offset(x: 2, y: 2)
+                                        }
+                                    }
+                                    Text(target.name)
+                                        .font(.system(size: 12.5, weight: .semibold))
+                                        .foregroundColor(primaryText)
+                                        .lineLimit(1)
+                                }
+                                .padding(.vertical, 10)
+                                .padding(.horizontal, 8)
+                                .frame(maxWidth: .infinity)
+                                .background(panelColor.opacity(0.55))
+                                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(24)
+                }
+
+            case .sidebar:
+                HStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        let cats: [(id: String, zh: String, en: String, icon: String)] = [
+                            ("all", "全部应用", "All Apps", "square.grid.2x2"),
+                            ("visual", "图像与设计", "Visual & Design", "paintbrush.pointed"),
+                            ("office", "办公与笔记", "Office & Notes", "doc.text"),
+                            ("studio", "音频与 3D", "Audio & 3D", "waveform"),
+                            ("system", "系统与工具", "Utilities", "wrench.and.screwdriver"),
+                        ]
+                        ForEach(cats, id: \.id) { c in
+                            let active = vm.hubCategory == c.id
+                            Button {
+                                withAnimation(.easeInOut(duration: 0.15)) { vm.hubCategory = c.id }
+                            } label: {
+                                HStack(spacing: 8) {
+                                    Image(systemName: c.icon).font(.system(size: 12)).frame(width: 16)
+                                    Text(isZh ? c.zh : c.en).font(.system(size: 12.5, weight: active ? .semibold : .medium))
+                                    Spacer()
+                                }
+                                .foregroundColor(active ? .white : mutedText)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
+                                .background(active ? accentColor : Color.clear)
+                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        Spacer()
+                    }
+                    .padding(14)
+                    .frame(width: 176)
+                    .background(panelColor.opacity(0.6))
+
+                    Rectangle().fill(borderColor.opacity(0.6)).frame(width: 1)
+
+                    ScrollView {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 340), spacing: 14)], spacing: 14) {
+                            ForEach(items) { target in
+                                hubGalleryCard(target, panelColor: panelColor, borderColor: borderColor, accentColor: accentColor, primaryText: primaryText, mutedText: mutedText, isZh: isZh)
+                            }
+                        }
+                        .padding(20)
+                    }
+                }
+
+            case .gallery:
+                ScrollView {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 260, maximum: 340), spacing: 16)], spacing: 16) {
+                        ForEach(items) { target in
+                            hubGalleryCard(target, panelColor: panelColor, borderColor: borderColor, accentColor: accentColor, primaryText: primaryText, mutedText: mutedText, isZh: isZh)
+                        }
+                    }
+                    .padding(22)
+                }
+
+            case .compact:
+                ScrollView {
+                    LazyVStack(spacing: 6) {
+                        ForEach(items) { target in
+                            HStack(spacing: 12) {
+                                if let im = hubIcon(for: target) {
+                                    Image(nsImage: im)
+                                        .resizable()
+                                        .frame(width: 30, height: 30)
+                                        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                                }
+                                Text(target.name)
+                                    .font(.system(size: 13.5, weight: .semibold))
+                                    .foregroundColor(primaryText)
+                                    .frame(width: 130, alignment: .leading)
+                                Text(L.appSubtitle(target))
+                                    .font(.system(size: 12))
+                                    .foregroundColor(mutedText)
+                                    .lineLimit(1)
+                                Spacer()
+                                if let ver = target.installedVersion {
+                                    Text("v\(ver)")
+                                        .font(.system(size: 11))
+                                        .foregroundColor(mutedText)
+                                        .monospacedDigit()
+                                }
+                                Button(target.isInstalled ? (isZh ? "打开" : "Open") : (isZh ? "未安装" : "Not Installed")) {
+                                    vm.launchTarget(target)
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .tint(target.isInstalled ? accentColor : Color.gray.opacity(0.4))
+                                .controlSize(.small)
+                                .disabled(!target.isInstalled)
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .background(panelColor)
+                            .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(borderColor, lineWidth: 1))
+                            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                        }
+                    }
+                    .padding(18)
+                }
+            }
+        }
+    }
+
+    private func hubGalleryCard(_ target: CraftTarget, panelColor: Color, borderColor: Color, accentColor: Color, primaryText: Color, mutedText: Color, isZh: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                if let im = hubIcon(for: target) {
+                    Image(nsImage: im)
+                        .resizable()
+                        .frame(width: 54, height: 54)
+                        .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                }
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
+                        Text(target.name)
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundColor(primaryText)
+                        if let ver = target.installedVersion {
+                            Text("v\(ver)")
+                                .font(.system(size: 10, weight: .medium))
+                                .foregroundColor(accentColor)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(accentColor.opacity(0.15))
+                                .clipShape(Capsule())
+                                .monospacedDigit()
+                        }
+                    }
+                    Text(L.appSubtitle(target))
+                        .font(.system(size: 12))
+                        .foregroundColor(mutedText)
+                        .lineLimit(1)
+                }
+                Spacer()
+            }
+
+            HStack {
+                Button {
+                    vm.launchTarget(target)
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: target.isInstalled ? "play.fill" : "arrow.down.circle")
+                            .font(.system(size: 10.5))
+                        Text(target.isInstalled ? (isZh ? "立即打开" : "Launch") : (isZh ? "未安装" : "Not Installed"))
+                            .font(.system(size: 12, weight: .semibold))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 5)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(target.isInstalled ? accentColor : Color.gray.opacity(0.35))
+                .disabled(!target.isInstalled)
+            }
+        }
+        .padding(14)
+        .background(panelColor)
+        .overlay(
+            RoundedRectangle(cornerRadius: 13, style: .continuous)
+                .stroke(borderColor, lineWidth: 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
     }
 
     // MARK: Tab 1 - ArtCraft Suite
@@ -2019,6 +2442,15 @@ struct ContentView: View {
                             Picker("", selection: $vm.launcherCardLook) {
                                 Text("Modern").tag("Modern")
                                 Text("Classic").tag("Classic")
+                            }
+                            .pickerStyle(.segmented)
+                            .labelsHidden()
+                        }
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("View / 视图模式").font(.system(size: 11.5, weight: .semibold)).foregroundColor(.secondary)
+                            Picker("", selection: $vm.launcherViewMode) {
+                                Text("Grid").tag("Grid")
+                                Text("List").tag("List")
                             }
                             .pickerStyle(.segmented)
                             .labelsHidden()
