@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.3.0"
+let UICRAFT_VERSION = "1.4.0"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -532,6 +532,8 @@ final class UICraftEngine: @unchecked Sendable {
         CraftTarget(id: "loopcraft", name: "LoopCraft", subtitleZh: "节拍与循环音乐工作站", subtitleEn: "Pattern-based music workstation", bundleName: "LoopCraft", accentHex: "#8A4DEA", isOfficialOverride: true),
         CraftTarget(id: "boxcraft", name: "BoxCraft", subtitleZh: "虚拟机管理器", subtitleEn: "Virtual machine manager", bundleName: "BoxCraft", accentHex: "#0069F5", isOfficialOverride: true),
         CraftTarget(id: "notecraft", name: "NoteCraft", subtitleZh: "笔记、笔记本与画布（社区）", subtitleEn: "Notes & canvas pages (Community)", bundleName: "NoteCraft", accentHex: "#7A45B8", isOfficialOverride: false),
+        CraftTarget(id: "lenscraft", name: "LensCraft", subtitleZh: "原生看图、RAW 与 PDF 浏览器", subtitleEn: "Native image, RAW & PDF viewer", bundleName: "LensCraft", accentHex: "#0EA5E9", isOfficialOverride: true),
+        CraftTarget(id: "memocraft", name: "MemoCraft", subtitleZh: "极简原生轻笺笔记", subtitleEn: "Minimalist native notes", bundleName: "MemoCraft", accentHex: "#3B82F6", isOfficialOverride: false),
     ]
 
     var launcherOverridesDir: URL {

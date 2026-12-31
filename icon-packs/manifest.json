@@ -237,6 +237,26 @@
             214,
             214
           ]
+        },
+        "lenscraft": {
+          "label": "LensCraft",
+          "png": "clay-3d/png/lenscraft.png",
+          "png_256": "clay-3d/png/lenscraft_256.png",
+          "icns": "clay-3d/png/lenscraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        },
+        "memocraft": {
+          "label": "MemoCraft",
+          "png": "clay-3d/png/memocraft.png",
+          "png_256": "clay-3d/png/memocraft_256.png",
+          "icns": "clay-3d/png/memocraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
         }
       }
     },
@@ -475,6 +495,26 @@
           "crop_size": [
             233,
             233
+          ]
+        },
+        "lenscraft": {
+          "label": "LensCraft",
+          "png": "flat-cats/png/lenscraft.png",
+          "png_256": "flat-cats/png/lenscraft_256.png",
+          "icns": "flat-cats/png/lenscraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        },
+        "memocraft": {
+          "label": "MemoCraft",
+          "png": "flat-cats/png/memocraft.png",
+          "png_256": "flat-cats/png/memocraft_256.png",
+          "icns": "flat-cats/png/memocraft.png",
+          "crop_size": [
+            512,
+            512
           ]
         }
       }
@@ -715,6 +755,26 @@
             221,
             221
           ]
+        },
+        "lenscraft": {
+          "label": "LensCraft",
+          "png": "plush-jelly/png/lenscraft.png",
+          "png_256": "plush-jelly/png/lenscraft_256.png",
+          "icns": "plush-jelly/png/lenscraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        },
+        "memocraft": {
+          "label": "MemoCraft",
+          "png": "plush-jelly/png/memocraft.png",
+          "png_256": "plush-jelly/png/memocraft_256.png",
+          "icns": "plush-jelly/png/memocraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
         }
       }
     },
@@ -954,6 +1014,26 @@
             209,
             209
           ]
+        },
+        "lenscraft": {
+          "label": "LensCraft",
+          "png": "pixel-tools/png/lenscraft.png",
+          "png_256": "pixel-tools/png/lenscraft_256.png",
+          "icns": "pixel-tools/png/lenscraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        },
+        "memocraft": {
+          "label": "MemoCraft",
+          "png": "pixel-tools/png/memocraft.png",
+          "png_256": "pixel-tools/png/memocraft_256.png",
+          "icns": "pixel-tools/png/memocraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
         }
       }
     },
@@ -1192,6 +1272,26 @@
           "crop_size": [
             1024,
             1024
+          ]
+        },
+        "lenscraft": {
+          "label": "LensCraft",
+          "png": "flat-kawaii/png/lenscraft.png",
+          "png_256": "flat-kawaii/png/lenscraft_256.png",
+          "icns": "flat-kawaii/png/lenscraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        },
+        "memocraft": {
+          "label": "MemoCraft",
+          "png": "flat-kawaii/png/memocraft.png",
+          "png_256": "flat-kawaii/png/memocraft_256.png",
+          "icns": "flat-kawaii/png/memocraft.png",
+          "crop_size": [
+            512,
+            512
           ]
         }
       }
@@ -1441,6 +1541,26 @@
           "crop_size": [
             256,
             256
+          ]
+        },
+        "lenscraft": {
+          "label": "LensCraft",
+          "png": "official-original/png/lenscraft.png",
+          "png_256": "official-original/png/lenscraft_256.png",
+          "icns": "official-original/png/lenscraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        },
+        "memocraft": {
+          "label": "MemoCraft",
+          "png": "official-original/png/memocraft.png",
+          "png_256": "official-original/png/memocraft_256.png",
+          "icns": "official-original/png/memocraft.png",
+          "crop_size": [
+            512,
+            512
           ]
         }
       }
