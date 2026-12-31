@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.4.0"
+let UICRAFT_VERSION = "1.4.1"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -1277,7 +1277,7 @@ struct ContentView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                 } else {
                     ScrollViewReader { proxy in
-                        HStack(spacing: 8) {
+                        HStack(spacing: 10) {
                             Button {
                                 if let idx = vm.packs.firstIndex(where: { $0.id == vm.selectedPackId }), idx > 0 {
                                     let prev = vm.packs[idx - 1].id
@@ -1289,17 +1289,20 @@ struct ContentView: View {
                                 }
                             } label: {
                                 Image(systemName: "chevron.left")
-                                    .font(.system(size: 13, weight: .bold))
-                                    .frame(width: 26, height: 84)
+                                    .font(.system(size: 12, weight: .bold))
+                                    .foregroundColor(.white.opacity(vm.packs.first?.id == vm.selectedPackId ? 0.25 : 0.85))
+                                    .frame(width: 30, height: 30)
+                                    .background(Color.white.opacity(0.07))
+                                    .clipShape(Circle())
                             }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(.plain)
                             .disabled(vm.packs.first?.id == vm.selectedPackId)
 
-                            ScrollView(.horizontal, showsIndicators: true) {
+                            ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 12) {
                                     ForEach(vm.packs) { pack in
                                         let selected = pack.id == vm.selectedPackId
-                                        VStack(alignment: .leading, spacing: 8) {
+                                        VStack(alignment: .leading, spacing: 9) {
                                             HStack(spacing: 6) {
                                                 ForEach(["cadcraft", "photocraft", "soundcraft", "texturecraft"], id: \.self) { aid in
                                                     if let info = pack.apps[aid] {
@@ -1312,23 +1315,31 @@ struct ContentView: View {
                                                         }
                                                     }
                                                 }
+                                                Spacer(minLength: 4)
+                                                if selected {
+                                                    Image(systemName: "checkmark.circle.fill")
+                                                        .font(.system(size: 15))
+                                                        .foregroundColor(Color(hex: "#EC4899"))
+                                                }
                                             }
                                             Text(L.packName(pack))
                                                 .font(.system(size: 13, weight: .semibold))
                                                 .foregroundColor(.white)
+                                                .lineLimit(1)
                                             Text(L.packDesc(pack))
                                                 .font(.system(size: 11))
-                                                .foregroundColor(.secondary)
+                                                .foregroundColor(.white.opacity(0.62))
                                                 .lineLimit(2)
-                                                .frame(width: 195, alignment: .leading)
+                                                .frame(width: 204, alignment: .leading)
                                         }
-                                        .padding(12)
-                                        .background(selected ? Color(hex: "#252B3B") : Color(hex: "#191D26"))
+                                        .padding(13)
+                                        .background(selected ? Color(hex: "#23293A") : Color(hex: "#181C26"))
                                         .overlay(
-                                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                                .stroke(selected ? Color(hex: "#EC4899") : Color.white.opacity(0.08), lineWidth: selected ? 2 : 1)
+                                            RoundedRectangle(cornerRadius: 13, style: .continuous)
+                                                .stroke(selected ? Color(hex: "#EC4899") : Color.white.opacity(0.08), lineWidth: selected ? 1.8 : 1)
                                         )
-                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                        .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                                        .shadow(color: selected ? Color(hex: "#EC4899").opacity(0.18) : .clear, radius: 10, x: 0, y: 4)
                                         .id(pack.id)
                                         .onTapGesture {
                                             vm.selectedPackId = pack.id
@@ -1339,7 +1350,7 @@ struct ContentView: View {
                                         }
                                     }
                                 }
-                                .padding(.vertical, 4)
+                                .padding(.vertical, 6)
                             }
 
                             Button {
@@ -1353,10 +1364,13 @@ struct ContentView: View {
                                 }
                             } label: {
                                 Image(systemName: "chevron.right")
-                                    .font(.system(size: 13, weight: .bold))
-                                    .frame(width: 26, height: 84)
+                                    .font(.system(size: 12, weight: .bold))
+                                    .foregroundColor(.white.opacity(vm.packs.last?.id == vm.selectedPackId ? 0.25 : 0.85))
+                                    .frame(width: 30, height: 30)
+                                    .background(Color.white.opacity(0.07))
+                                    .clipShape(Circle())
                             }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(.plain)
                             .disabled(vm.packs.last?.id == vm.selectedPackId)
                         }
                     }
