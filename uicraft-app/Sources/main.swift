@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.5.1"
+let UICRAFT_VERSION = "1.5.2"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -1087,8 +1087,30 @@ final class UICraftEngine: @unchecked Sendable {
         }
     }
 
+    /// Cleanly quits ArtCraft Launcher before modifying app.ron so it cannot overwrite our edits on exit.
+    private func quitLauncherIfRunning() -> Bool {
+        let running = NSWorkspace.shared.runningApplications.filter {
+            $0.bundleIdentifier == "ai.storyteller.artcraft-launcher" || $0.localizedName == "ArtCraft Launcher"
+        }
+        guard !running.isEmpty else { return false }
+        for app in running {
+            app.terminate()
+        }
+        let deadline = Date().addingTimeInterval(2.5)
+        while Date() < deadline {
+            if running.allSatisfy(\.isTerminated) { break }
+            Thread.sleep(forTimeInterval: 0.1)
+        }
+        for app in running where !app.isTerminated {
+            app.forceTerminate()
+        }
+        Thread.sleep(forTimeInterval: 0.15)
+        return true
+    }
+
     func writeLauncherAppearance(_ cfg: LauncherAppearanceConfig) -> Result<Void, Error> {
         do {
+            let wasRunning = quitLauncherIfRunning()
             var text = try String(contentsOf: launcherAppRonURL, encoding: .utf8)
             let backup = launcherAppRonURL.deletingLastPathComponent().appendingPathComponent("app.ron.bak")
             if !FileManager.default.fileExists(atPath: backup.path) {
@@ -1114,6 +1136,14 @@ final class UICraftEngine: @unchecked Sendable {
                 return .failure(NSError(domain: "UICraft", code: 2, userInfo: [NSLocalizedDescriptionKey: "No matching appearance fields found in app.ron"]))
             }
             try text.write(to: launcherAppRonURL, atomically: true, encoding: .utf8)
+            if wasRunning {
+                let launcherURL = URL(fileURLWithPath: "/Applications/ArtCraft Launcher.app")
+                if FileManager.default.fileExists(atPath: launcherURL.path) {
+                    let conf = NSWorkspace.OpenConfiguration()
+                    conf.activates = false
+                    NSWorkspace.shared.openApplication(at: launcherURL, configuration: conf)
+                }
+            }
             return .success(())
         } catch {
             return .failure(error)
