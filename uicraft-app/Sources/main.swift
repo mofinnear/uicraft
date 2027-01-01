@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.6.2"
+let UICRAFT_VERSION = "1.6.3"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -594,6 +594,7 @@ final class UICraftEngine: @unchecked Sendable {
         CraftTarget(id: "notecraft", name: "NoteCraft", subtitleZh: "笔记、笔记本与画布（社区）", subtitleEn: "Notes & canvas pages (Community)", bundleName: "NoteCraft", accentHex: "#7A45B8", isOfficialOverride: false),
         CraftTarget(id: "lenscraft", name: "LensCraft", subtitleZh: "原生看图、RAW 与 PDF 浏览器", subtitleEn: "Native image, RAW & PDF viewer", bundleName: "LensCraft", accentHex: "#0EA5E9", isOfficialOverride: true),
         CraftTarget(id: "memocraft", name: "MemoCraft", subtitleZh: "极简原生轻笺笔记", subtitleEn: "Minimalist native notes", bundleName: "MemoCraft", accentHex: "#3B82F6", isOfficialOverride: false),
+        CraftTarget(id: "tagcraft", name: "TagCraft", subtitleZh: "AI 数据集打标与视觉标注", subtitleEn: "AI dataset caption & annotation", bundleName: "TagCraft", accentHex: "#F58E3D", isOfficialOverride: false),
     ]
 
     var launcherOverridesDir: URL {

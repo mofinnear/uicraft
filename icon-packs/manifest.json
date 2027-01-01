@@ -258,6 +258,18 @@
             512
           ]
         }
+      },
+      "icons": {
+        "tagcraft": {
+          "label": "TagCraft",
+          "png": "clay-3d/png/tagcraft.png",
+          "png_256": "clay-3d/png/tagcraft_256.png",
+          "icns": "clay-3d/png/tagcraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        }
       }
     },
     {
@@ -512,6 +524,18 @@
           "png": "flat-cats/png/memocraft.png",
           "png_256": "flat-cats/png/memocraft_256.png",
           "icns": "flat-cats/png/memocraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        }
+      },
+      "icons": {
+        "tagcraft": {
+          "label": "TagCraft",
+          "png": "flat-cats/png/tagcraft.png",
+          "png_256": "flat-cats/png/tagcraft_256.png",
+          "icns": "flat-cats/png/tagcraft.png",
           "crop_size": [
             512,
             512
@@ -776,6 +800,18 @@
             512
           ]
         }
+      },
+      "icons": {
+        "tagcraft": {
+          "label": "TagCraft",
+          "png": "plush-jelly/png/tagcraft.png",
+          "png_256": "plush-jelly/png/tagcraft_256.png",
+          "icns": "plush-jelly/png/tagcraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        }
       }
     },
     {
@@ -1035,6 +1071,18 @@
             512
           ]
         }
+      },
+      "icons": {
+        "tagcraft": {
+          "label": "TagCraft",
+          "png": "pixel-tools/png/tagcraft.png",
+          "png_256": "pixel-tools/png/tagcraft_256.png",
+          "icns": "pixel-tools/png/tagcraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        }
       }
     },
     {
@@ -1289,6 +1337,18 @@
           "png": "flat-kawaii/png/memocraft.png",
           "png_256": "flat-kawaii/png/memocraft_256.png",
           "icns": "flat-kawaii/png/memocraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        }
+      },
+      "icons": {
+        "tagcraft": {
+          "label": "TagCraft",
+          "png": "flat-kawaii/png/tagcraft.png",
+          "png_256": "flat-kawaii/png/tagcraft_256.png",
+          "icns": "flat-kawaii/png/tagcraft.png",
           "crop_size": [
             512,
             512
@@ -1558,6 +1618,18 @@
           "png": "official-original/png/memocraft.png",
           "png_256": "official-original/png/memocraft_256.png",
           "icns": "official-original/png/memocraft.png",
+          "crop_size": [
+            512,
+            512
+          ]
+        }
+      },
+      "icons": {
+        "tagcraft": {
+          "label": "TagCraft",
+          "png": "official-original/png/tagcraft.png",
+          "png_256": "official-original/png/tagcraft_256.png",
+          "icns": "official-original/png/tagcraft.png",
           "crop_size": [
             512,
             512
