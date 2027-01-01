@@ -1,7 +1,7 @@
 # UICraft — Kawaii UI & App Icon Studio for ArtCraft & macOS
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2013%2B%20(Universal)-black.svg)](#installation)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: AEL-1.0](https://img.shields.io/badge/License-AEL--1.0-2ea44f)](LICENSE)
 
 **UICraft** is a lightweight, native SwiftUI + AppKit desktop utility designed to beautify the **ArtCraft App Suite** (`CADCraft`, `MaterialCraft`, `PhotoCraft`, `SoundCraft`, `TextureCraft`, `ArtCraft Launcher`) with adorable, crisp macOS squircle icon packs—and effortlessly extend the same non-destructive beautification workflow to **any macOS app** on your machine.
 
@@ -73,4 +73,4 @@ UICraft follows the [ArtCraft Launcher Community App guidelines](https://github.
 
 ## 📄 License
 
-MIT License — see [LICENSE](LICENSE).
+[AI Equilibrium License 1.0 (AEL-1.0)](https://github.com/mofinnear/ai-equilibrium-license) — see [LICENSE](LICENSE).
