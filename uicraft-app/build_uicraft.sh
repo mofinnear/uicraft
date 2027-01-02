@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$ROOT/uicraft-app/Sources/main.swift"
 PACKS="$ROOT/icon-packs"
-VERSION="${UICRAFT_VERSION:-1.3.0}"
+VERSION="${UICRAFT_VERSION:-1.6.4}"
 BUILD_TMP="${BUILD_TMP:-$ROOT/.build/uicraft}"
 MODE="install"
 
@@ -130,6 +130,7 @@ grep -q "Info.plist entries=" <<< "$CS_INFO"
 echo "[4/4] Running CLI regression tests..."
 "$APP_BUNDLE/Contents/MacOS/UICraft" --version
 "$APP_BUNDLE/Contents/MacOS/UICraft" --list-packs
+"$APP_BUNDLE/Contents/MacOS/UICraft" --self-test
 if "$APP_BUNDLE/Contents/MacOS/UICraft" --unknown-flag >/dev/null 2>&1; then
   echo "FAIL: --unknown-flag should exit nonzero" >&2
   exit 1

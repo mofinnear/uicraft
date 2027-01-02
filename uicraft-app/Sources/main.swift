@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-let UICRAFT_VERSION = "1.6.3"
+let UICRAFT_VERSION = "1.6.4"
 
 // MARK: - Localization (Auto-detect + Live Switcher: EN / 简体中文 / 繁體中文 / 日本語 / 한국어)
 
@@ -61,10 +61,14 @@ struct L10n {
                 "banner_applied": "Applied \"%@\": synced %d macOS apps + %d Launcher card icons%@.",
                 "banner_applied_failed_suffix": " (%@ restricted)",
                 "banner_restoring": "Restoring original ArtCraft icons…",
-                "banner_restored": "Restored %d ArtCraft apps and cleared Launcher icon overrides.",
+                "banner_restored": "Restored %d ArtCraft apps and cleared %d Launcher icon overrides.",
+                "banner_restored_partial": "Partial restore: %d restored, %d failed (%@)%@.",
+                "banner_restored_perm_suffix": " — stopped on permission denial to avoid repeated prompts",
                 "banner_custom_ok": "Updated custom icon for %@!",
                 "banner_custom_fail": "Failed to update icon for %@.",
                 "banner_restore_one_ok": "Restored original icon for %@.",
+                "banner_restore_one_override_only": "Cleared Launcher icon override for %@, but failed to restore app bundle icon (check permissions).",
+                "banner_restore_one_cache_cleared": "Cleared Launcher icon override for %@.",
                 "banner_restore_one_fail": "Could not restore %@. Check permissions.",
                 "banner_any_ok": "Beautified icon for \"%@\"!",
                 "banner_any_fail": "\"%@\" is system-protected or lacks write permission.",
@@ -126,10 +130,14 @@ struct L10n {
                 "banner_applied": "已应用「%@」：同步 %d 个 macOS 应用图标 + %d 个 Launcher 卡片图标%@。",
                 "banner_applied_failed_suffix": "（%@ 写入受限）",
                 "banner_restoring": "正在还原 ArtCraft 全家桶原版图标…",
-                "banner_restored": "已无损还原 %d 个 ArtCraft 应用为原版图标并清理 Launcher 覆写。",
+                "banner_restored": "已无损还原 %d 个 ArtCraft 应用为原版图标并清理 %d 个 Launcher 覆写。",
+                "banner_restored_partial": "部分还原完成：成功 %d 个，失败 %d 个（%@）%@。",
+                "banner_restored_perm_suffix": "（遇权限拒绝已熔断停止，请授权后重试）",
                 "banner_custom_ok": "已为 %@ 更换自定义图标！",
                 "banner_custom_fail": "更换 %@ 图标失败。",
-                "banner_restore_one_ok": "已还原 %@ 原版图标。",
+                "banner_restore_one_ok": "已还原 %@ 原版图标并清理 Launcher 缓存。",
+                "banner_restore_one_override_only": "已清理 %@ 的 Launcher 图标缓存，但系统应用图标还原失败（请检查权限）。",
+                "banner_restore_one_cache_cleared": "已清理 %@ 的 Launcher 图标缓存。",
                 "banner_restore_one_fail": "还原 %@ 失败，请检查写入权限。",
                 "banner_any_ok": "已无损美化「%@」的图标！",
                 "banner_any_fail": "「%@」受系统保护或缺少写入权限，无法写入自定义图标。",
@@ -191,10 +199,14 @@ struct L10n {
                 "banner_applied": "已套用「%@」：同步 %d 個 macOS 應用圖示 + %d 個 Launcher 卡片圖示%@。",
                 "banner_applied_failed_suffix": "（%@ 寫入受限）",
                 "banner_restoring": "正在還原 ArtCraft 全家桶原版圖示…",
-                "banner_restored": "已無損還原 %d 個 ArtCraft 應用並清理 Launcher 覆寫。",
+                "banner_restored": "已無損還原 %d 個 ArtCraft 應用並清理 %d 個 Launcher 覆寫。",
+                "banner_restored_partial": "部分還原完成：成功 %d 個，失敗 %d 個（%@）%@。",
+                "banner_restored_perm_suffix": "（遇權限拒絕已熔斷停止）",
                 "banner_custom_ok": "已為 %@ 更換自訂圖示！",
                 "banner_custom_fail": "更換 %@ 圖示失敗。",
-                "banner_restore_one_ok": "已還原 %@ 原版圖示。",
+                "banner_restore_one_ok": "已還原 %@ 原版圖示並清理 Launcher 快取。",
+                "banner_restore_one_override_only": "已清理 %@ 的 Launcher 圖示快取，但系統應用圖示還原失敗。",
+                "banner_restore_one_cache_cleared": "已清理 %@ 的 Launcher 圖示快取。",
                 "banner_restore_one_fail": "還原 %@ 失敗，請檢查寫入權限。",
                 "banner_any_ok": "已無損美化「%@」的圖示！",
                 "banner_any_fail": "「%@」受系統保護或缺少寫入權限。",
@@ -256,10 +268,14 @@ struct L10n {
                 "banner_applied": "「%@」を適用完了：%d 個の macOS アプリ + %d 個の Launcher カードを同期%@。",
                 "banner_applied_failed_suffix": "（%@ は書き込み制限）",
                 "banner_restoring": "ArtCraft の標準アイコンを復元中…",
-                "banner_restored": "%d 個の ArtCraft アプリを標準アイコンに復元しました。",
+                "banner_restored": "%d 個の ArtCraft アプリを標準アイコンに復元し、%d 個の Launcher 上書きを解除しました。",
+                "banner_restored_partial": "一部復元：成功 %d 個、失敗 %d 個（%@）%@。",
+                "banner_restored_perm_suffix": "（権限エラーにより中断しました）",
                 "banner_custom_ok": "%@ のカスタムアイコンを更新しました！",
                 "banner_custom_fail": "%@ のアイコン更新に失敗しました。",
                 "banner_restore_one_ok": "%@ を標準アイコンに復元しました。",
+                "banner_restore_one_override_only": "%@ の Launcher キャッシュを削除しましたが、アプリ本体の復元に失敗しました。",
+                "banner_restore_one_cache_cleared": "%@ の Launcher アイコンキャッシュを削除しました。",
                 "banner_restore_one_fail": "%@ の復元に失敗しました。権限を確認してください。",
                 "banner_any_ok": "「%@」のアイコンを美化しました！",
                 "banner_any_fail": "「%@」はシステム保護されているか書き込み権限がありません。",
@@ -321,10 +337,14 @@ struct L10n {
                 "banner_applied": "「%@」 적용 완료: macOS 앱 %d개 + Launcher 카드 %d개 동기화%@.",
                 "banner_applied_failed_suffix": " (%@ 권한 제한)",
                 "banner_restoring": "ArtCraft 기본 아이콘 복원 중…",
-                "banner_restored": "ArtCraft 앱 %d개의 기본 아이콘을 복원했습니다.",
+                "banner_restored": "ArtCraft 앱 %d개의 기본 아이콘을 복원하고 Launcher 덮어쓰기 %d개를 정리했습니다.",
+                "banner_restored_partial": "부분 복원: 성공 %d개, 실패 %d개 (%@)%@.",
+                "banner_restored_perm_suffix": " (권한 거부로 중단됨)",
                 "banner_custom_ok": "%@ 사용자 지정 아이콘이 적용되었습니다!",
                 "banner_custom_fail": "%@ 아이콘 변경에 실패했습니다.",
                 "banner_restore_one_ok": "%@ 기본 아이콘을 복원했습니다.",
+                "banner_restore_one_override_only": "%@ Launcher 캐시는 정리했으나 앱 아이콘 복원에 실패했습니다.",
+                "banner_restore_one_cache_cleared": "%@ Launcher 아이콘 캐시를 정리했습니다.",
                 "banner_restore_one_fail": "%@ 복원에 실패했습니다. 권한을 확인하세요.",
                 "banner_any_ok": "「%@」 아이콘이 적용되었습니다!",
                 "banner_any_fail": "「%@」은(는) 시스템 보호 앱이거나 쓰기 권한이 없습니다.",
@@ -478,8 +498,10 @@ struct CraftTarget: Identifiable {
     let bundleName: String
     let accentHex: String
     let isOfficialOverride: Bool
+    var customAppPath: String? = nil
 
     var appPath: String {
+        if let customAppPath { return customAppPath }
         let primary = "/Applications/\(bundleName).app"
         if FileManager.default.fileExists(atPath: primary) { return primary }
         let userPath = NSHomeDirectory() + "/Applications/\(bundleName).app"
@@ -741,18 +763,77 @@ final class UICraftEngine: @unchecked Sendable {
         return ok
     }
 
+    struct RestoreTargetResult {
+        let bundleRestored: Bool
+        let overrideCleared: Bool
+        let permissionDenied: Bool
+        let errorCode: Int32
+    }
+
+    struct RestoreSuiteResult {
+        let restored: Int
+        let clearedOverrides: Int
+        let failed: [String]
+        let skippedDueToPermission: [String]
+        let permissionAborted: Bool
+    }
+
+    func hasLauncherOverride(for target: CraftTarget, overridesDir: URL? = nil) -> Bool {
+        let dir = overridesDir ?? launcherOverridesDir
+        let overrideURL = dir.appendingPathComponent("\(target.id).png")
+        return FileManager.default.fileExists(atPath: overrideURL.path)
+    }
+
+    @discardableResult
+    func clearLauncherOverride(targetId: String, overridesDir: URL? = nil) -> Bool {
+        let dir = overridesDir ?? launcherOverridesDir
+        let overrideURL = dir.appendingPathComponent("\(targetId).png")
+        guard FileManager.default.fileExists(atPath: overrideURL.path) else { return false }
+        do {
+            try FileManager.default.removeItem(at: overrideURL)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    func restoreAppBundleIconWithStatus(appPath: String) -> (ok: Bool, permissionDenied: Bool, errorCode: Int32) {
+        guard FileManager.default.fileExists(atPath: appPath) else { return (false, false, ENOENT) }
+        errno = 0
+        let ok = NSWorkspace.shared.setIcon(nil, forFile: appPath, options: [])
+        let err = errno
+        if ok {
+            NSWorkspace.shared.noteFileSystemChanged(appPath)
+            return (true, false, 0)
+        }
+        let writable = FileManager.default.isWritableFile(atPath: appPath)
+        let permDenied = (err == EACCES || err == EPERM || !writable)
+        return (false, permDenied, err)
+    }
+
     @discardableResult
     func restoreAppBundleIcon(appPath: String) -> Bool {
-        guard FileManager.default.fileExists(atPath: appPath) else { return false }
-        let ok = NSWorkspace.shared.setIcon(nil, forFile: appPath, options: [])
-        if ok { NSWorkspace.shared.noteFileSystemChanged(appPath) }
-        return ok
+        restoreAppBundleIconWithStatus(appPath: appPath).ok
+    }
+
+    func restoreCraftTarget(_ target: CraftTarget, overridesDir: URL? = nil) -> RestoreTargetResult {
+        let overrideCleared = clearLauncherOverride(targetId: target.id, overridesDir: overridesDir)
+        guard target.isInstalled else {
+            return RestoreTargetResult(bundleRestored: false, overrideCleared: overrideCleared, permissionDenied: false, errorCode: 0)
+        }
+        let status = restoreAppBundleIconWithStatus(appPath: target.appPath)
+        return RestoreTargetResult(
+            bundleRestored: status.ok,
+            overrideCleared: overrideCleared,
+            permissionDenied: status.permissionDenied,
+            errorCode: status.errorCode
+        )
     }
 
     func applyPackToCraftSuite(pack: IconPack) -> (appliedApps: Int, launcherOverrides: Int, failedApps: [String]) {
         if pack.id == "official-original" {
             let res = restoreCraftSuite()
-            return (res.restored, 0, res.failed)
+            return (res.restored, res.clearedOverrides, res.failed + res.skippedDueToPermission)
         }
         let fallbackPack = loadPacks().first(where: { $0.id == "flat-kawaii" })
         var applied = 0
@@ -826,23 +907,41 @@ final class UICraftEngine: @unchecked Sendable {
         return (anyOK, anyOK ? cardImg : nil, errMsg)
     }
 
-    func restoreCraftSuite() -> (restored: Int, failed: [String]) {
+    func restoreCraftSuite(targets: [CraftTarget]? = nil, overridesDir: URL? = nil) -> RestoreSuiteResult {
+        let targetList = targets ?? craftTargets
         var restored = 0
+        var clearedOverrides = 0
         var failed: [String] = []
-        for target in craftTargets {
-            let overrideURL = launcherOverridesDir.appendingPathComponent("\(target.id).png")
-            if FileManager.default.fileExists(atPath: overrideURL.path) {
-                try? FileManager.default.removeItem(at: overrideURL)
+        var skippedDueToPermission: [String] = []
+        var permissionAborted = false
+
+        for (idx, target) in targetList.enumerated() {
+            let res = restoreCraftTarget(target, overridesDir: overridesDir)
+            if res.overrideCleared {
+                clearedOverrides += 1
             }
             if target.isInstalled {
-                if restoreAppBundleIcon(appPath: target.appPath) {
+                if res.bundleRestored {
                     restored += 1
                 } else {
                     failed.append(target.name)
+                    // Circuit-breaker: stop immediately on EACCES/EPERM (or first bundle denial)
+                    // so macOS does not spam App Management permission prompts for remaining apps.
+                    if res.permissionDenied || (restored == 0 && failed.count == 1) {
+                        permissionAborted = true
+                        skippedDueToPermission = targetList.dropFirst(idx + 1).filter(\.isInstalled).map(\.name)
+                        break
+                    }
                 }
             }
         }
-        return (restored, failed)
+        return RestoreSuiteResult(
+            restored: restored,
+            clearedOverrides: clearedOverrides,
+            failed: failed,
+            skippedDueToPermission: skippedDueToPermission,
+            permissionAborted: permissionAborted
+        )
     }
 
     func scanInstalledMacApps() -> [DiscoveredApp] {
@@ -1073,14 +1172,57 @@ final class UICraftEngine: @unchecked Sendable {
             .appendingPathComponent("Library/Application Support/ArtCraft/themes")
     }
 
+    private func backupCorruptSelectionJSON(_ data: Data, in themesDir: URL) -> URL {
+        let fmt = DateFormatter()
+        fmt.locale = Locale(identifier: "en_US_POSIX")
+        fmt.dateFormat = "yyyyMMdd-HHmmss"
+        let ts = fmt.string(from: Date())
+        var backupURL = themesDir.appendingPathComponent("selection.json.corrupt-\(ts).bak")
+        if FileManager.default.fileExists(atPath: backupURL.path) {
+            let suffix = UUID().uuidString.prefix(6)
+            backupURL = themesDir.appendingPathComponent("selection.json.corrupt-\(ts)-\(suffix).bak")
+        }
+        try? data.write(to: backupURL, options: .atomic)
+        return backupURL
+    }
+
     /// Writes a standard `craft-design-theme` v1 JSON to ArtCraft's shared Suite Theme library
     /// and atomically updates `selection.json`, restyling ALL installed Craft apps (Launcher, PhotoCraft, CADCraft, etc.) live!
-    func applySuiteThemePreset(_ preset: LauncherThemePreset) -> Result<Void, Error> {
+    func applySuiteThemePreset(_ preset: LauncherThemePreset, themesDir overrideThemesDir: URL? = nil, syncLauncherAppearance: Bool = true) -> Result<Void, Error> {
         do {
             let cfg = preset.config
-            let themesDir = suiteThemesDir
+            let themesDir = overrideThemesDir ?? suiteThemesDir
             let libDir = themesDir.appendingPathComponent("library")
             try FileManager.default.createDirectory(at: libDir, withIntermediateDirectories: true)
+
+            // Read & validate existing selection.json BEFORE mutating anything.
+            // Never overwrite an existing selection.json with an empty dictionary if read/parse fails.
+            let selURL = themesDir.appendingPathComponent("selection.json")
+            var sel: [String: Any] = [:]
+            if FileManager.default.fileExists(atPath: selURL.path) {
+                let existingData: Data
+                do {
+                    existingData = try Data(contentsOf: selURL)
+                } catch {
+                    return .failure(NSError(domain: "UICraft", code: 10, userInfo: [
+                        NSLocalizedDescriptionKey: "Failed to read existing selection.json (\(error.localizedDescription)); aborted write to preserve ArtCraft settings."
+                    ]))
+                }
+                do {
+                    let parsed = try JSONSerialization.jsonObject(with: existingData)
+                    guard let obj = parsed as? [String: Any] else {
+                        throw NSError(domain: "UICraft", code: 11, userInfo: [
+                            NSLocalizedDescriptionKey: "selection.json root is not a JSON object"
+                        ])
+                    }
+                    sel = obj
+                } catch {
+                    let backupURL = backupCorruptSelectionJSON(existingData, in: themesDir)
+                    return .failure(NSError(domain: "UICraft", code: 12, userInfo: [
+                        NSLocalizedDescriptionKey: "Existing selection.json is corrupted (\(error.localizedDescription)). Backed up to \(backupURL.lastPathComponent) and aborted write."
+                    ]))
+                }
+            }
 
             var bumpLibraryRev = false
             if !cfg.suiteThemeId.hasPrefix("craft.") {
@@ -1187,13 +1329,6 @@ final class UICraftEngine: @unchecked Sendable {
                 bumpLibraryRev = true
             }
 
-            // Read existing selection.json to bump revision cleanly without clobbering unknown keys
-            let selURL = themesDir.appendingPathComponent("selection.json")
-            var sel: [String: Any] = [:]
-            if let existing = try? Data(contentsOf: selURL),
-               let obj = try? JSONSerialization.jsonObject(with: existing) as? [String: Any] {
-                sel = obj
-            }
             let prevRev = (sel["revision"] as? Int) ?? 0
             let prevLibRev = (sel["library_revision"] as? Int) ?? 0
             var suite = (sel["suite"] as? [String: Any]) ?? [:]
@@ -1214,39 +1349,53 @@ final class UICraftEngine: @unchecked Sendable {
             try selData.write(to: selURL, options: .atomic)
 
             // Also ensure ArtCraft Launcher follows Suite theme & applies layout tweaks
-            _ = writeLauncherAppearance(cfg)
+            if syncLauncherAppearance && FileManager.default.fileExists(atPath: launcherAppRonURL.path) {
+                if case .failure(let err) = writeLauncherAppearance(cfg) {
+                    return .failure(err)
+                }
+            }
             return .success(())
         } catch {
             return .failure(error)
         }
     }
 
-    /// Cleanly quits ArtCraft Launcher before modifying app.ron so it cannot overwrite our edits on exit.
-    private func quitLauncherIfRunning() -> Bool {
+    /// Gracefully asks ArtCraft Launcher to quit before modifying app.ron so it cannot overwrite our edits on exit.
+    /// Never force-kills (SIGKILL / forceTerminate) on timeout; aborts configuration writes instead.
+    private func quitLauncherIfRunning(timeout: TimeInterval = 2.5) -> Result<Bool, Error> {
         let running = NSWorkspace.shared.runningApplications.filter {
             $0.bundleIdentifier == "ai.storyteller.artcraft-launcher" || $0.localizedName == "ArtCraft Launcher"
         }
-        guard !running.isEmpty else { return false }
+        guard !running.isEmpty else { return .success(false) }
         for app in running {
             app.terminate()
         }
-        let deadline = Date().addingTimeInterval(2.5)
+        let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             if running.allSatisfy(\.isTerminated) { break }
             Thread.sleep(forTimeInterval: 0.1)
         }
-        for app in running where !app.isTerminated {
-            app.forceTerminate()
+        if !running.allSatisfy(\.isTerminated) {
+            return .failure(NSError(
+                domain: "UICraft",
+                code: 20,
+                userInfo: [NSLocalizedDescriptionKey: "ArtCraft Launcher 优雅退出超时，为避免丢失未保存数据已中止写入配置，请先手动关闭 ArtCraft Launcher 后重试。"]
+            ))
         }
         Thread.sleep(forTimeInterval: 0.15)
-        return true
+        return .success(true)
     }
 
-    func writeLauncherAppearance(_ cfg: LauncherAppearanceConfig) -> Result<Void, Error> {
+    func writeLauncherAppearance(
+        _ cfg: LauncherAppearanceConfig,
+        appRonURL overrideAppRonURL: URL? = nil,
+        quitLauncher: (() -> Result<Bool, Error>)? = nil
+    ) -> Result<Void, Error> {
         do {
-            let wasRunning = quitLauncherIfRunning()
-            var text = try String(contentsOf: launcherAppRonURL, encoding: .utf8)
-            let backup = launcherAppRonURL.deletingLastPathComponent().appendingPathComponent("app.ron.bak")
+            let wasRunning = try (quitLauncher ?? { self.quitLauncherIfRunning() })().get()
+            let targetRonURL = overrideAppRonURL ?? launcherAppRonURL
+            var text = try String(contentsOf: targetRonURL, encoding: .utf8)
+            let backup = targetRonURL.deletingLastPathComponent().appendingPathComponent("app.ron.bak")
             if !FileManager.default.fileExists(atPath: backup.path) {
                 try text.write(to: backup, atomically: true, encoding: .utf8)
             }
@@ -1270,8 +1419,8 @@ final class UICraftEngine: @unchecked Sendable {
             guard hitCount > 0 else {
                 return .failure(NSError(domain: "UICraft", code: 2, userInfo: [NSLocalizedDescriptionKey: "No matching appearance fields found in app.ron"]))
             }
-            try text.write(to: launcherAppRonURL, atomically: true, encoding: .utf8)
-            if wasRunning {
+            try text.write(to: targetRonURL, atomically: true, encoding: .utf8)
+            if wasRunning && overrideAppRonURL == nil {
                 let launcherURL = URL(fileURLWithPath: "/Applications/ArtCraft Launcher.app")
                 if FileManager.default.fileExists(atPath: launcherURL.path) {
                     let conf = NSWorkspace.OpenConfiguration()
@@ -1538,7 +1687,13 @@ final class StudioViewModel: ObservableObject {
                     self.appIconCache[path] = img
                 }
                 self.isBusy = false
-                self.statusBanner = String(format: loc.t("banner_restored"), res.restored)
+                let allFailed = res.failed + res.skippedDueToPermission
+                if allFailed.isEmpty && !res.permissionAborted {
+                    self.statusBanner = String(format: loc.t("banner_restored"), res.restored, res.clearedOverrides)
+                } else {
+                    let permSuffix = res.permissionAborted ? loc.t("banner_restored_perm_suffix") : ""
+                    self.statusBanner = String(format: loc.t("banner_restored_partial"), res.restored, allFailed.count, allFailed.joined(separator: ", "), permSuffix)
+                }
             }
         }
     }
@@ -1577,11 +1732,19 @@ final class StudioViewModel: ObservableObject {
     }
 
     func restoreSingleCraft(_ target: CraftTarget) {
-        guard target.isInstalled else { return }
-        if engine.restoreAppBundleIcon(appPath: target.appPath) {
-            customCraftPreviews.removeValue(forKey: target.id)
+        let res = engine.restoreCraftTarget(target)
+        customCraftPreviews.removeValue(forKey: target.id)
+        if target.isInstalled {
             appIconCache[target.appPath] = NSWorkspace.shared.icon(forFile: target.appPath)
-            statusBanner = String(format: l10n.t("banner_restore_one_ok"), target.name)
+            if res.bundleRestored {
+                statusBanner = String(format: l10n.t("banner_restore_one_ok"), target.name)
+            } else if res.overrideCleared {
+                statusBanner = String(format: l10n.t("banner_restore_one_override_only"), target.name)
+            } else {
+                statusBanner = String(format: l10n.t("banner_restore_one_fail"), target.name)
+            }
+        } else if res.overrideCleared {
+            statusBanner = String(format: l10n.t("banner_restore_one_cache_cleared"), target.name)
         } else {
             statusBanner = String(format: l10n.t("banner_restore_one_fail"), target.name)
         }
@@ -2333,7 +2496,7 @@ struct ContentView: View {
                 .controlSize(.small)
                 .disabled(vm.isBusy)
 
-                if target.isInstalled {
+                if target.isInstalled || engine.hasLauncherOverride(for: target) {
                     Button(L.t("btn_restore")) {
                         vm.restoreSingleCraft(target)
                     }
@@ -2666,10 +2829,207 @@ func printCLIUsage() {
         --refresh-dock                               Restart Dock to refresh cached icons
       UICraft --set-icon <app.app> <image>           Apply squircle icon non-destructively to any macOS .app
       UICraft --restore-all                          Restore original ArtCraft icons and clear overrides
+      UICraft --self-test                            Run isolated self-tests (safe temp dir, no user config touched)
       UICraft --version                              Print version
       UICraft --help | -h                            Show this help
     """
     print(msg)
+}
+
+@inline(never)
+func requireCheck(_ condition: @autoclosure () -> Bool, _ message: String) {
+    if !condition() {
+        fputs("SELF-TEST FAIL: \(message)\n", stderr)
+        exit(1)
+    }
+}
+
+func runSelfTests() {
+    let fm = FileManager.default
+    let engine = UICraftEngine.shared
+    let tmpRoot = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("uicraft-selftest-\(UUID().uuidString)")
+    var chmodPathsToReset: [String] = []
+    defer {
+        for p in chmodPathsToReset {
+            _ = chmod(p, 0o755)
+        }
+        try? fm.removeItem(at: tmpRoot)
+    }
+
+    do {
+        try fm.createDirectory(at: tmpRoot, withIntermediateDirectories: true)
+    } catch {
+        fputs("SELF-TEST FAIL: cannot create temp root \(tmpRoot.path): \(error)\n", stderr)
+        exit(1)
+    }
+
+    // 1. Version consistency check
+    requireCheck(UICRAFT_VERSION == "1.6.4", "Expected UICRAFT_VERSION == 1.6.4, got \(UICRAFT_VERSION)")
+
+    // 2. --list-packs / loadPacks check
+    let packs = engine.loadPacks()
+    requireCheck(!packs.isEmpty, "loadPacks() returned empty list")
+    requireCheck(packs.contains(where: { $0.id == "flat-kawaii" }), "loadPacks() missing flat-kawaii pack")
+
+    // 3. P0-1: Corrupt selection.json must be backed up and must abort write without clearing/overwriting original
+    guard let preset = engine.launcherThemePresets.first else {
+        fputs("SELF-TEST FAIL: no launcherThemePresets found\n", stderr)
+        exit(1)
+    }
+    let corruptThemesDir = tmpRoot.appendingPathComponent("themes-corrupt")
+    try? fm.createDirectory(at: corruptThemesDir, withIntermediateDirectories: true)
+    let corruptSelURL = corruptThemesDir.appendingPathComponent("selection.json")
+    let corruptPayload = Data("{not valid json!!! \"keep\": 123".utf8)
+    do {
+        try corruptPayload.write(to: corruptSelURL)
+    } catch {
+        fputs("SELF-TEST FAIL: failed writing corrupt fixture: \(error)\n", stderr)
+        exit(1)
+    }
+    let corruptRes = engine.applySuiteThemePreset(preset, themesDir: corruptThemesDir, syncLauncherAppearance: false)
+    if case .success = corruptRes {
+        requireCheck(false, "Corrupt selection.json unexpectedly succeeded")
+    }
+    let afterCorruptData = try? Data(contentsOf: corruptSelURL)
+    requireCheck(afterCorruptData == corruptPayload, "Corrupt selection.json was modified or cleared instead of preserved")
+    let corruptDirItems = (try? fm.contentsOfDirectory(atPath: corruptThemesDir.path)) ?? []
+    let corruptBaks = corruptDirItems.filter { $0.hasPrefix("selection.json.corrupt-") && $0.hasSuffix(".bak") }
+    requireCheck(corruptBaks.count == 1, "Expected 1 selection.json.corrupt-*.bak backup, found \(corruptBaks)")
+    if let bakName = corruptBaks.first {
+        let bakData = try? Data(contentsOf: corruptThemesDir.appendingPathComponent(bakName))
+        requireCheck(bakData == corruptPayload, "Backup contents do not match original corrupt selection.json")
+    }
+
+    // Also verify non-object JSON (array) triggers the same backup + abort guard
+    let arrayThemesDir = tmpRoot.appendingPathComponent("themes-array")
+    try? fm.createDirectory(at: arrayThemesDir, withIntermediateDirectories: true)
+    let arraySelURL = arrayThemesDir.appendingPathComponent("selection.json")
+    let arrayPayload = Data("[1, 2, 3]".utf8)
+    try? arrayPayload.write(to: arraySelURL)
+    let arrayRes = engine.applySuiteThemePreset(preset, themesDir: arrayThemesDir, syncLauncherAppearance: false)
+    if case .success = arrayRes {
+        requireCheck(false, "Non-object selection.json unexpectedly succeeded")
+    }
+    requireCheck((try? Data(contentsOf: arraySelURL)) == arrayPayload, "Non-object selection.json was overwritten")
+    let arrayBaks = ((try? fm.contentsOfDirectory(atPath: arrayThemesDir.path)) ?? []).filter { $0.hasPrefix("selection.json.corrupt-") && $0.hasSuffix(".bak") }
+    requireCheck(arrayBaks.count == 1, "Expected backup for non-object selection.json")
+
+    // 4. Valid selection.json initialization & read/write consistency (preserving unknown keys)
+    let validThemesDir = tmpRoot.appendingPathComponent("themes-valid")
+    let initRes = engine.applySuiteThemePreset(preset, themesDir: validThemesDir, syncLauncherAppearance: false)
+    if case .failure(let err) = initRes {
+        requireCheck(false, "Fresh selection.json init failed: \(err.localizedDescription)")
+    }
+    let validSelURL = validThemesDir.appendingPathComponent("selection.json")
+    if let d1 = try? Data(contentsOf: validSelURL),
+       let j1 = try? JSONSerialization.jsonObject(with: d1) as? [String: Any] {
+        requireCheck((j1["revision"] as? Int) == 1, "Expected initial revision == 1")
+        requireCheck((j1["written_by"] as? String) == "uicraft \(UICRAFT_VERSION)", "Expected written_by uicraft \(UICRAFT_VERSION)")
+    } else {
+        requireCheck(false, "Failed to read initialized selection.json")
+    }
+
+    let seededObj: [String: Any] = [
+        "schema_version": 2,
+        "revision": 7,
+        "library_revision": 4,
+        "custom_user_key": "preserve_me",
+        "suite": [
+            "extra_nested": true,
+        ],
+    ]
+    let seededData = try! JSONSerialization.data(withJSONObject: seededObj, options: [.prettyPrinted, .sortedKeys])
+    try? seededData.write(to: validSelURL)
+    let updateRes = engine.applySuiteThemePreset(preset, themesDir: validThemesDir, syncLauncherAppearance: false)
+    if case .failure(let err) = updateRes {
+        requireCheck(false, "Valid selection.json update failed: \(err.localizedDescription)")
+    }
+    if let d2 = try? Data(contentsOf: validSelURL),
+       let j2 = try? JSONSerialization.jsonObject(with: d2) as? [String: Any],
+       let suite2 = j2["suite"] as? [String: Any],
+       let theme2 = suite2["theme"] as? [String: String] {
+        requireCheck((j2["revision"] as? Int) == 8, "Expected bumped revision == 8")
+        requireCheck((j2["library_revision"] as? Int) == 5, "Expected bumped library_revision == 5")
+        requireCheck((j2["custom_user_key"] as? String) == "preserve_me", "Lost unknown top-level key in selection.json")
+        requireCheck((suite2["extra_nested"] as? Bool) == true, "Lost unknown nested suite key in selection.json")
+        requireCheck(theme2["light"] == preset.config.suiteThemeId, "Theme light mismatch")
+        requireCheck(theme2["dark"] == preset.config.suiteThemeId, "Theme dark mismatch")
+    } else {
+        requireCheck(false, "Failed to parse updated selection.json")
+    }
+
+    // 5. P0-2: Launcher quit timeout must abort write without touching app.ron
+    let ronDir = tmpRoot.appendingPathComponent("launcher-ron")
+    try? fm.createDirectory(at: ronDir, withIntermediateDirectories: true)
+    let ronURL = ronDir.appendingPathComponent("app.ron")
+    let origRon = "(card_shape_pct:10,spacing_pct:100,card_gap_pct:100,card_colour_hover:false,card_minimal:false,card_look:Modern,compact_density:false,icon_size:Medium,view:Grid,theme:System,theme_source:Suite,card_minimal_by_theme:false,card_look_by_theme:false,spacing_by_theme:false)"
+    try? origRon.write(to: ronURL, atomically: true, encoding: .utf8)
+    let timeoutRes = engine.writeLauncherAppearance(preset.config, appRonURL: ronURL, quitLauncher: {
+        .failure(NSError(domain: "UICraft", code: 20, userInfo: [NSLocalizedDescriptionKey: "ArtCraft Launcher 优雅退出超时，请先手动关闭 ArtCraft Launcher 后重试。"]))
+    })
+    switch timeoutRes {
+    case .success:
+        requireCheck(false, "writeLauncherAppearance should fail when Launcher quit times out")
+    case .failure(let err):
+        requireCheck(err.localizedDescription.contains("请先手动关闭 ArtCraft Launcher 后重试"), "Unexpected quit-timeout message: \(err.localizedDescription)")
+    }
+    requireCheck((try? String(contentsOf: ronURL, encoding: .utf8)) == origRon, "app.ron was modified after quit timeout")
+    requireCheck(!fm.fileExists(atPath: ronDir.appendingPathComponent("app.ron.bak").path), "app.ron.bak should not be created when aborted")
+
+    // 6. P1-1: Single restore cleans override + batch restore trips circuit-breaker on EACCES
+    let mockAppsDir = tmpRoot.appendingPathComponent("mock-apps")
+    let mockOverridesDir = tmpRoot.appendingPathComponent("mock-overrides")
+    try? fm.createDirectory(at: mockAppsDir, withIntermediateDirectories: true)
+    try? fm.createDirectory(at: mockOverridesDir, withIntermediateDirectories: true)
+
+    func makeMockApp(_ name: String, withCustomIcon: Bool) -> String {
+        let appDir = mockAppsDir.appendingPathComponent("\(name).app")
+        try? fm.createDirectory(at: appDir.appendingPathComponent("Contents"), withIntermediateDirectories: true)
+        if withCustomIcon {
+            let img = NSImage(size: NSSize(width: 64, height: 64))
+            img.lockFocus()
+            NSColor.systemPink.setFill()
+            NSRect(x: 0, y: 0, width: 64, height: 64).fill()
+            img.unlockFocus()
+            _ = engine.setAppBundleIcon(appPath: appDir.path, iconImage: img)
+        }
+        return appDir.path
+    }
+
+    // Single restore verifies both bundle icon restore and Launcher PNG override deletion
+    let singlePath = makeMockApp("MockSingle", withCustomIcon: true)
+    let singleTarget = CraftTarget(id: "mocksingle", name: "MockSingle", subtitleZh: "", subtitleEn: "", bundleName: "MockSingle", accentHex: "#EC4899", isOfficialOverride: true, customAppPath: singlePath)
+    let singleOverride = mockOverridesDir.appendingPathComponent("mocksingle.png")
+    try? Data([0x89, 0x50, 0x4E, 0x47]).write(to: singleOverride)
+    let singleRes = engine.restoreCraftTarget(singleTarget, overridesDir: mockOverridesDir)
+    requireCheck(singleRes.bundleRestored, "Single restore failed to restore mock bundle")
+    requireCheck(singleRes.overrideCleared, "Single restore did not clear Launcher PNG override")
+    requireCheck(!fm.fileExists(atPath: singleOverride.path), "Launcher PNG override still exists after single restore")
+
+    // Batch restore with EACCES in the middle must circuit-break and not touch Mock3
+    let app1Path = makeMockApp("Mock1", withCustomIcon: true)
+    let app2Path = makeMockApp("Mock2", withCustomIcon: true)
+    let app3Path = makeMockApp("Mock3", withCustomIcon: true)
+    try? Data([1, 2, 3]).write(to: mockOverridesDir.appendingPathComponent("mock1.png"))
+    try? Data([1, 2, 3]).write(to: mockOverridesDir.appendingPathComponent("mock2.png"))
+    try? Data([1, 2, 3]).write(to: mockOverridesDir.appendingPathComponent("mock3.png"))
+    chmodPathsToReset.append(app2Path)
+    requireCheck(chmod(app2Path, 0o555) == 0, "chmod 0555 failed on Mock2")
+
+    let batchTargets = [
+        CraftTarget(id: "mock1", name: "Mock1", subtitleZh: "", subtitleEn: "", bundleName: "Mock1", accentHex: "#EC4899", isOfficialOverride: true, customAppPath: app1Path),
+        CraftTarget(id: "mock2", name: "Mock2", subtitleZh: "", subtitleEn: "", bundleName: "Mock2", accentHex: "#EC4899", isOfficialOverride: true, customAppPath: app2Path),
+        CraftTarget(id: "mock3", name: "Mock3", subtitleZh: "", subtitleEn: "", bundleName: "Mock3", accentHex: "#EC4899", isOfficialOverride: true, customAppPath: app3Path),
+    ]
+    let batchRes = engine.restoreCraftSuite(targets: batchTargets, overridesDir: mockOverridesDir)
+    requireCheck(batchRes.restored == 1, "Expected 1 restored before circuit breaker, got \(batchRes.restored)")
+    requireCheck(batchRes.failed == ["Mock2"], "Expected failed == [Mock2], got \(batchRes.failed)")
+    requireCheck(batchRes.permissionAborted, "Expected permissionAborted == true")
+    requireCheck(batchRes.skippedDueToPermission == ["Mock3"], "Expected skippedDueToPermission == [Mock3], got \(batchRes.skippedDueToPermission)")
+    requireCheck(fm.fileExists(atPath: app3Path + "/Icon\r"), "Mock3 custom icon should remain untouched after circuit-breaker")
+    requireCheck(fm.fileExists(atPath: mockOverridesDir.appendingPathComponent("mock3.png").path), "Mock3 override should remain untouched after circuit-breaker")
+
+    print("SELF-TEST PASS: UICraft v\(UICRAFT_VERSION) (6/6 checks green)")
 }
 
 func runCLIIfNeeded() -> Bool {
@@ -2700,6 +3060,10 @@ func runCLIIfNeeded() -> Bool {
         print("UICraft \(UICRAFT_VERSION)")
         return true
     }
+    if args.contains("--self-test") {
+        runSelfTests()
+        return true
+    }
     if args.contains("--list-packs") {
         let packs = UICraftEngine.shared.loadPacks()
         for p in packs {
@@ -2709,7 +3073,17 @@ func runCLIIfNeeded() -> Bool {
     }
     if args.contains("--restore-all") {
         let res = UICraftEngine.shared.restoreCraftSuite()
-        print("OK: Restored \(res.restored) ArtCraft apps" + (res.failed.isEmpty ? "" : " (failed: \(res.failed.joined(separator: ", ")))"))
+        let allFailed = res.failed + res.skippedDueToPermission
+        if allFailed.isEmpty && !res.permissionAborted {
+            print("OK: Restored \(res.restored) ArtCraft apps and cleared \(res.clearedOverrides) Launcher overrides")
+        } else {
+            let permNote = res.permissionAborted ? " [circuit-breaker: permission denied]" : ""
+            fputs("PARTIAL: Restored \(res.restored) ArtCraft apps, cleared \(res.clearedOverrides) Launcher overrides, failed/skipped \(allFailed.count) (\(allFailed.joined(separator: ", ")))\(permNote)\n", stderr)
+            if args.contains("--refresh-dock") {
+                UICraftEngine.shared.refreshDock(wait: true)
+            }
+            exit(1)
+        }
         if args.contains("--refresh-dock") {
             UICraftEngine.shared.refreshDock(wait: true)
         }

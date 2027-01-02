@@ -32,14 +32,14 @@
 ### Download from GitHub Releases
 1. Download `uicraft-<version>-macos-universal.dmg` from [Releases](https://github.com/mofinnear/uicraft/releases).
 2. Open the DMG and drag **UICraft.app** into `/Applications`.
-3. Because v1.0.0 is currently ad-hoc signed (open-source community build without a paid Apple Developer ID), right-click `UICraft.app` → **Open** on first launch (or run `xattr -dr com.apple.quarantine /Applications/UICraft.app`).
+3. Because v1.6.4 is currently ad-hoc signed (open-source community build without a paid Apple Developer ID), right-click `UICraft.app` → **Open** on first launch (or run `xattr -dr com.apple.quarantine /Applications/UICraft.app`).
 
 ### Build from Source (macOS 13+ / Xcode Command Line Tools)
 ```bash
 git clone https://github.com/mofinnear/uicraft.git
 cd uicraft
 ./uicraft-app/build_uicraft.sh            # Build universal binary & install to /Applications/UICraft.app
-./uicraft-app/build_uicraft.sh --release 1.0.0  # Build universal DMG + SHA256SUMS.txt
+./uicraft-app/build_uicraft.sh --release 1.6.4  # Build universal DMG + SHA256SUMS.txt
 ```
 
 ---
@@ -58,6 +58,9 @@ cd uicraft
 
 # Restore all ArtCraft apps to original icons
 /Applications/UICraft.app/Contents/MacOS/UICraft --restore-all --refresh-dock
+
+# Run isolated self-tests (safe temporary directory, never modifies user configs)
+/Applications/UICraft.app/Contents/MacOS/UICraft --self-test
 ```
 
 ---
